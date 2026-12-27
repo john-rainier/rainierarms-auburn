@@ -42,8 +42,9 @@ export default async function ContactPage() {
         kicker="Find the Store"
         title="Address & Phone"
         body="Look for the Rainier Arms sign at 2504 Auburn Way N. Call the storefront if you need help finding the entrance or confirming holiday hours."
-        image={SHOWCASE.buildingContact.src}
-        imageAlt={SHOWCASE.buildingContact.alt}
+        image={SHOWCASE.storefront.src}
+        imageAlt={SHOWCASE.storefront.alt}
+        imageObjectPosition="left center"
         href={DIRECTIONS_URL}
         cta="Get Directions"
         specs={[

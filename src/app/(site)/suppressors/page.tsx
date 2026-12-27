@@ -5,6 +5,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { SHOWCASE } from "@/lib/showcase";
 import { NFA_CATALOG_URL } from "@/lib/site-config";
 
+
 export const metadata = pageMetadata({
   title: "Suppressors in Auburn, WA | Rainier Arms Flagship",
   description:
@@ -15,9 +16,9 @@ export const metadata = pageMetadata({
 
 export default async function SuppressorsPage() {
   const [photos, contact] = await Promise.all([getFeaturedPhotoMap(), getStoreContact()]);
-  const hero = resolvePhoto(photos, "suppressors-hero", SHOWCASE.suppressedHost);
-  const host = resolvePhoto(photos, "suppressors-1", SHOWCASE.fdeSuppressed);
-  const display = resolvePhoto(photos, "suppressors-2", SHOWCASE.suppressorDisplay);
+  const hero = resolvePhoto(photos, "suppressors-hero", SHOWCASE.suppressorPistol);
+  const host = resolvePhoto(photos, "suppressors-1", SHOWCASE.suppressorPistol);
+  const display = resolvePhoto(photos, "suppressors-2", SHOWCASE.staccatoSuppressed);
 
   return (
     <ServicePage
@@ -29,6 +30,7 @@ export default async function SuppressorsPage() {
       imageObjectPosition={hero.objectPosition}
       path="/suppressors/"
       breadcrumbName="Suppressors"
+      faqHeading="Suppressor FAQ"
       specs={[
         { label: "Ask first", value: contact.phoneDisplay },
         { label: "Washington", value: "Lawful use depends on federal registration" },
@@ -38,7 +40,7 @@ export default async function SuppressorsPage() {
       sections={[
         {
           heading: "Suppressors at the Auburn Flagship",
-          copy: "Call the store to confirm current suppressor and NFA transfer steps. This page does not describe a kiosk, a tax-stamp price, or same-day pickup.",
+          copy: "Call the Auburn flagship to confirm current suppressor and NFA transfer steps before you visit.",
         },
         {
           heading: "Washington Rules on Suppressor Use",
@@ -50,7 +52,15 @@ export default async function SuppressorsPage() {
         },
         {
           heading: "Talk With the Auburn Counter",
-          copy: `You can browse NFA products online at RainierArms.com. Not every listed NFA item can be transferred to a Washington resident. Confirm with the Auburn counter first. Catalog: ${NFA_CATALOG_URL}`,
+          copy: (
+            <>
+              <a className="underline underline-offset-4" href={NFA_CATALOG_URL}>
+                Browse NFA products online
+              </a>
+              . Not every listed NFA item can be transferred to a Washington resident. Confirm with
+              the Auburn counter first.
+            </>
+          ),
         },
       ]}
       splits={[

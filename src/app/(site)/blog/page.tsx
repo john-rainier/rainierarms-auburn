@@ -16,7 +16,7 @@ export const metadata = pageMetadata({
 
 export default async function BlogPage() {
   const [posts, photos] = await Promise.all([getMergedPosts(), getFeaturedPhotoMap()]);
-  const hero = resolvePhoto(photos, "blog-hero", SHOWCASE.customBuild);
+  const hero = resolvePhoto(photos, "blog-hero", SHOWCASE.staccatoSuppressed);
   const guides = posts.filter((post) => post.categories.some((category) => category.slug === "buying-guides" || category.slug === "auburn-guides"));
   const updates = posts.filter((post) => post.categories.some((category) => category.slug === "store-updates"));
 
@@ -40,7 +40,7 @@ export default async function BlogPage() {
         <h2 className="display text-[clamp(1.8rem,3vw,2.8rem)]">Buying Guides</h2>
       </section>
       <section className="pb-10 md:pb-16">
-        <div className="md-container-pad grid md:grid-cols-2 md:gap-6 xl:grid-cols-3">
+        <div className="grid gap-px bg-hairline md:grid-cols-2 xl:grid-cols-3">
           {(guides.length ? guides : posts).map((post) => (
             <BlogCard
               key={post.slug}
@@ -59,7 +59,7 @@ export default async function BlogPage() {
             <h2 className="display text-[clamp(1.8rem,3vw,2.8rem)]">Store Updates</h2>
           </section>
           <section className="pb-16">
-            <div className="md-container-pad grid md:grid-cols-2 md:gap-6 xl:grid-cols-3">
+            <div className="grid gap-px bg-hairline md:grid-cols-2 xl:grid-cols-3">
               {updates.map((post) => (
                 <BlogCard
                   key={post.slug}

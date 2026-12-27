@@ -6,7 +6,7 @@ Flagship website for [auburn.rainierarms.com](https://auburn.rainierarms.com/).
 
 - Address: 2504 Auburn Way N, Auburn, WA 98002
 - Phone: (253) 218-2999
-- Hours default: Mon–Sat 10:00 AM – 6:00 PM PT, closed Sunday
+- Hours default: Mon–Fri 10:00 AM – 7:00 PM PT, Sat 10:00 AM – 6:00 PM PT, closed Sunday
 - Email: set in `src/lib/site-config.ts` (`STORE_EMAIL`)
 
 Hours, phone, and the FFL transfer fee text are Sanity-editable. Confirm weekday close, phone, and the Auburn transfer fee with John before DNS cutover.

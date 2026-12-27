@@ -18,7 +18,7 @@ export const metadata = pageMetadata({
 
 export default async function AmmunitionPage() {
   const [contact, photos] = await Promise.all([getStoreContact(), getFeaturedPhotoMap()]);
-  const hero = resolvePhoto(photos, "ammo-hero", SHOWCASE.buildingContact);
+  const hero = resolvePhoto(photos, "ammo-hero", SHOWCASE.storefront);
 
   return (
     <>
@@ -31,7 +31,7 @@ export default async function AmmunitionPage() {
       <PageHero
         kicker="Ammunition · Auburn, WA"
         title="Ammunition at the Auburn Flagship"
-        body="Buy ammunition in person at the Auburn store. Call ahead for current shelf stock. This page does not list calibers or prices."
+        body="Buy ammunition in person at the Auburn store. Call ahead for current shelf stock."
         image={hero.src}
         imageAlt={hero.alt}
         imageObjectPosition={hero.objectPosition}

@@ -20,9 +20,9 @@ export const metadata = pageMetadata({
 
 export default async function BrandsPage() {
   const [photos, contact] = await Promise.all([getFeaturedPhotoMap(), getStoreContact()]);
-  const hero = resolvePhoto(photos, "brands-hero", SHOWCASE.pistolPair);
-  const pistols = resolvePhoto(photos, "brands-1", SHOWCASE.customPistol);
-  const optics = resolvePhoto(photos, "brands-2", SHOWCASE.pistolOptics);
+  const hero = resolvePhoto(photos, "brands-hero", SHOWCASE.staccatoPair);
+  const pistols = resolvePhoto(photos, "brands-1", SHOWCASE.custom2011);
+  const optics = resolvePhoto(photos, "brands-2", SHOWCASE.holosunOptics);
 
   return (
     <>
@@ -35,7 +35,7 @@ export default async function BrandsPage() {
       <PageHero
         kicker="Featured Brands · Auburn, WA"
         title="Featured Brands at the Auburn Flagship"
-        body="Call the flagship to confirm what is in the showroom today. This page does not publish an in-stock brand grid."
+        body="Call the flagship to confirm which high-end firearm and optics brands are in the showroom today."
         image={hero.src}
         imageAlt={hero.alt}
         imageObjectPosition={hero.objectPosition}

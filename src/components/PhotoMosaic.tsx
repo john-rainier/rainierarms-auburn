@@ -28,7 +28,11 @@ export function PhotoMosaic({
               src={image.src}
               alt={image.alt}
               fill
-              sizes={index === 0 ? "(max-width: 1024px) 100vw, 66vw" : "(max-width: 1024px) 50vw, 33vw"}
+              sizes={
+                index === 0
+                  ? "(max-width: 1024px) 100vw, 66vw"
+                  : "(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              }
               className="object-cover"
             />
             <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-graphite via-graphite/55 to-transparent px-5 py-5">

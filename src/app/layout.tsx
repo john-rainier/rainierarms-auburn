@@ -37,13 +37,13 @@ export const metadata: Metadata = {
     title: "Gun Store in Auburn, WA | Rainier Arms Flagship",
     description:
       "Visit Rainier Arms, the Auburn, WA flagship gun store since 2005. Shop the showroom, ask about FFL transfers, and get directions at 2504 Auburn Way N.",
-    images: [{ url: "/images/auburn-flagship-exterior.jpg", width: 2000, height: 2000 }],
+    images: [{ url: "/images/showroom/pickup-auburn-storefront-landscape-crop.jpg", width: 2000, height: 1125 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Rainier Arms Auburn",
     description: `Flagship gun store at ${STORE_ADDRESS.full}.`,
-    images: ["/images/auburn-flagship-exterior.jpg"],
+    images: ["/images/showroom/pickup-auburn-storefront-landscape-crop.jpg"],
   },
   robots: isPreview ? { index: false, follow: false } : { index: true, follow: true },
 };

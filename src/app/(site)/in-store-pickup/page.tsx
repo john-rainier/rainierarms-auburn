@@ -27,6 +27,7 @@ export default async function InStorePickupPage() {
       imageObjectPosition={hero.objectPosition}
       path="/in-store-pickup/"
       breadcrumbName="In-Store Pickup"
+      faqHeading="Pickup FAQ"
       specs={[
         { label: "Ask first", value: contact.phoneDisplay },
         { label: "Checkout", value: "Place the order on RainierArms.com" },
@@ -48,7 +49,15 @@ export default async function InStorePickupPage() {
         },
         {
           heading: "Hours & Directions",
-          copy: `The flagship is at 2504 Auburn Way N, Auburn, WA 98002. Hours: ${contact.hoursDisplay}. Online checkout: ${ONLINE_STORE_URL}`,
+          copy: (
+            <>
+              The flagship is at 2504 Auburn Way N, Auburn, WA 98002. Hours: {contact.hoursDisplay}.{" "}
+              <a className="underline underline-offset-4" href={ONLINE_STORE_URL}>
+                Place an order on RainierArms.com
+              </a>
+              .
+            </>
+          ),
         },
       ]}
       faqs={PICKUP_FAQS}

@@ -21,8 +21,8 @@ export const metadata = pageMetadata({
 
 export default async function FflTransfersPage() {
   const [contact, photos] = await Promise.all([getStoreContact(), getFeaturedPhotoMap()]);
-  const hero = resolvePhoto(photos, "ffl-hero", SHOWCASE.fflCounter);
-  const processPhoto = resolvePhoto(photos, "ffl-split", SHOWCASE.buildingFront);
+  const hero = resolvePhoto(photos, "ffl-hero", SHOWCASE.opticsIsland);
+  const processPhoto = resolvePhoto(photos, "ffl-split", SHOWCASE.storefront);
 
   return (
     <>
@@ -50,7 +50,7 @@ export default async function FflTransfersPage() {
         body="Call first with the make, model, and sending dealer. Have the seller ship to Rainier Arms, 2504 Auburn Way N, Auburn, WA 98002. If the seller does not have the license on file, the store can send a copy."
         image={processPhoto.src}
         imageAlt={processPhoto.alt}
-        imageObjectPosition={processPhoto.objectPosition}
+        imageObjectPosition={processPhoto.objectPosition ?? "left center"}
         specs={[
           { label: "Call first", value: contact.phoneDisplay },
           { label: "Ship to", value: STORE_ADDRESS.full },

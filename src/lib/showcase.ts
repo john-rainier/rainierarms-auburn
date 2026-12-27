@@ -1,59 +1,41 @@
 export const SHOWCASE = {
   buildingFront: {
-    src: "/images/auburn-flagship-exterior.jpg",
-    alt: "Front of the Rainier Arms Auburn flagship at 2504 Auburn Way N, with the Rainier Arms sign, American flag, and storefront entrance",
+    src: "/images/showroom/pickup-auburn-storefront-landscape-crop.jpg",
+    alt: "Rainier Arms Auburn headquarters storefront at 2504 Auburn Way N, with the Rainier Arms sign, American flag, and entrance",
+    objectPosition: "left center",
   },
-  buildingContact: {
-    src: "/images/auburn-storefront-contact.jpg",
-    alt: "Rainier Arms Auburn storefront at 2504 Auburn Way N under an overcast sky",
+  storefront: {
+    src: "/images/showroom/pickup-auburn-storefront-landscape-crop.jpg",
+    alt: "Rainier Arms Auburn headquarters storefront at 2504 Auburn Way N, with the Rainier Arms sign, American flag, and entrance",
+    objectPosition: "left center",
   },
-  showroomWide: {
-    src: "/images/showroom/auburn-showroom-wide.jpg",
-    alt: "Rainier Arms Auburn flagship exterior at 2504 Auburn Way N, reserved for the incoming wide showroom photograph",
+  opticsIsland: {
+    src: "/images/showroom/ffl-transfers-showroom-optics-island.jpg",
+    alt: "Rainier Arms showroom optics island with glass cases of red dots, lights, and accessories",
   },
-  showroomInterior: {
-    src: "/images/showroom/auburn-showroom-interior.jpg",
-    alt: "Rainier Arms Auburn storefront, reserved for the incoming showroom interior photograph",
+  staccatoSuppressed: {
+    src: "/images/editorial/hero-1-staccato-2011-suppressed-moody.jpg",
+    alt: "Staccato 2011 pistol with red-dot optic, weapon light, and suppressor on a wood bench",
   },
-  gunsmithBench: {
-    src: "/images/showroom/auburn-gunsmith-bench.jpg",
-    alt: "Rainier Arms Auburn flagship, reserved for the incoming onsite gunsmithing bench photograph",
+  holosunOptics: {
+    src: "/images/editorial/hero-2-holosun-optics-dark-closeup.jpg",
+    alt: "Holosun red-dot optics mounted on a black rifle rail in a dark close-up",
   },
-  fflCounter: {
-    src: "/images/showroom/auburn-ffl-counter.jpg",
-    alt: "Rainier Arms Auburn storefront, reserved for the incoming FFL counter photograph",
+  laugoAlien: {
+    src: "/images/editorial/hero-3-laugo-alien-optic-black-studio.png",
+    alt: "Laugo Alien pistol with red-dot optic and gold trigger on a black studio background",
   },
-  customBuild: {
-    src: "/images/editorial/custom-build.jpg",
-    alt: "Custom textured rifle with optic and light resting on a weathered equipment crate",
+  custom2011: {
+    src: "/images/editorial/gunsmithing-custom-2011-optic-and-light.jpg",
+    alt: "Custom 2011 pistol with red-dot optic, weapon light, and purple grips on a workbench",
   },
-  suppressedHost: {
-    src: "/images/editorial/suppressed-host.jpg",
-    alt: "Tan suppressed rifle with holographic sight beside a suppressed pistol on a wood bench",
+  suppressorPistol: {
+    src: "/images/editorial/suppressors-custom-pistol-and-suppressor-leather.jpg",
+    alt: "Custom pistol with threaded barrel beside a black suppressor on dark leather",
   },
-  fdeSuppressed: {
-    src: "/images/editorial/fde-suppressed-build.jpg",
-    alt: "FDE suppressed rifle with optic and light in a studio shot on black",
-  },
-  pistolOptics: {
-    src: "/images/editorial/pistol-optics.jpg",
-    alt: "Silver-slide pistol with a red-dot optic and weapon light",
-  },
-  customPistol: {
-    src: "/images/editorial/custom-pistol.jpg",
-    alt: "Black custom pistol with red dot on a star-cut metal plate",
-  },
-  engravedPistol: {
-    src: "/images/editorial/engraved-pistol.jpg",
-    alt: "Engraved pistol with a Trijicon SRO red-dot optic",
-  },
-  pistolPair: {
-    src: "/images/editorial/pistol-pair.jpg",
-    alt: "Two high-end pistols, one with a weapon light, on a dark mat",
-  },
-  suppressorDisplay: {
-    src: "/images/editorial/suppressor-display.jpg",
-    alt: "Suppressors and a suppressed rifle displayed on a counter",
+  staccatoPair: {
+    src: "/images/editorial/brands-staccato-hd-p4-pair-studio.jpg",
+    alt: "Staccato HD P4 and P4.5 pistols with red-dot optics on a dark studio background",
   },
 } as const;
 
@@ -64,10 +46,10 @@ export type ShowcaseImage = {
 };
 
 export const BUILD_GALLERY: ShowcaseImage[] = [
-  { ...SHOWCASE.customBuild, label: "Custom build" },
-  { ...SHOWCASE.suppressedHost, label: "Suppressed host" },
-  { ...SHOWCASE.pistolOptics, label: "Optic-ready pistol" },
-  { ...SHOWCASE.fdeSuppressed, label: "FDE suppressed build" },
-  { ...SHOWCASE.engravedPistol, label: "Engraved pistol" },
-  { ...SHOWCASE.suppressorDisplay, label: "Suppressor display" },
+  { ...SHOWCASE.staccatoSuppressed, label: "Staccato 2011" },
+  { ...SHOWCASE.holosunOptics, label: "Holosun optics" },
+  { ...SHOWCASE.laugoAlien, label: "Laugo Alien" },
+  { ...SHOWCASE.suppressorPistol, label: "Pistol and suppressor" },
+  { ...SHOWCASE.staccatoPair, label: "Staccato HD pair" },
+  { ...SHOWCASE.custom2011, label: "Custom 2011" },
 ];

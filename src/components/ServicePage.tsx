@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { FaqList } from "@/components/FaqList";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
@@ -36,6 +37,7 @@ export async function ServicePage({
   gallery,
   path,
   breadcrumbName,
+  faqHeading = "FAQ",
 }: {
   kicker: string;
   title: string;
@@ -44,12 +46,13 @@ export async function ServicePage({
   imageAlt: string;
   imageObjectPosition?: string;
   specs: { label: string; value: string }[];
-  sections: { heading: string; copy: string }[];
+  sections: { heading: string; copy: ReactNode }[];
   faqs: FaqItem[];
   splits?: ServiceSplit[];
   gallery?: { kicker: string; title: string; images: ShowcaseImage[] };
   path: string;
   breadcrumbName: string;
+  faqHeading?: string;
 }) {
   const contact = await getStoreContact();
 
@@ -96,7 +99,7 @@ export async function ServicePage({
       </section>
       <section className="container-pad pb-20">
         <p className="kicker">FAQ</p>
-        <h2 className="display mt-3 mb-8 text-[clamp(2rem,4vw,3.2rem)]">Questions we hear in store</h2>
+        <h2 className="display mt-3 mb-8 text-[clamp(2rem,4vw,3.2rem)]">{faqHeading}</h2>
         <FaqList items={faqs} />
       </section>
     </>

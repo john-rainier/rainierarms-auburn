@@ -18,7 +18,7 @@ export const metadata = pageMetadata({
 
 export default async function FaqPage() {
   const photos = await getFeaturedPhotoMap();
-  const hero = resolvePhoto(photos, "faq-hero", SHOWCASE.showroomInterior);
+  const hero = resolvePhoto(photos, "faq-hero", SHOWCASE.storefront);
 
   return (
     <>
@@ -50,7 +50,11 @@ export default async function FaqPage() {
           <p className="mb-6 max-w-2xl text-base leading-8 text-bone/80">
             Washington currently requires safety-training proof, a background check, and a
             ten-business-day wait before a dealer may deliver a firearm, unless an exception
-            applies. Read the Auburn buying guide for the longer explanation.
+            applies.{" "}
+            <a className="tap-link underline underline-offset-4" href="/blog/buying-a-firearm-in-washington-auburn/">
+              Read the Auburn buying guide
+            </a>{" "}
+            for the longer explanation.
           </p>
         </div>
         <div>

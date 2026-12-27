@@ -15,17 +15,23 @@ export async function GoogleReviews() {
             <h2 className="display mt-3 max-w-3xl text-[clamp(2rem,4vw,3.4rem)]">
               Rated at the Auburn flagship
             </h2>
-            <div className="mt-6 flex flex-wrap items-end gap-5">
-              <p className="font-display text-[clamp(3rem,6vw,4.6rem)] leading-none tracking-tight">
-                {data.rating.toFixed(1)}
-              </p>
-              <div>
-                <StarRating rating={data.rating} label={ratingLabel} />
-                <p className="mt-2 font-mono text-sm text-steel">
-                  {data.reviewCount} Google Reviews
+            {data.live ? (
+              <div className="mt-6 flex flex-wrap items-end gap-5">
+                <p className="font-display text-[clamp(3rem,6vw,4.6rem)] leading-none tracking-tight">
+                  {data.rating.toFixed(1)}
                 </p>
+                <div>
+                  <StarRating rating={data.rating} label={ratingLabel} />
+                  <p className="mt-2 font-mono text-sm text-steel">
+                    {data.reviewCount} Google Reviews
+                  </p>
+                </div>
               </div>
-            </div>
+            ) : (
+              <p className="mt-5 max-w-xl text-base leading-7 text-bone/80">
+                Read current Google reviews for the Auburn flagship.
+              </p>
+            )}
           </div>
           <a
             className="btn btn-primary w-fit"

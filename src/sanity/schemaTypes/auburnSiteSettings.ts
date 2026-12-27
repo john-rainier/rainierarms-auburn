@@ -21,7 +21,7 @@ export const auburnSiteSettings = defineType({
       group: "store",
       description:
         "Shown in the footer, Contact page, Visit bar, and other store-info spots. Default matches Google's live hours until John confirms weekday close.",
-      placeholder: "Mon–Sat 10:00 AM – 6:00 PM PT | Sun Closed",
+      placeholder: "Mon–Fri 10:00 AM – 7:00 PM PT | Sat 10:00 AM – 6:00 PM PT | Sun Closed",
       initialValue: LIVE_STORE_SETTINGS.hoursOverride,
     }),
     defineField({

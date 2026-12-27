@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { SITE_NAME, SITE_SHORT_NAME, SITE_URL } from "@/lib/site-config";
 
 const DEFAULT_OG_IMAGE = {
-  url: "/images/auburn-flagship-exterior.jpg",
+  url: "/images/showroom/pickup-auburn-storefront-landscape-crop.jpg",
   width: 2000,
-  height: 2000,
+  height: 1125,
 };
 
 export function canonicalPath(path: string): string {

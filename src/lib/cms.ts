@@ -233,9 +233,13 @@ export async function getFeaturedPhotoMap(): Promise<Record<string, FeaturedPhot
 export function resolvePhoto(
   photos: Record<string, FeaturedPhoto>,
   slot: string,
-  fallback: { src: string; alt: string },
+  fallback: { src: string; alt: string; objectPosition?: string },
 ): FeaturedPhoto {
-  return photos[slot] ?? { src: fallback.src, alt: fallback.alt };
+  return photos[slot] ?? {
+    src: fallback.src,
+    alt: fallback.alt,
+    objectPosition: fallback.objectPosition,
+  };
 }
 
 export function resolveGallery(photos: Record<string, FeaturedPhoto>): ShowcaseImage[] {

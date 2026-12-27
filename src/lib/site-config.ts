@@ -23,12 +23,25 @@ export const STORE_GEO = {
 } as const;
 
 export const STORE_HOURS = {
-  display: "Mon–Sat 10:00 AM – 6:00 PM PT | Sun Closed",
-  short: "Mon–Sat 10 AM – 6 PM PT · Sun Closed",
+  display: "Mon–Fri 10:00 AM – 7:00 PM PT | Sat 10:00 AM – 6:00 PM PT | Sun Closed",
+  short: "Mon–Fri 10 AM – 7 PM · Sat 10 AM – 6 PM PT · Sun Closed",
   days: "Monday–Saturday",
   open: "10:00 AM",
-  close: "6:00 PM",
+  weekdayClose: "7:00 PM",
+  saturdayClose: "6:00 PM",
   timezone: "America/Los_Angeles",
+  schema: [
+    {
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "10:00",
+      closes: "19:00",
+    },
+    {
+      dayOfWeek: "Saturday",
+      opens: "10:00",
+      closes: "18:00",
+    },
+  ],
 } as const;
 
 export const STORE_RATING = {
@@ -126,13 +139,8 @@ export const STORE_METRO_CITIES = [
   "Tacoma",
   "Puyallup",
   "Renton",
-  "Covington",
-  "Maple Valley",
   "Sumner",
   "Fife",
-  "Algona",
-  "Pacific",
-  "Seattle",
-  "Bellevue",
-  "Tukwila",
+  "Covington",
+  "Des Moines",
 ] as const;

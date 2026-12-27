@@ -14,9 +14,9 @@ export const metadata = pageMetadata({
 
 export default async function GunsmithingPage() {
   const [photos, contact] = await Promise.all([getFeaturedPhotoMap(), getStoreContact()]);
-  const hero = resolvePhoto(photos, "gunsmithing-hero", SHOWCASE.customBuild);
-  const bench = resolvePhoto(photos, "gunsmithing-1", SHOWCASE.gunsmithBench);
-  const finished = resolvePhoto(photos, "gunsmithing-2", SHOWCASE.fdeSuppressed);
+  const hero = resolvePhoto(photos, "gunsmithing-hero", SHOWCASE.custom2011);
+  const bench = resolvePhoto(photos, "gunsmithing-1", SHOWCASE.custom2011);
+  const finished = resolvePhoto(photos, "gunsmithing-2", SHOWCASE.staccatoSuppressed);
 
   return (
     <ServicePage
@@ -28,6 +28,7 @@ export default async function GunsmithingPage() {
       imageObjectPosition={hero.objectPosition}
       path="/gunsmithing/"
       breadcrumbName="Gunsmithing"
+      faqHeading="Gunsmithing FAQ"
       specs={[
         { label: "Onsite", value: "Gunsmithing available at the Auburn flagship" },
         { label: "Pricing", value: "Call for current services and pricing" },
@@ -37,7 +38,7 @@ export default async function GunsmithingPage() {
       sections={[
         {
           heading: "Gunsmithing at the Flagship",
-          copy: "Auburn is the headquarters storefront with onsite gunsmithing. This page does not publish a priced walk-in menu. Call the store to confirm the work you need.",
+          copy: "Auburn is the headquarters storefront with onsite gunsmithing. Call the store to confirm the work, timing, and current pricing before you bring a firearm in.",
         },
         {
           heading: "Services",

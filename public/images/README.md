@@ -2,30 +2,15 @@
 
 Overwrite these files in place. Keep the same filenames and the site will pick them up without a code change. Sanity `/studio/` Featured Photos can also replace any slot after Publish.
 
-## Auburn location / showroom pack
+## Curated pack
 
 | File | Used for |
 |---|---|
-| `auburn-flagship-exterior.jpg` | Homepage hero slide 1, contact, schema image |
-| `auburn-storefront-contact.jpg` | Secondary Auburn exterior |
-| `showroom/auburn-showroom-wide.jpg` | Homepage showroom split, showroom hero |
-| `showroom/auburn-showroom-interior.jpg` | FAQ hero, reserved interior |
-| `showroom/auburn-gunsmith-bench.jpg` | Gunsmithing bench split |
-| `showroom/auburn-ffl-counter.jpg` | FFL hero and homepage FFL split |
-
-Until the curated Auburn showroom pack arrives, the `showroom/` files are temporary stand-ins. Replace them with the high-resolution Auburn interiors.
-
-## Editorial enthusiast pack
-
-| File | Used for |
-|---|---|
-| `editorial/custom-build.jpg` | Hero slide 2, gunsmithing hero, gallery |
-| `editorial/suppressed-host.jpg` | Hero slide 3, suppressors hero |
-| `editorial/pistol-optics.jpg` | Hero slide 4, optics splits |
-| `editorial/fde-suppressed-build.jpg` | Gunsmithing and suppressors splits |
-| `editorial/custom-pistol.jpg` | Brands pistols split |
-| `editorial/engraved-pistol.jpg` | Showroom pistols split, gallery |
-| `editorial/pistol-pair.jpg` | Showroom firearms split, brands hero |
-| `editorial/suppressor-display.jpg` | Suppressors display split, gallery |
-
-Replace any editorial file with the official high-resolution Rainier Arms product shot of the same subject.
+| `editorial/hero-1-staccato-2011-suppressed-moody.jpg` | Homepage hero slide 1, blog hero, gunsmithing finished split |
+| `editorial/hero-2-holosun-optics-dark-closeup.jpg` | Homepage hero slide 2, showroom optics split, brands optics split |
+| `editorial/hero-3-laugo-alien-optic-black-studio.png` | Homepage hero slide 3, gallery |
+| `showroom/pickup-auburn-storefront-landscape-crop.jpg` | Homepage hero slide 4, showroom/contact/pickup/about/faq/ammo heroes |
+| `editorial/gunsmithing-custom-2011-optic-and-light.jpg` | Homepage gunsmithing split, gunsmithing hero and bench |
+| `showroom/ffl-transfers-showroom-optics-island.jpg` | Homepage FFL split, FFL hero. Caption as a Rainier Arms showroom optics island until the location is confirmed. |
+| `editorial/suppressors-custom-pistol-and-suppressor-leather.jpg` | Suppressors hero and host split, gallery |
+| `editorial/brands-staccato-hd-p4-pair-studio.jpg` | Showroom firearms split, brands hero, gallery |

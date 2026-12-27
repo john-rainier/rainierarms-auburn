@@ -6,7 +6,7 @@ export async function VisitBar() {
 
   return (
     <div className="border-y border-hairline bg-charcoal">
-      <div className="container-pad grid grid-cols-1 gap-4 py-4 md:grid-cols-4 md:items-end">
+      <div className="container-pad grid grid-cols-1 gap-2 py-3 md:grid-cols-4 md:items-end md:gap-4 md:py-4">
         <div className="min-w-0">
           <p className="kicker">Address</p>
           <p className="mt-1 text-sm leading-6">{STORE_ADDRESS.full}</p>
@@ -19,9 +19,9 @@ export async function VisitBar() {
         </div>
         <div className="min-w-0">
           <p className="kicker">Hours</p>
-          <p className="mt-1 font-mono text-sm leading-6">{contact.hoursDisplay}</p>
+          <p className="mt-1 font-mono text-sm leading-6">{contact.hoursShort}</p>
         </div>
-        <div className="flex items-end">
+        <div className="hidden items-end md:flex">
           <a className="btn btn-primary w-full md:w-auto" href={DIRECTIONS_URL} target="_blank" rel="noreferrer">
             Get Directions
           </a>

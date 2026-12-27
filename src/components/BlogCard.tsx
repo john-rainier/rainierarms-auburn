@@ -20,8 +20,8 @@ export function BlogCard({
   const Heading = heading;
 
   return (
-    <Link href={href} className="group block">
-      <div className="relative min-h-[360px] overflow-hidden md:min-h-[280px] md:aspect-[16/10]">
+    <Link href={href} className="group block bg-graphite">
+      <div className="relative min-h-[360px] overflow-hidden">
         <Image
           src={image}
           alt={title}

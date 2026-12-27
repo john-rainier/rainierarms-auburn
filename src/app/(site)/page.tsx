@@ -60,9 +60,9 @@ export default async function HomePage() {
       objectPosition: photo.objectPosition,
     };
   });
-  const showroomPhoto = resolvePhoto(photos, "home-showroom", SHOWCASE.showroomWide);
-  const gunsmithingPhoto = resolvePhoto(photos, "home-gunsmithing", SHOWCASE.customBuild);
-  const fflPhoto = resolvePhoto(photos, "home-ffl", SHOWCASE.fflCounter);
+  const showroomPhoto = resolvePhoto(photos, "home-showroom", SHOWCASE.storefront);
+  const gunsmithingPhoto = resolvePhoto(photos, "home-gunsmithing", SHOWCASE.custom2011);
+  const fflPhoto = resolvePhoto(photos, "home-ffl", SHOWCASE.opticsIsland);
 
   return (
     <>
@@ -114,7 +114,7 @@ export default async function HomePage() {
         body="Rainier Arms opened in Auburn in 2005. This is the headquarters flagship for serious enthusiasts: a floor built for handling Washington-compliant firearms, high-end optics, and gear, then talking through the setup with staff who know the product."
         image={showroomPhoto.src}
         imageAlt={showroomPhoto.alt}
-        imageObjectPosition={showroomPhoto.objectPosition}
+        imageObjectPosition={showroomPhoto.objectPosition ?? "left center"}
         href="/showroom/"
         cta="Tour the Showroom"
         specs={[
@@ -168,18 +168,19 @@ export default async function HomePage() {
             Serving South King County & the South Sound
           </h2>
           <p className="mt-5 max-w-2xl text-base leading-8 text-bone/80">
-            Customers visit the Auburn flagship from nearby cities for the showroom, transfers, and
-            gunsmithing. Nearby-city visit intent lives on the contact page so the homepage stays
-            focused on the Auburn store.
+            Enthusiasts drive in from Kent, Federal Way, Tacoma, Puyallup, and across South King
+            County for the headquarters showroom, transfers, and onsite gunsmithing.
           </p>
-          <div className="mt-8">
-            <SpecTable
-              rows={STORE_METRO_CITIES.slice(0, 8).map((city) => ({
-                label: city,
-                value: "Visit the Auburn flagship",
-              }))}
-            />
-          </div>
+          <ul className="mt-8 grid grid-cols-2 gap-x-8 border-t border-hairline">
+            {STORE_METRO_CITIES.map((city) => (
+              <li
+                key={city}
+                className="flex min-h-11 items-center border-b border-hairline font-mono text-[0.72rem] uppercase tracking-[0.14em] text-bone"
+              >
+                {city}
+              </li>
+            ))}
+          </ul>
           <Link href="/contact/" className="btn btn-ghost mt-8 w-fit">
             Hours & Directions
           </Link>
@@ -206,7 +207,7 @@ export default async function HomePage() {
             </Link>
           </div>
         </div>
-        <div className="md-container-pad grid md:grid-cols-3 md:gap-6 md:pb-16">
+        <div className="grid gap-px bg-hairline md:grid-cols-3">
           {latestPosts.map((post) => (
             <BlogCard
               key={post.slug}

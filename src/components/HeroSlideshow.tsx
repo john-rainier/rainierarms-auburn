@@ -209,17 +209,8 @@ export function HeroSlideshow({ slides = DEFAULT_HERO_SLIDES }: { slides?: reado
         })}
       </div>
 
-      <div className="absolute inset-0 bg-gradient-to-r from-graphite via-graphite/85 to-graphite/15" />
-      <div className="absolute inset-0 bg-gradient-to-t from-graphite via-transparent to-graphite/30" />
-      <div className="hero-lens-vignette pointer-events-none absolute inset-0" />
-      <div className="hero-lens-sheen pointer-events-none absolute inset-0" />
-
-      <div className="hero-plane hero-plane-hud pointer-events-none absolute inset-0">
-        <span className="hero-bracket hero-bracket-tl" />
-        <span className="hero-bracket hero-bracket-tr" />
-        <span className="hero-bracket hero-bracket-bl" />
-        <span className="hero-bracket hero-bracket-br" />
-      </div>
+      <div className="absolute inset-0 bg-gradient-to-r from-graphite via-graphite/80 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-t from-graphite via-transparent to-graphite/20" />
 
       <div className="hero-tracker">
         <p className="hero-tracker-label">{slide.label}</p>
@@ -267,7 +258,6 @@ export function HeroSlideshow({ slides = DEFAULT_HERO_SLIDES }: { slides?: reado
             </button>
           )}
         </div>
-        <p className="hero-tracker-geo">47.33° N · 122.22° W // Auburn HQ</p>
       </div>
 
       <p className="sr-only" aria-live="polite">

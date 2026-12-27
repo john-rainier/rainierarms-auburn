@@ -25,7 +25,7 @@ const posts: BlogPost[] = [
     modified: "2026-12-27T12:00:00",
     excerpt:
       "A practical Auburn guide to buying a firearm in Washington: ID, current safety-training proof, the background check, and the ten-business-day wait.",
-    featuredImage: "/images/auburn-flagship-exterior.jpg",
+    featuredImage: "/images/editorial/hero-1-staccato-2011-suppressed-moody.jpg",
     categories: [{ name: "Buying Guides", slug: "buying-guides" }],
     tags: [{ name: "Washington", slug: "washington" }],
     contentHtml: `
@@ -50,7 +50,7 @@ const posts: BlogPost[] = [
     modified: "2026-12-27T12:00:00",
     excerpt:
       "How to start an FFL transfer at Rainier Arms Auburn, what to confirm before a firearm ships, and why the current Washington transfer fee is quoted by phone.",
-    featuredImage: "/images/auburn-storefront-contact.jpg",
+    featuredImage: "/images/showroom/ffl-transfers-showroom-optics-island.jpg",
     categories: [{ name: "Buying Guides", slug: "buying-guides" }],
     tags: [{ name: "FFL", slug: "ffl" }],
     contentHtml: `
@@ -62,7 +62,7 @@ const posts: BlogPost[] = [
 <h2>Washington pickup rules still apply</h2>
 <p>A transfer is not a same-day pickup. Washington generally requires background-check clearance and ten business days from the date the dealer requested the background check before a dealer may deliver a firearm. Current safety-training proof may also apply.</p>
 <h2>Fee</h2>
-<p>Call (253) 218-2999 for the current Washington transfer fee. This page does not list a dollar amount until the Auburn counter confirms it.</p>
+<p>Call (253) 218-2999 for the current Washington transfer fee before the firearm ships.</p>
 <p>Full process details live on the <a href="/ffl-transfers/">Auburn FFL transfers</a> page.</p>
 `.trim(),
   },
@@ -74,7 +74,7 @@ const posts: BlogPost[] = [
     modified: "2026-12-27T12:00:00",
     excerpt:
       "What to ask the Rainier Arms Auburn counter about suppressors: Washington use rules, federal registration, and why you should call before you visit.",
-    featuredImage: "/images/auburn-flagship-exterior.jpg",
+    featuredImage: "/images/editorial/suppressors-custom-pistol-and-suppressor-leather.jpg",
     categories: [{ name: "Buying Guides", slug: "buying-guides" }],
     tags: [{ name: "Suppressors", slug: "suppressors" }],
     contentHtml: `
@@ -82,7 +82,7 @@ const posts: BlogPost[] = [
 <h2>Lawful use in Washington</h2>
 <p>Washington restricts use of a suppressor unless it is legally registered and possessed in accordance with federal law. Ask the store how current federal registration works for your situation. Do not assume a suppressor may be used in Washington without that registration.</p>
 <h2>No same-day promise</h2>
-<p>Timing depends on the current federal and Washington process. This guide does not promise same-day suppressor pickup.</p>
+<p>Timing depends on the current federal and Washington process. Call the store before you plan a pickup.</p>
 <h2>Browse, then call</h2>
 <p>You can <a href="https://www.rainierarms.com/complete-firearms-class-iii/nfa/">browse NFA products online</a> on RainierArms.com. Not every listed NFA item can be transferred to a Washington resident. Confirm with the Auburn counter first.</p>
 <p>See the <a href="/suppressors/">Auburn suppressors</a> page for the local overview.</p>
@@ -96,13 +96,13 @@ const posts: BlogPost[] = [
     modified: "2026-12-27T12:00:00",
     excerpt:
       "Buy ammunition in person at the Rainier Arms Auburn flagship. Call ahead for current shelf stock, or browse the national catalog online.",
-    featuredImage: "/images/auburn-storefront-contact.jpg",
+    featuredImage: "/images/showroom/pickup-auburn-storefront-landscape-crop.jpg",
     categories: [{ name: "Buying Guides", slug: "buying-guides" }],
     tags: [{ name: "Ammunition", slug: "ammunition" }],
     contentHtml: `
 <p>Ammunition at Rainier Arms Auburn is an in-store visit. Stock changes, so call <a href="tel:+12532182999">(253) 218-2999</a> if you need a specific caliber before you drive over.</p>
 <h2>Ask what is on the shelf</h2>
-<p>Staff can tell you what is available at 2504 Auburn Way N. This guide does not list calibers, prices, or quantities.</p>
+<p>Staff can tell you what is available at 2504 Auburn Way N. Call ahead if you need a specific caliber.</p>
 <h2>Shop online if you prefer</h2>
 <p>Browse ammunition on <a href="https://www.rainierarms.com/">RainierArms.com</a>. Checkout stays on the national store. Local pickup, when offered, is explained on the <a href="/in-store-pickup/">in-store pickup</a> page.</p>
 <p>See <a href="/ammunition/">Ammunition at the Auburn Flagship</a> for the store page.</p>
@@ -111,18 +111,18 @@ const posts: BlogPost[] = [
   {
     id: 5,
     slug: "visiting-rainier-arms-auburn-from-kent-federal-way-tacoma-puyallup",
-    title: "Visiting Rainier Arms Auburn from Kent, Federal Way, Tacoma, and Puyallup",
+    title: "Visiting Rainier Arms Auburn from Nearby Cities",
     date: "2026-12-27T12:00:00",
     modified: "2026-12-27T12:00:00",
     excerpt:
       "Directions, hours, and what to expect when you visit the Rainier Arms Auburn flagship from Kent, Federal Way, Tacoma, Puyallup, and nearby South King cities.",
-    featuredImage: "/images/auburn-flagship-exterior.jpg",
+    featuredImage: "/images/showroom/pickup-auburn-storefront-landscape-crop.jpg",
     categories: [{ name: "Store Updates", slug: "store-updates" }],
     tags: [{ name: "Visit", slug: "visit" }],
     contentHtml: `
 <p>The Rainier Arms flagship is at 2504 Auburn Way N, Auburn, WA 98002. Customers drive in from Kent, Federal Way, Tacoma, Puyallup, Renton, and nearby South King County cities for the showroom, FFL transfers, and onsite gunsmithing.</p>
 <h2>Hours and phone</h2>
-<p>Call <a href="tel:+12532182999">(253) 218-2999</a>. Default posted hours are Monday–Saturday, 10:00 AM–6:00 PM PT. Closed Sunday. Hours can change, so check the <a href="/contact/">contact page</a> before you leave.</p>
+<p>Call <a href="tel:+12532182999">(253) 218-2999</a>. Posted hours are Monday–Friday, 10:00 AM–7:00 PM PT, Saturday 10:00 AM–6:00 PM PT, and closed Sunday. Check the <a href="/contact/">contact page</a> before you leave.</p>
 <h2>What the store is</h2>
 <p>Auburn is the headquarters and flagship retail showroom. It is not a shooting range. Come in to see firearms, optics, and gear that are lawful to sell in Washington, and ask staff about transfers or gunsmithing.</p>
 <h2>Plan the visit</h2>

@@ -6,6 +6,7 @@ import {
   STORE_ADDRESS,
   STORE_EMAIL,
   STORE_GEO,
+  STORE_HOURS,
   STORE_METRO_CITIES,
   STORE_PHONE_TEL,
 } from "@/lib/site-config";
@@ -23,7 +24,7 @@ export function localBusinessSchema(contact?: {
     "@id": `${SITE_URL}/#store`,
     name: SITE_NAME,
     url: `${SITE_URL}/`,
-    image: `${SITE_URL}/images/auburn-flagship-exterior.jpg`,
+    image: `${SITE_URL}/images/showroom/pickup-auburn-storefront-landscape-crop.jpg`,
     telephone: contact?.telephone ?? STORE_PHONE_TEL,
     email: contact?.email ?? STORE_EMAIL,
     foundingDate: "2005",
@@ -41,14 +42,10 @@ export function localBusinessSchema(contact?: {
       longitude: STORE_GEO.longitude,
     },
     hasMap: MAPS_URL,
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-        opens: "10:00",
-        closes: "18:00",
-      },
-    ],
+    openingHoursSpecification: STORE_HOURS.schema.map((entry) => ({
+      "@type": "OpeningHoursSpecification",
+      ...entry,
+    })),
     areaServed: STORE_METRO_CITIES.map((name) => ({
       "@type": "City",
       name,

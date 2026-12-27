@@ -73,7 +73,9 @@ function FooterLinkColumn({
 
 export async function Footer() {
   const [reviews, contact] = await Promise.all([getGoogleReviews(), getStoreContact()]);
-  const ratingLabel = formatStoreRatingLabel(reviews.rating, reviews.reviewCount, reviews.live);
+  const ratingLabel = reviews.live
+    ? formatStoreRatingLabel(reviews.rating, reviews.reviewCount, true)
+    : null;
 
   return (
     <footer className="footer-site">
@@ -81,7 +83,7 @@ export async function Footer() {
         <div className="container-pad grid items-start gap-x-10 gap-y-12 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1.1fr_0.75fr_0.75fr] lg:gap-x-12">
           <div className="min-w-0">
             <p className="kicker">Headquarters & Flagship</p>
-            <h2 className="display mt-3 text-[clamp(1.85rem,2.6vw,2.45rem)]">{SITE_NAME}</h2>
+            <p className="display mt-3 text-[clamp(1.85rem,2.6vw,2.45rem)]">{SITE_NAME}</p>
             <p className="mt-3 font-mono text-xs tracking-[0.16em] text-steel uppercase">
               Auburn, WA · Est. 2005
             </p>
@@ -89,7 +91,7 @@ export async function Footer() {
               Headquarters flagship for serious enthusiasts. High-end firearms, optics, onsite
               gunsmithing, and FFL transfers at 2504 Auburn Way N.
             </p>
-            <p className="mt-4 font-mono text-sm leading-6">{ratingLabel}</p>
+            {ratingLabel ? <p className="mt-4 font-mono text-sm leading-6">{ratingLabel}</p> : null}
           </div>
 
           <div className="min-w-0">

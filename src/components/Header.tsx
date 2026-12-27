@@ -80,7 +80,6 @@ export function Header({
                 width={168}
                 height={22}
                 className="h-5 w-auto max-w-[148px] object-contain sm:h-6 sm:max-w-[188px]"
-                priority
               />
               <span className="whitespace-nowrap font-mono text-[9px] uppercase tracking-[0.16em] text-bone/80 sm:text-[10px]">
                 Auburn, WA · HQ
@@ -128,9 +127,20 @@ export function Header({
           className="fixed inset-0 z-40 flex flex-col bg-[#141618] min-[1280px]:hidden"
         >
           <div className="container-pad flex h-16 items-center justify-between border-b border-hairline">
-            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-bone/80">
-              Auburn, WA · HQ
-            </span>
+            <Link href="/" className="flex min-h-11 items-center gap-3" onClick={() => setOpen(false)}>
+              <span className="flex min-w-0 flex-col justify-center gap-0.5">
+                <Image
+                  src="/brand/rainier-arms-long-logo-white.svg"
+                  alt="Rainier Arms"
+                  width={168}
+                  height={22}
+                  className="h-5 w-auto max-w-[148px] object-contain"
+                />
+                <span className="whitespace-nowrap font-mono text-[9px] uppercase tracking-[0.16em] text-bone/80">
+                  Auburn, WA · HQ
+                </span>
+              </span>
+            </Link>
             <button
               type="button"
               className="btn btn-ghost min-h-12"
@@ -140,7 +150,7 @@ export function Header({
               Close
             </button>
           </div>
-          <nav className="container-pad flex min-h-0 flex-1 flex-col overflow-y-auto py-3" aria-label="Mobile">
+          <nav className="container-pad flex min-h-0 flex-1 flex-col overflow-y-auto py-1" aria-label="Mobile">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
@@ -166,8 +176,8 @@ export function Header({
               Guides
             </Link>
           </nav>
-          <div className="container-pad border-t border-hairline py-4">
-            <p className="mb-3 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-steel">
+          <div className="container-pad border-t border-hairline py-3">
+            <p className="mb-2 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-steel">
               {hoursDisplay}
             </p>
             <a className="btn btn-primary w-full" href={`tel:${phoneTel}`} onClick={() => setOpen(false)}>

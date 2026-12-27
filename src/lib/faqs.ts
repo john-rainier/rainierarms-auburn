@@ -15,7 +15,7 @@ export const STORE_FAQS: FaqItem[] = [
   {
     question: "What are the Auburn store hours?",
     answer:
-      "Monday–Saturday, 10:00 AM–6:00 PM PT. Closed Sunday. Call (253) 218-2999 if you are visiting on a holiday.",
+      "Monday–Friday, 10:00 AM–7:00 PM PT. Saturday, 10:00 AM–6:00 PM PT. Closed Sunday. Call (253) 218-2999 if you are visiting on a holiday.",
   },
   {
     question: "Is there a shooting range at the Auburn store?",
@@ -69,7 +69,7 @@ export const SUPPRESSOR_FAQS: FaqItem[] = [
   {
     question: "Can I pick up a suppressor the same day?",
     answer:
-      "Do not plan on same-day pickup. Timing depends on the current federal and Washington process. Call the store.",
+      "Timing depends on the current federal and Washington process. Call the store before you plan a pickup.",
   },
 ];
 
@@ -77,7 +77,7 @@ export const GUNSMITHING_FAQS: FaqItem[] = [
   {
     question: "Does the Auburn store offer gunsmithing?",
     answer:
-      "The Rainier Arms contact page lists gunsmithing available onsite at the Auburn store. Call (253) 218-2999 to confirm the service you need.",
+      "Yes. Gunsmithing is available onsite at the Auburn flagship. Call (253) 218-2999 to confirm the service you need.",
   },
   {
     question: "How much does gunsmithing cost?",
@@ -93,12 +93,12 @@ export const SHOWROOM_FAQS: FaqItem[] = [
   {
     question: "What can I see in the Auburn flagship showroom?",
     answer:
-      "The Auburn floor is a retail showroom for firearms, optics, and gear that are lawful to sell in Washington. Staff can explain current inventory. This site does not publish an in-stock brand list.",
+      "The Auburn floor is a retail showroom for firearms, optics, and gear that are lawful to sell in Washington. Staff can walk you through current inventory.",
   },
   {
-    question: "Do you sell AR-15 rifles in Washington?",
+    question: "What firearms can I buy in Washington at the Auburn store?",
     answer:
-      "Washington restricts the sale of firearms defined as assault weapons. Ask Auburn staff what is lawful to sell in Washington. This site does not offer AR-15s for sale.",
+      "Washington restricts the sale of firearms defined as assault weapons. Ask Auburn staff what is lawful to sell in Washington, including handguns where lawful and other compliant platforms.",
   },
   {
     question: "Is there a shooting range at the Auburn showroom?",
@@ -115,11 +115,10 @@ export const PICKUP_FAQS: FaqItem[] = [
   {
     question: "Can I pick up a firearm the same day?",
     answer:
-      "Do not plan on same-day firearm pickup. Washington dealer delivery still follows background-check, waiting-period, and current safety-training rules.",
+      "Washington dealer delivery still follows background-check, waiting-period, and current safety-training rules. Call the store before you plan a pickup.",
   },
   {
     question: "Where do I place the order?",
-    answer:
-      "Checkout stays on RainierArms.com. This Auburn page explains local pickup and does not replace the online store.",
+    answer: "Place the order on RainierArms.com. The Auburn flagship handles local pickup questions.",
   },
 ];

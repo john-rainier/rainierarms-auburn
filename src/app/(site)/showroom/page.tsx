@@ -21,11 +21,10 @@ export const metadata = pageMetadata({
 
 export default async function ShowroomPage() {
   const [photos, contact] = await Promise.all([getFeaturedPhotoMap(), getStoreContact()]);
-  const hero = resolvePhoto(photos, "showroom-hero", SHOWCASE.showroomWide);
-  const firearms = resolvePhoto(photos, "showroom-1", SHOWCASE.pistolPair);
-  const optics = resolvePhoto(photos, "showroom-2", SHOWCASE.pistolOptics);
-  const selection = resolvePhoto(photos, "showroom-3", SHOWCASE.customBuild);
-  const pistols = resolvePhoto(photos, "showroom-4", SHOWCASE.engravedPistol);
+  const hero = resolvePhoto(photos, "showroom-hero", SHOWCASE.storefront);
+  const firearms = resolvePhoto(photos, "showroom-1", SHOWCASE.staccatoPair);
+  const optics = resolvePhoto(photos, "showroom-2", SHOWCASE.holosunOptics);
+  const selection = resolvePhoto(photos, "showroom-3", SHOWCASE.custom2011);
 
   return (
     <>
@@ -44,13 +43,13 @@ export default async function ShowroomPage() {
         body="Walk the headquarters floor for high-end firearms, optics, and enthusiast gear. Staff can explain what is lawful to sell in Washington."
         image={hero.src}
         imageAlt={hero.alt}
-        imageObjectPosition={hero.objectPosition}
+        imageObjectPosition={hero.objectPosition ?? "left center"}
       />
       <VisitBar />
       <SplitSection
         kicker="01  /  In Person"
         title="Firearms You Can See in Person"
-        body="The Auburn flagship is built for comparison. Handle Washington-compliant firearms, check fit, and talk with staff before you buy. This page does not list restricted rifles for sale."
+        body="The Auburn flagship is built for comparison. Handle Washington-compliant firearms, check fit, and talk with staff before you buy."
         image={firearms.src}
         imageAlt={firearms.alt}
         imageObjectPosition={firearms.objectPosition}
@@ -87,25 +86,9 @@ export default async function ShowroomPage() {
           { label: "Phone", value: contact.phoneDisplay },
         ]}
       />
-      <SplitSection
-        reverse
-        tone="charcoal"
-        kicker="04  /  Pistols"
-        title="High-End Pistols on the Flagship Floor"
-        body="Compare optic-ready pistols, lights, and setup in person. Call the store to confirm what is in the Auburn showroom today."
-        image={pistols.src}
-        imageAlt={pistols.alt}
-        imageObjectPosition={pistols.objectPosition}
-        href="/brands/"
-        cta="Featured Brands"
-        specs={[
-          { label: "Pistols", value: "Call to confirm current floor stock" },
-          { label: "Setup", value: "Optics, lights, and fit" },
-        ]}
-      />
       <PhotoMosaic
         kicker="Gallery"
-        title="Enthusiast builds and gear"
+        title="High-end pistols, optics, and enthusiast gear"
         images={resolveGallery(photos)}
       />
       <section className="container-pad grid gap-12 py-16 lg:grid-cols-2">
@@ -122,7 +105,7 @@ export default async function ShowroomPage() {
       </section>
       <section className="container-pad pb-20">
         <p className="kicker">FAQ</p>
-        <h2 className="display mt-3 mb-8 text-[clamp(2rem,4vw,3.2rem)]">Showroom questions</h2>
+        <h2 className="display mt-3 mb-8 text-[clamp(2rem,4vw,3.2rem)]">Showroom FAQ</h2>
         <FaqList items={SHOWROOM_FAQS} />
       </section>
     </>

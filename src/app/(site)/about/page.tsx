@@ -19,7 +19,7 @@ export const metadata = pageMetadata({
 
 export default async function AboutPage() {
   const [contact, photos] = await Promise.all([getStoreContact(), getFeaturedPhotoMap()]);
-  const hero = resolvePhoto(photos, "about-hero", SHOWCASE.buildingContact);
+  const hero = resolvePhoto(photos, "about-hero", SHOWCASE.storefront);
 
   return (
     <>
@@ -42,8 +42,9 @@ export default async function AboutPage() {
         kicker="Heritage"
         title="Founded in Auburn"
         body="Rainier Arms was founded in 2005. The Auburn flagship is the original headquarters storefront, connected to the national catalog at RainierArms.com."
-        image={SHOWCASE.buildingContact.src}
-        imageAlt={SHOWCASE.buildingContact.alt}
+        image={SHOWCASE.storefront.src}
+        imageAlt={SHOWCASE.storefront.alt}
+        imageObjectPosition="left center"
         href="/contact/"
         cta="Visit the Store"
         specs={[
