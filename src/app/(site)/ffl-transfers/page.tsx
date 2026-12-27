@@ -1,0 +1,120 @@
+import { FaqList } from "@/components/FaqList";
+import { JsonLd } from "@/components/JsonLd";
+import { PageHero } from "@/components/PageHero";
+import { SpecTable } from "@/components/SpecTable";
+import { SplitSection } from "@/components/SplitSection";
+import { VisitBar } from "@/components/VisitBar";
+import { getFeaturedPhotoMap, getStoreContact, resolvePhoto } from "@/lib/cms";
+import { FFL_TRANSFER_FAQS } from "@/lib/faqs";
+import { pageMetadata } from "@/lib/metadata";
+import { breadcrumbListSchema, faqSchema } from "@/lib/schema";
+import { SHOWCASE } from "@/lib/showcase";
+import { STORE_ADDRESS } from "@/lib/site-config";
+
+export const metadata = pageMetadata({
+  title: "FFL Transfers in Auburn, WA | Rainier Arms Flagship",
+  description:
+    "Transfer a firearm through Rainier Arms in Auburn, WA. Learn the Washington dealer process and how to start your FFL paperwork at the flagship store.",
+  path: "/ffl-transfers/",
+  absoluteTitle: true,
+});
+
+export default async function FflTransfersPage() {
+  const [contact, photos] = await Promise.all([getStoreContact(), getFeaturedPhotoMap()]);
+  const hero = resolvePhoto(photos, "ffl-hero", SHOWCASE.fflCounter);
+  const processPhoto = resolvePhoto(photos, "ffl-split", SHOWCASE.buildingFront);
+
+  return (
+    <>
+      <JsonLd
+        data={[
+          faqSchema(FFL_TRANSFER_FAQS),
+          breadcrumbListSchema([
+            { name: "Auburn Flagship", path: "/" },
+            { name: "FFL Transfers", path: "/ffl-transfers/" },
+          ]),
+        ]}
+      />
+      <PageHero
+        kicker="FFL Transfers · Auburn, WA"
+        title="FFL Transfers in Auburn, WA"
+        body="Bought a firearm online or from another dealer? Call the Auburn flagship before it ships, then start the Washington dealer process at the counter."
+        image={hero.src}
+        imageAlt={hero.alt}
+        imageObjectPosition={hero.objectPosition}
+      />
+      <VisitBar />
+      <SplitSection
+        kicker="The Process"
+        title="How a Transfer Works at the Auburn Flagship"
+        body="Call first with the make, model, and sending dealer. Have the seller ship to Rainier Arms, 2504 Auburn Way N, Auburn, WA 98002. If the seller does not have the license on file, the store can send a copy."
+        image={processPhoto.src}
+        imageAlt={processPhoto.alt}
+        imageObjectPosition={processPhoto.objectPosition}
+        specs={[
+          { label: "Call first", value: contact.phoneDisplay },
+          { label: "Ship to", value: STORE_ADDRESS.full },
+          { label: "Fee", value: contact.transferFeeDisplay },
+          { label: "Hours", value: contact.hoursDisplay },
+        ]}
+      />
+      <section className="container-pad grid gap-12 py-16 lg:grid-cols-[1.1fr_0.9fr]">
+        <div className="space-y-10">
+          <article>
+            <h2 className="display text-[clamp(1.8rem,3vw,2.8rem)]">
+              Washington Background Check & Waiting Period
+            </h2>
+            <p className="mt-4 max-w-2xl text-base leading-8 text-bone/80">
+              Washington generally requires background-check clearance and ten business days from
+              the date the dealer requested the background check before a dealer may deliver a
+              firearm. Current safety-training proof may also apply. Requirements can change. Do not
+              plan on same-day pickup.
+            </p>
+          </article>
+          <article>
+            <h2 className="display text-[clamp(1.8rem,3vw,2.8rem)]">What to Bring</h2>
+            <p className="mt-4 max-w-2xl text-base leading-8 text-bone/80">
+              Bring a government-issued photo ID and any documents the Auburn counter asks for.
+              Call {contact.phoneDisplay} before you visit so staff can confirm the current checklist.
+            </p>
+          </article>
+          <article>
+            <h2 className="display text-[clamp(1.8rem,3vw,2.8rem)]">Transfer Fees & Storage</h2>
+            <p className="mt-4 max-w-2xl text-base leading-8 text-bone/80">
+              {contact.transferFeeDisplay}. Call before you ship so staff can confirm the current
+              Auburn fee and any storage policy.
+            </p>
+          </article>
+          <article>
+            <h2 className="display text-[clamp(1.8rem,3vw,2.8rem)]">
+              Serving Kent, Federal Way & South King County
+            </h2>
+            <p className="mt-4 max-w-2xl text-base leading-8 text-bone/80">
+              Customers from Kent, Federal Way, and nearby South King County cities use the Auburn
+              flagship for inbound transfers. Directions and hours are on the contact page.
+            </p>
+          </article>
+          <a className="btn btn-primary" href={`tel:${contact.phoneTel}`}>
+            Call Storefront
+          </a>
+        </div>
+        <aside>
+          <p className="kicker mb-4">Auburn transfer details</p>
+          <SpecTable
+            rows={[
+              { label: "Fee", value: contact.transferFeeDisplay },
+              { label: "Call first", value: contact.phoneDisplay },
+              { label: "Address", value: STORE_ADDRESS.full },
+              { label: "Hours", value: contact.hoursDisplay },
+            ]}
+          />
+        </aside>
+      </section>
+      <section className="container-pad pb-20">
+        <p className="kicker">FAQ</p>
+        <h2 className="display mt-3 mb-8 text-[clamp(2rem,4vw,3.2rem)]">FFL Transfer FAQ</h2>
+        <FaqList items={FFL_TRANSFER_FAQS} />
+      </section>
+    </>
+  );
+}
