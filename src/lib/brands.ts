@@ -5,7 +5,7 @@ export type BrandEntry = {
 
 export const FEATURED_BRAND_NOTES: BrandEntry[] = [
   {
-    name: "Call the flagship",
+    name: "Call Auburn HQ",
     note: "Ask which firearm and optics brands are in the Auburn showroom today",
   },
   {

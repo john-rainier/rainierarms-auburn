@@ -1,6 +1,6 @@
 # Rainier Arms Auburn
 
-Flagship website for [auburn.rainierarms.com](https://auburn.rainierarms.com/).
+Washington Headquarters website for [auburn.rainierarms.com](https://auburn.rainierarms.com/). Auburn is Rainier Arms HQ · Est. 2005. Oklahoma City is the Flagship store.
 
 ## Store facts
 

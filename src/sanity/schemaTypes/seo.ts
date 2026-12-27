@@ -14,7 +14,7 @@ export const seo = defineType({
       type: "string",
       description:
         "The blue headline people see in Google results and browser tabs. Leave blank to keep the automatic title. Ideal length is about 50–60 characters.",
-      placeholder: "Gun Store in Auburn, WA | Rainier Arms Flagship",
+      placeholder: "Gun Store in Auburn, WA | Rainier Arms HQ",
       validation: (rule) =>
         rule.max(60).warning("Google titles usually work best at 50–60 characters."),
     }),
@@ -26,7 +26,7 @@ export const seo = defineType({
       description:
         "The short paragraph under the Google title. Leave blank to keep the automatic description. Ideal length is about 140–160 characters.",
       placeholder:
-        "Visit Rainier Arms, the Auburn, WA flagship gun store since 2005.",
+        "Visit Rainier Arms HQ in Auburn, WA — Washington Headquarters, Est. 2005.",
       validation: (rule) =>
         rule.max(160).warning("Google descriptions usually work best at 140–160 characters."),
     }),
@@ -50,7 +50,7 @@ export const seo = defineType({
           title: "Photo Description (for Google & Screen Readers)",
           type: "string",
           description: "Short description of the share image.",
-          placeholder: "Front of the Rainier Arms Auburn flagship at 2504 Auburn Way N",
+          placeholder: "Front of Rainier Arms Auburn HQ at 2504 Auburn Way N",
         }),
       ],
     }),

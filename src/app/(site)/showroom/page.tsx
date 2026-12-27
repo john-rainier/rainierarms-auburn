@@ -8,13 +8,13 @@ import { getFeaturedPhotoMap, getStoreContact, resolveGallery, resolvePhoto } fr
 import { SHOWROOM_FAQS } from "@/lib/faqs";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbListSchema, faqSchema } from "@/lib/schema";
-import { SHOWCASE } from "@/lib/showcase";
+import { SHOWCASE, SHOWROOM_GALLERY } from "@/lib/showcase";
 import { ONLINE_STORE_URL } from "@/lib/site-config";
 
 export const metadata = pageMetadata({
   title: "Auburn Gun Showroom | Firearms & Optics | Rainier Arms",
   description:
-    "See the Rainier Arms flagship showroom in Auburn, WA. Browse in-store firearms, optics, and gear, then shop the online catalog at RainierArms.com.",
+    "See the Rainier Arms headquarters showroom in Auburn, WA. Browse in-store firearms, optics, and gear, then shop the online catalog at RainierArms.com.",
   path: "/showroom/",
   absoluteTitle: true,
 });
@@ -22,9 +22,9 @@ export const metadata = pageMetadata({
 export default async function ShowroomPage() {
   const [photos, contact] = await Promise.all([getFeaturedPhotoMap(), getStoreContact()]);
   const hero = resolvePhoto(photos, "showroom-hero", SHOWCASE.storefront);
-  const firearms = resolvePhoto(photos, "showroom-1", SHOWCASE.staccatoPair);
-  const optics = resolvePhoto(photos, "showroom-2", SHOWCASE.holosunOptics);
-  const selection = resolvePhoto(photos, "showroom-3", SHOWCASE.custom2011);
+  const firearms = resolvePhoto(photos, "showroom-1", SHOWCASE.tanSuppressedPair);
+  const optics = resolvePhoto(photos, "showroom-2", SHOWCASE.rifleScope);
+  const selection = resolvePhoto(photos, "showroom-3", SHOWCASE.shooterProfile);
 
   return (
     <>
@@ -32,14 +32,14 @@ export default async function ShowroomPage() {
         data={[
           faqSchema(SHOWROOM_FAQS),
           breadcrumbListSchema([
-            { name: "Auburn Flagship", path: "/" },
+            { name: "Auburn HQ", path: "/" },
             { name: "Showroom", path: "/showroom/" },
           ]),
         ]}
       />
       <PageHero
-        kicker="Flagship Showroom · Auburn, WA"
-        title="The Auburn Flagship Showroom"
+        kicker="Headquarters Showroom · Auburn, WA"
+        title="The Auburn Headquarters Showroom"
         body="Walk the headquarters floor for high-end firearms, optics, and enthusiast gear. Staff can explain what is lawful to sell in Washington."
         image={hero.src}
         imageAlt={hero.alt}
@@ -49,14 +49,14 @@ export default async function ShowroomPage() {
       <SplitSection
         kicker="01  /  In Person"
         title="Firearms You Can See in Person"
-        body="The Auburn flagship is built for comparison. Handle Washington-compliant firearms, check fit, and talk with staff before you buy."
+        body="The Auburn headquarters store is built for comparison. Handle Washington-compliant firearms, check fit, and talk with staff before you buy."
         image={firearms.src}
         imageAlt={firearms.alt}
         imageObjectPosition={firearms.objectPosition}
         specs={[
           { label: "Visit", value: "2504 Auburn Way N" },
           { label: "Ask", value: contact.phoneDisplay },
-          { label: "Hours", value: contact.hoursShort },
+          { label: "Hours", value: contact.hoursDisplay },
         ]}
       />
       <SplitSection
@@ -89,7 +89,7 @@ export default async function ShowroomPage() {
       <PhotoMosaic
         kicker="Gallery"
         title="High-end pistols, optics, and enthusiast gear"
-        images={resolveGallery(photos)}
+        images={resolveGallery(photos, SHOWROOM_GALLERY, "showroom-gallery")}
       />
       <section className="container-pad grid gap-12 py-16 lg:grid-cols-2">
         <article>

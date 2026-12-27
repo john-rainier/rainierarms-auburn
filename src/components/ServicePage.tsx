@@ -62,7 +62,7 @@ export async function ServicePage({
         data={[
           faqSchema(faqs),
           breadcrumbListSchema([
-            { name: "Auburn Flagship", path: "/" },
+            { name: "Auburn HQ", path: "/" },
             { name: breadcrumbName, path },
           ]),
         ]}

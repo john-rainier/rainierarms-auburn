@@ -82,13 +82,13 @@ export async function Footer() {
       <div className="footer-camo">
         <div className="container-pad grid items-start gap-x-10 gap-y-12 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1.1fr_0.75fr_0.75fr] lg:gap-x-12">
           <div className="min-w-0">
-            <p className="kicker">Headquarters & Flagship</p>
+            <p className="kicker">Washington Headquarters · Est. 2005</p>
             <p className="display mt-3 text-[clamp(1.85rem,2.6vw,2.45rem)]">{SITE_NAME}</p>
             <p className="mt-3 font-mono text-xs tracking-[0.16em] text-steel uppercase">
-              Auburn, WA · Est. 2005
+              Rainier Arms HQ · Auburn, WA
             </p>
             <p className="mt-4 max-w-sm text-sm leading-7 text-bone/90">
-              Headquarters flagship for serious enthusiasts. High-end firearms, optics, onsite
+              The Premier Enthusiast Store. High-end firearms, optics, onsite
               gunsmithing, and FFL transfers at 2504 Auburn Way N.
             </p>
             {ratingLabel ? <p className="mt-4 font-mono text-sm leading-6">{ratingLabel}</p> : null}

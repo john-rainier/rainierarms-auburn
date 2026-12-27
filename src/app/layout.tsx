@@ -22,11 +22,11 @@ const isPreview = process.env.VERCEL_ENV === "preview";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Gun Store in Auburn, WA | Rainier Arms Flagship",
+    default: "Gun Store in Auburn, WA | Rainier Arms HQ",
     template: "%s | Rainier Arms Auburn",
   },
   description:
-    "Visit Rainier Arms, the Auburn, WA flagship gun store since 2005. Shop the showroom, ask about FFL transfers, and get directions at 2504 Auburn Way N.",
+    "Visit Rainier Arms HQ in Auburn, WA — Washington Headquarters, Est. 2005. Shop the showroom, ask about FFL transfers, and get directions at 2504 Auburn Way N.",
   applicationName: SITE_NAME,
   alternates: { canonical: "/" },
   openGraph: {
@@ -34,15 +34,15 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: `${SITE_URL}/`,
     siteName: SITE_NAME,
-    title: "Gun Store in Auburn, WA | Rainier Arms Flagship",
+    title: "Gun Store in Auburn, WA | Rainier Arms HQ",
     description:
-      "Visit Rainier Arms, the Auburn, WA flagship gun store since 2005. Shop the showroom, ask about FFL transfers, and get directions at 2504 Auburn Way N.",
+      "Visit Rainier Arms HQ in Auburn, WA — Washington Headquarters, Est. 2005. Shop the showroom, ask about FFL transfers, and get directions at 2504 Auburn Way N.",
     images: [{ url: "/images/showroom/auburn-storefront-exterior.jpg", width: 1920, height: 1440 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Rainier Arms Auburn",
-    description: `Flagship gun store at ${STORE_ADDRESS.full}.`,
+    description: `Washington Headquarters gun store at ${STORE_ADDRESS.full}.`,
     images: ["/images/showroom/auburn-storefront-exterior.jpg"],
   },
   robots: isPreview ? { index: false, follow: false } : { index: true, follow: true },

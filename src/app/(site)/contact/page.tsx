@@ -25,14 +25,14 @@ export default async function ContactPage() {
     <>
       <JsonLd
         data={breadcrumbListSchema([
-          { name: "Auburn Flagship", path: "/" },
+          { name: "Auburn HQ", path: "/" },
           { name: "Contact", path: "/contact/" },
         ])}
       />
       <PageHero
         kicker="Contact · Auburn, WA"
         title="Visit Rainier Arms in Auburn, WA"
-        body="Call, get directions, or visit the flagship at 2504 Auburn Way N. Customers come from Kent, Federal Way, Tacoma, Puyallup, and nearby South King County cities."
+        body="Call, get directions, or visit Auburn HQ at 2504 Auburn Way N. Customers come from Kent, Federal Way, Tacoma, Puyallup, and nearby South King County cities."
         image={hero.src}
         imageAlt={hero.alt}
         imageObjectPosition={hero.objectPosition}
@@ -42,8 +42,8 @@ export default async function ContactPage() {
         kicker="Find the Store"
         title="Address & Phone"
         body="Look for the Rainier Arms sign at 2504 Auburn Way N. Call the storefront if you need help finding the entrance or confirming holiday hours."
-        image={SHOWCASE.storefront.src}
-        imageAlt={SHOWCASE.storefront.alt}
+        image={SHOWCASE.showroomWide.src}
+        imageAlt={SHOWCASE.showroomWide.alt}
         imageObjectPosition="center center"
         href={DIRECTIONS_URL}
         cta="Get Directions"
@@ -72,7 +72,7 @@ export default async function ContactPage() {
               Serving Kent, Federal Way, Tacoma & Puyallup
             </h2>
             <p className="mt-4 max-w-xl text-base leading-8 text-bone/80">
-              The Auburn flagship is the local store for nearby-city visits from Kent, Federal Way,
+              Auburn HQ is the local store for nearby-city visits from Kent, Federal Way,
               Tacoma, Puyallup, Renton, and South King County. There are no separate city pages.
             </p>
           </article>

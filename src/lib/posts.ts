@@ -20,7 +20,7 @@ const posts: BlogPost[] = [
   {
     id: 1,
     slug: "buying-a-firearm-in-washington-auburn",
-    title: "Buying a Firearm in Washington at the Auburn Flagship",
+    title: "Buying a Firearm in Washington at Rainier Arms Auburn",
     date: "2026-12-27T12:00:00",
     modified: "2026-12-27T12:00:00",
     excerpt:
@@ -29,7 +29,7 @@ const posts: BlogPost[] = [
     categories: [{ name: "Buying Guides", slug: "buying-guides" }],
     tags: [{ name: "Washington", slug: "washington" }],
     contentHtml: `
-<p>Buying a firearm at the Rainier Arms Auburn flagship follows Washington dealer rules. Requirements can change, so call <a href="tel:+12532182999">(253) 218-2999</a> before you visit if you want the current counter checklist.</p>
+<p>Buying a firearm at Rainier Arms Auburn HQ follows Washington dealer rules. Requirements can change, so call <a href="tel:+12532182999">(253) 218-2999</a> before you visit if you want the current counter checklist.</p>
 <h2>What to bring</h2>
 <p>Bring a government-issued photo ID. Washington currently requires proof of a recognized firearm safety training program within the last five years, or proof of an exemption, before a dealer may deliver a firearm. Ask the Auburn counter which documents they accept for your purchase.</p>
 <h2>Background check and waiting period</h2>
@@ -39,7 +39,7 @@ const posts: BlogPost[] = [
 <h2>A later permit change</h2>
 <p>Washington law is scheduled to require a permit to purchase beginning May 1, 2027. Until that date, the current dealer requirement is safety-training proof plus the background-check and waiting-period rules. We will update this guide and the <a href="/faq/">Auburn FAQ</a> before that change takes effect.</p>
 <h2>Shop in person</h2>
-<p>See what is on the floor at the <a href="/showroom/">Auburn flagship showroom</a>, then talk with staff about what is lawful to sell in Washington. National catalog shopping stays on <a href="https://www.rainierarms.com/">RainierArms.com</a>.</p>
+<p>See what is on the floor at the <a href="/showroom/">Auburn headquarters showroom</a>, then talk with staff about what is lawful to sell in Washington. National catalog shopping stays on <a href="https://www.rainierarms.com/">RainierArms.com</a>.</p>
 `.trim(),
   },
   {
@@ -50,14 +50,14 @@ const posts: BlogPost[] = [
     modified: "2026-12-27T12:00:00",
     excerpt:
       "How to start an FFL transfer at Rainier Arms Auburn, what to confirm before a firearm ships, and the current long gun, pistol, and NFA transfer fees.",
-    featuredImage: "/images/showroom/auburn-showroom-wide.jpg",
+    featuredImage: "/images/editorial/hero-2-holosun-optics-dark-closeup.jpg",
     categories: [{ name: "Buying Guides", slug: "buying-guides" }],
     tags: [{ name: "FFL", slug: "ffl" }],
     contentHtml: `
-<p>Rainier Arms accepts transfers from other dealers. If you bought a firearm online or from another shop, call the Auburn flagship before it ships.</p>
+<p>Rainier Arms accepts transfers from other dealers. If you bought a firearm online or from another shop, call Auburn HQ before it ships.</p>
 <h2>Start with a phone call</h2>
 <p>Call <a href="tel:+12532182999">(253) 218-2999</a> with the make, model, and sending dealer. Staff can confirm the Auburn store can accept the transfer and tell you what to bring.</p>
-<h2>Ship to the flagship</h2>
+<h2>Ship to Auburn HQ</h2>
 <p>Have the seller ship to Rainier Arms, 2504 Auburn Way N, Auburn, WA 98002. If the seller does not already have the license on file, the store can send a copy.</p>
 <h2>Washington pickup rules still apply</h2>
 <p>A transfer is not a same-day pickup. Washington generally requires background-check clearance and ten business days from the date the dealer requested the background check before a dealer may deliver a firearm. Current safety-training proof may also apply.</p>
@@ -78,7 +78,7 @@ const posts: BlogPost[] = [
     categories: [{ name: "Buying Guides", slug: "buying-guides" }],
     tags: [{ name: "Suppressors", slug: "suppressors" }],
     contentHtml: `
-<p>Suppressor questions at the Auburn flagship start with current federal and Washington rules. Call <a href="tel:+12532182999">(253) 218-2999</a> before you visit so staff can explain the process that applies to your transfer.</p>
+<p>Suppressor questions at Auburn HQ start with current federal and Washington rules. Call <a href="tel:+12532182999">(253) 218-2999</a> before you visit so staff can explain the process that applies to your transfer.</p>
 <h2>Lawful use in Washington</h2>
 <p>Washington restricts use of a suppressor unless it is legally registered and possessed in accordance with federal law. Ask the store how current federal registration works for your situation. Do not assume a suppressor may be used in Washington without that registration.</p>
 <h2>No same-day promise</h2>
@@ -95,7 +95,7 @@ const posts: BlogPost[] = [
     date: "2026-12-27T12:00:00",
     modified: "2026-12-27T12:00:00",
     excerpt:
-      "Buy ammunition in person at the Rainier Arms Auburn flagship. Call ahead for current shelf stock, or browse the national catalog online.",
+      "Buy ammunition in person at Rainier Arms Auburn HQ. Call ahead for current shelf stock, or browse the national catalog online.",
     featuredImage: "/images/showroom/auburn-storefront-exterior.jpg",
     categories: [{ name: "Buying Guides", slug: "buying-guides" }],
     tags: [{ name: "Ammunition", slug: "ammunition" }],
@@ -105,7 +105,7 @@ const posts: BlogPost[] = [
 <p>Staff can tell you what is available at 2504 Auburn Way N. Call ahead if you need a specific caliber.</p>
 <h2>Shop online if you prefer</h2>
 <p>Browse ammunition on <a href="https://www.rainierarms.com/">RainierArms.com</a>. Checkout stays on the national store. Local pickup, when offered, is explained on the <a href="/in-store-pickup/">in-store pickup</a> page.</p>
-<p>See <a href="/ammunition/">Ammunition at the Auburn Flagship</a> for the store page.</p>
+<p>See <a href="/ammunition/">Ammunition at Auburn HQ</a> for the store page.</p>
 `.trim(),
   },
   {
@@ -115,16 +115,16 @@ const posts: BlogPost[] = [
     date: "2026-12-27T12:00:00",
     modified: "2026-12-27T12:00:00",
     excerpt:
-      "Directions, hours, and what to expect when you visit the Rainier Arms Auburn flagship from Kent, Federal Way, Tacoma, Puyallup, and nearby South King cities.",
-    featuredImage: "/images/showroom/auburn-storefront-exterior.jpg",
+      "Directions, hours, and what to expect when you visit Rainier Arms Auburn HQ from Kent, Federal Way, Tacoma, Puyallup, and nearby South King cities.",
+    featuredImage: "/images/showroom/auburn-showroom-wide.jpg",
     categories: [{ name: "Store Updates", slug: "store-updates" }],
     tags: [{ name: "Visit", slug: "visit" }],
     contentHtml: `
-<p>The Rainier Arms flagship is at 2504 Auburn Way N, Auburn, WA 98002. Customers drive in from Kent, Federal Way, Tacoma, Puyallup, Renton, and nearby South King County cities for the showroom, FFL transfers, and onsite gunsmithing.</p>
+<p>Rainier Arms HQ is at 2504 Auburn Way N, Auburn, WA 98002. Customers drive in from Kent, Federal Way, Tacoma, Puyallup, Renton, and nearby South King County cities for the showroom, FFL transfers, and onsite gunsmithing.</p>
 <h2>Hours and phone</h2>
 <p>Call <a href="tel:+12532182999">(253) 218-2999</a>. Posted hours are Monday–Saturday, 10:00 AM–6:00 PM PT, and closed Sunday. Check the <a href="/contact/">contact page</a> before you leave.</p>
 <h2>What the store is</h2>
-<p>Auburn is the headquarters and flagship retail showroom. It is not a shooting range. Come in to see firearms, optics, and gear that are lawful to sell in Washington, and ask staff about transfers or gunsmithing.</p>
+<p>Auburn is the Washington Headquarters · Est. 2005 and The Premier Enthusiast Store. It is not a shooting range. Come in to see firearms, optics, and gear that are lawful to sell in Washington, and ask staff about transfers or gunsmithing.</p>
 <h2>Plan the visit</h2>
 <p>Use <a href="https://www.google.com/maps/dir/?api=1&destination=2504+Auburn+Way+N,+Auburn,+WA+98002">Google Maps directions</a> to 2504 Auburn Way N. Parking details should be confirmed with the store if you need a specific accommodation.</p>
 `.trim(),

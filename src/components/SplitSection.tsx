@@ -38,7 +38,7 @@ export function SplitSection({
         }`}
       >
         <p className="kicker">{kicker}</p>
-        <h2 className="display mt-3 text-[clamp(1.85rem,8vw,4.4rem)] lg:mt-4 lg:text-[clamp(2.2rem,5vw,4.4rem)]">
+        <h2 className="display mt-3 text-[clamp(1.85rem,8vw,3.6rem)] lg:mt-4 lg:text-[clamp(2.1rem,4.2vw,3.6rem)]">
           {title}
         </h2>
         <p className="mt-4 max-w-xl text-base leading-7 text-bone/80 lg:mt-5">{body}</p>

@@ -168,13 +168,6 @@ export function Header({
             >
               FAQ
             </Link>
-            <Link
-              href="/blog/"
-              className="flex min-h-[48px] items-center border-b border-hairline font-display text-[0.95rem] font-extrabold uppercase tracking-[0.16em] text-bone"
-              onClick={() => setOpen(false)}
-            >
-              Guides
-            </Link>
           </nav>
           <div className="container-pad border-t border-hairline py-3">
             <p className="mb-2 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-steel">

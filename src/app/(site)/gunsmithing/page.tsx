@@ -5,24 +5,24 @@ import { pageMetadata } from "@/lib/metadata";
 import { SHOWCASE } from "@/lib/showcase";
 
 export const metadata = pageMetadata({
-  title: "Gunsmithing in Auburn, WA | Rainier Arms Flagship",
+  title: "Gunsmithing in Auburn, WA | Rainier Arms HQ",
   description:
-    "Rainier Arms offers onsite gunsmithing at the Auburn, WA flagship. Call (253) 218-2999 to confirm current services before you bring a firearm in.",
+    "Rainier Arms offers onsite gunsmithing at Auburn HQ in Washington. Call (253) 218-2999 to confirm current services before you bring a firearm in.",
   path: "/gunsmithing/",
   absoluteTitle: true,
 });
 
 export default async function GunsmithingPage() {
   const [photos, contact] = await Promise.all([getFeaturedPhotoMap(), getStoreContact()]);
-  const hero = resolvePhoto(photos, "gunsmithing-hero", SHOWCASE.custom2011);
-  const bench = resolvePhoto(photos, "gunsmithing-1", SHOWCASE.custom2011);
-  const finished = resolvePhoto(photos, "gunsmithing-2", SHOWCASE.staccatoSuppressed);
+  const hero = resolvePhoto(photos, "gunsmithing-hero", SHOWCASE.pistolLight);
+  const bench = resolvePhoto(photos, "gunsmithing-1", SHOWCASE.twoTonePistol);
+  const finished = resolvePhoto(photos, "gunsmithing-2", SHOWCASE.blackPistol);
 
   return (
     <ServicePage
       kicker="Onsite Gunsmithing · Auburn, WA"
       title="Onsite Gunsmithing in Auburn, WA"
-      body="The Auburn flagship offers onsite gunsmithing for enthusiasts who want the work done at headquarters. Call to confirm the service, timing, and current pricing before you bring a firearm in."
+      body="Auburn HQ offers onsite gunsmithing for enthusiasts who want the work done at headquarters. Call to confirm the service, timing, and current pricing before you bring a firearm in."
       image={hero.src}
       imageAlt={hero.alt}
       imageObjectPosition={hero.objectPosition}
@@ -30,14 +30,14 @@ export default async function GunsmithingPage() {
       breadcrumbName="Gunsmithing"
       faqHeading="Gunsmithing FAQ"
       specs={[
-        { label: "Onsite", value: "Gunsmithing available at the Auburn flagship" },
+        { label: "Onsite", value: "Gunsmithing available at Auburn HQ" },
         { label: "Pricing", value: "Call for current services and pricing" },
         { label: "Phone", value: contact.phoneDisplay },
         { label: "Hours", value: contact.hoursDisplay },
       ]}
       sections={[
         {
-          heading: "Gunsmithing at the Flagship",
+          heading: "Gunsmithing at Auburn HQ",
           copy: "Auburn is the headquarters storefront with onsite gunsmithing. Call the store to confirm the work, timing, and current pricing before you bring a firearm in.",
         },
         {

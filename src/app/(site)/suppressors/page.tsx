@@ -7,24 +7,24 @@ import { NFA_CATALOG_URL } from "@/lib/site-config";
 
 
 export const metadata = pageMetadata({
-  title: "Suppressors in Auburn, WA | Rainier Arms Flagship",
+  title: "Suppressors in Auburn, WA | Rainier Arms HQ",
   description:
-    "Ask Rainier Arms in Auburn, WA about suppressors and NFA transfers. Washington rules depend on federal registration. Call the flagship before you visit.",
+    "Ask Rainier Arms in Auburn, WA about suppressors and NFA transfers. Washington rules depend on federal registration. Call Auburn HQ before you visit.",
   path: "/suppressors/",
   absoluteTitle: true,
 });
 
 export default async function SuppressorsPage() {
   const [photos, contact] = await Promise.all([getFeaturedPhotoMap(), getStoreContact()]);
-  const hero = resolvePhoto(photos, "suppressors-hero", SHOWCASE.suppressorPistol);
-  const host = resolvePhoto(photos, "suppressors-1", SHOWCASE.suppressorPistol);
-  const display = resolvePhoto(photos, "suppressors-2", SHOWCASE.staccatoSuppressed);
+  const hero = resolvePhoto(photos, "suppressors-hero", SHOWCASE.suppressorCloseup);
+  const host = resolvePhoto(photos, "suppressors-1", SHOWCASE.suppressedField);
+  const display = resolvePhoto(photos, "suppressors-2", SHOWCASE.suppressedPairGray);
 
   return (
     <ServicePage
       kicker="Suppressors & NFA · Auburn, WA"
       title="Suppressors & NFA in Auburn, WA"
-      body="Call the Auburn flagship before you visit. Washington rules on suppressor use depend on federal registration, and the current transfer process should be confirmed with the counter."
+      body="Call Auburn HQ before you visit. Washington rules on suppressor use depend on federal registration, and the current transfer process should be confirmed with the counter."
       image={hero.src}
       imageAlt={hero.alt}
       imageObjectPosition={hero.objectPosition}
@@ -39,8 +39,8 @@ export default async function SuppressorsPage() {
       ]}
       sections={[
         {
-          heading: "Suppressors at the Auburn Flagship",
-          copy: "Call the Auburn flagship to confirm current suppressor and NFA transfer steps before you visit.",
+          heading: "Suppressors at Auburn HQ",
+          copy: "Call Auburn HQ to confirm current suppressor and NFA transfer steps before you visit.",
         },
         {
           heading: "Washington Rules on Suppressor Use",
