@@ -1,0 +1,125 @@
+export type FaqItem = {
+  question: string;
+  answer: string;
+};
+
+export const STORE_FAQS: FaqItem[] = [
+  {
+    question: "Where is Rainier Arms in Auburn?",
+    answer: "2504 Auburn Way N, Auburn, WA 98002.",
+  },
+  {
+    question: "What is the Auburn store phone number?",
+    answer: "(253) 218-2999.",
+  },
+  {
+    question: "What are the Auburn store hours?",
+    answer:
+      "Monday–Saturday, 10:00 AM–6:00 PM PT. Closed Sunday. Call (253) 218-2999 if you are visiting on a holiday.",
+  },
+  {
+    question: "Is there a shooting range at the Auburn store?",
+    answer:
+      "No. The Auburn flagship is a retail showroom with onsite gunsmithing. There is no indoor shooting range at the Auburn store.",
+  },
+  {
+    question: "Can I pick up a RainierArms.com order in Auburn?",
+    answer:
+      "Ask the store which orders can be picked up at the Auburn flagship. The in-store pickup page explains the local process. Checkout stays on RainierArms.com.",
+  },
+  {
+    question: "Does Auburn accept FFL transfers?",
+    answer: "Yes. Rainier Arms accepts transfers from other dealers. See the Auburn FFL transfers page.",
+  },
+];
+
+export const FFL_TRANSFER_FAQS: FaqItem[] = [
+  {
+    question: "Does Rainier Arms in Auburn accept firearm transfers?",
+    answer:
+      "Yes. Rainier Arms accepts transfers from other dealers. If the seller does not have the license on file, the store can send a copy. Call (253) 218-2999 before shipping a firearm.",
+  },
+  {
+    question: "How long do I have to start transfer paperwork?",
+    answer:
+      "Call (253) 218-2999 to confirm the current Auburn paperwork window and any storage policy before you ship a firearm.",
+  },
+  {
+    question: "Is there a waiting period in Washington?",
+    answer:
+      "Washington generally requires background-check clearance and ten business days from the date the dealer requested the background check before a dealer may deliver a firearm. Ask the store about your transfer.",
+  },
+  {
+    question: "How much is an FFL transfer in Auburn?",
+    answer:
+      "Long gun transfers are $35. Pistol / handgun transfers are $75. NFA item transfers, including suppressors, are $75. Call (253) 218-2999 before you ship a firearm.",
+  },
+];
+
+export const SUPPRESSOR_FAQS: FaqItem[] = [
+  {
+    question: "Can I buy a suppressor through Rainier Arms in Auburn?",
+    answer:
+      "Call the Auburn flagship to confirm current suppressor and NFA transfer steps before you visit.",
+  },
+  {
+    question: "Are suppressors legal to use in Washington?",
+    answer:
+      "Washington law restricts use of a suppressor unless it is legally registered and possessed in accordance with federal law. Ask the store how current federal registration works for your transfer.",
+  },
+  {
+    question: "Can I pick up a suppressor the same day?",
+    answer:
+      "Timing depends on the current federal and Washington process. Call the store before you plan a pickup.",
+  },
+];
+
+export const GUNSMITHING_FAQS: FaqItem[] = [
+  {
+    question: "Does the Auburn store offer gunsmithing?",
+    answer:
+      "Yes. Gunsmithing is available onsite at the Auburn flagship. Call (253) 218-2999 to confirm the service you need.",
+  },
+  {
+    question: "How much does gunsmithing cost?",
+    answer: "Call (253) 218-2999 for current pricing.",
+  },
+  {
+    question: "Should I call before bringing a firearm in?",
+    answer: "Yes. Call (253) 218-2999 so staff can confirm the work and what to bring.",
+  },
+];
+
+export const SHOWROOM_FAQS: FaqItem[] = [
+  {
+    question: "What can I see in the Auburn flagship showroom?",
+    answer:
+      "The Auburn floor is a retail showroom for firearms, optics, and gear that are lawful to sell in Washington. Staff can walk you through current inventory.",
+  },
+  {
+    question: "What firearms can I buy in Washington at the Auburn store?",
+    answer:
+      "Washington restricts the sale of firearms defined as assault weapons. Ask Auburn staff what is lawful to sell in Washington, including handguns where lawful and other compliant platforms.",
+  },
+  {
+    question: "Is there a shooting range at the Auburn showroom?",
+    answer: "No. The Auburn flagship is a retail showroom. There is no shooting range on site.",
+  },
+];
+
+export const PICKUP_FAQS: FaqItem[] = [
+  {
+    question: "Can I pick up a RainierArms.com order in Auburn?",
+    answer:
+      "Ask the store which orders can be picked up at the Auburn flagship. Eligibility, ID, and hold time should be confirmed by phone at (253) 218-2999.",
+  },
+  {
+    question: "Can I pick up a firearm the same day?",
+    answer:
+      "Washington dealer delivery still follows background-check, waiting-period, and current safety-training rules. Call the store before you plan a pickup.",
+  },
+  {
+    question: "Where do I place the order?",
+    answer: "Place the order on RainierArms.com. The Auburn flagship handles local pickup questions.",
+  },
+];
