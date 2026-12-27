@@ -24,6 +24,8 @@ import {
   ONLINE_STORE_URL,
   STORE_ADDRESS,
   STORE_METRO_CITIES,
+  TRANSFER_FEE_DEFAULT,
+  TRANSFER_FEES,
 } from "@/lib/site-config";
 
 const HOME_METADATA = {
@@ -62,7 +64,7 @@ export default async function HomePage() {
   });
   const showroomPhoto = resolvePhoto(photos, "home-showroom", SHOWCASE.storefront);
   const gunsmithingPhoto = resolvePhoto(photos, "home-gunsmithing", SHOWCASE.custom2011);
-  const fflPhoto = resolvePhoto(photos, "home-ffl", SHOWCASE.opticsIsland);
+  const fflPhoto = resolvePhoto(photos, "home-ffl", SHOWCASE.showroomWide);
 
   return (
     <>
@@ -114,7 +116,7 @@ export default async function HomePage() {
         body="Rainier Arms opened in Auburn in 2005. This is the headquarters flagship for serious enthusiasts: a floor built for handling Washington-compliant firearms, high-end optics, and gear, then talking through the setup with staff who know the product."
         image={showroomPhoto.src}
         imageAlt={showroomPhoto.alt}
-        imageObjectPosition={showroomPhoto.objectPosition ?? "left center"}
+        imageObjectPosition={showroomPhoto.objectPosition ?? "center center"}
         href="/showroom/"
         cta="Tour the Showroom"
         specs={[
@@ -147,7 +149,7 @@ export default async function HomePage() {
       <SplitSection
         kicker="03  /  Transfers & Pickup"
         title="FFL Transfers & Online Order Pickup"
-        body="Rainier Arms accepts transfers from other dealers. Call the Auburn counter for the current Washington transfer fee, and ask which RainierArms.com orders can be picked up at the flagship."
+        body="Rainier Arms accepts transfers from other dealers. Long gun transfers are $35, pistol / handgun transfers are $75, and NFA item transfers are $75. Ask which RainierArms.com orders can be picked up at the flagship."
         image={fflPhoto.src}
         imageAlt={fflPhoto.alt}
         imageObjectPosition={fflPhoto.objectPosition}
@@ -155,9 +157,13 @@ export default async function HomePage() {
         cta="FFL Transfers"
         specs={[
           { label: "Transfers", value: "Accepted from other dealers" },
-          { label: "Fee", value: contact.transferFeeDisplay },
-          { label: "Pickup", value: "Ask which online orders can be picked up" },
-          { label: "Phone", value: contact.phoneDisplay },
+          ...(contact.transferFeeDisplay === TRANSFER_FEE_DEFAULT
+            ? [
+                { label: "Long gun", value: TRANSFER_FEES.longGun },
+                { label: "Pistol / handgun", value: TRANSFER_FEES.pistol },
+                { label: "NFA item", value: TRANSFER_FEES.nfa },
+              ]
+            : [{ label: "Fee", value: contact.transferFeeDisplay }]),
         ]}
       />
 

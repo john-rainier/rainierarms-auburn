@@ -1,17 +1,18 @@
 export const SHOWCASE = {
   buildingFront: {
-    src: "/images/showroom/pickup-auburn-storefront-landscape-crop.jpg",
+    src: "/images/showroom/auburn-storefront-exterior.jpg",
     alt: "Rainier Arms Auburn headquarters storefront at 2504 Auburn Way N, with the Rainier Arms sign, American flag, and entrance",
-    objectPosition: "left center",
+    objectPosition: "center center",
   },
   storefront: {
-    src: "/images/showroom/pickup-auburn-storefront-landscape-crop.jpg",
+    src: "/images/showroom/auburn-storefront-exterior.jpg",
     alt: "Rainier Arms Auburn headquarters storefront at 2504 Auburn Way N, with the Rainier Arms sign, American flag, and entrance",
-    objectPosition: "left center",
+    objectPosition: "center center",
   },
-  opticsIsland: {
-    src: "/images/showroom/ffl-transfers-showroom-optics-island.jpg",
-    alt: "Rainier Arms showroom optics island with glass cases of red dots, lights, and accessories",
+  showroomWide: {
+    src: "/images/showroom/auburn-showroom-wide.jpg",
+    alt: "Rainier Arms Auburn showroom interior with glass cases, a counter kiosk, and a brushed-steel display wall",
+    objectPosition: "center center",
   },
   staccatoSuppressed: {
     src: "/images/editorial/hero-1-staccato-2011-suppressed-moody.jpg",

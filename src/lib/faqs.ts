@@ -15,7 +15,7 @@ export const STORE_FAQS: FaqItem[] = [
   {
     question: "What are the Auburn store hours?",
     answer:
-      "Monday–Friday, 10:00 AM–7:00 PM PT. Saturday, 10:00 AM–6:00 PM PT. Closed Sunday. Call (253) 218-2999 if you are visiting on a holiday.",
+      "Monday–Saturday, 10:00 AM–6:00 PM PT. Closed Sunday. Call (253) 218-2999 if you are visiting on a holiday.",
   },
   {
     question: "Is there a shooting range at the Auburn store?",
@@ -51,7 +51,8 @@ export const FFL_TRANSFER_FAQS: FaqItem[] = [
   },
   {
     question: "How much is an FFL transfer in Auburn?",
-    answer: "Call (253) 218-2999 for the current transfer fee.",
+    answer:
+      "Long gun transfers are $35. Pistol / handgun transfers are $75. NFA item transfers, including suppressors, are $75. Call (253) 218-2999 before you ship a firearm.",
   },
 ];
 

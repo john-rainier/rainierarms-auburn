@@ -43,7 +43,7 @@ export default async function ShowroomPage() {
         body="Walk the headquarters floor for high-end firearms, optics, and enthusiast gear. Staff can explain what is lawful to sell in Washington."
         image={hero.src}
         imageAlt={hero.alt}
-        imageObjectPosition={hero.objectPosition ?? "left center"}
+        imageObjectPosition={hero.objectPosition ?? "center center"}
       />
       <VisitBar />
       <SplitSection

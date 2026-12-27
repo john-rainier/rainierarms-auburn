@@ -461,7 +461,7 @@ img:not([data-nimg]) {
 }
 
 .hero-frame-a {
-  object-position: 82% center;
+  object-position: 70% center;
 }
 
 .hero-frame-b {
@@ -473,7 +473,7 @@ img:not([data-nimg]) {
 }
 
 .hero-frame-d {
-  object-position: 42% center;
+  object-position: center center;
 }
 
 .hero-kenburns-a,
@@ -837,11 +837,11 @@ img:not([data-nimg]) {
   }
 
   .hero-frame-a {
-    object-position: 76% 34%;
+    object-position: 28% 55%;
   }
 
   .hero-frame-d {
-    object-position: 38% 42%;
+    object-position: center center;
   }
 
   .hero-bracket {

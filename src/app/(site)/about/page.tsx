@@ -44,7 +44,7 @@ export default async function AboutPage() {
         body="Rainier Arms was founded in 2005. The Auburn flagship is the original headquarters storefront, connected to the national catalog at RainierArms.com."
         image={SHOWCASE.storefront.src}
         imageAlt={SHOWCASE.storefront.alt}
-        imageObjectPosition="left center"
+        imageObjectPosition="center center"
         href="/contact/"
         cta="Visit the Store"
         specs={[

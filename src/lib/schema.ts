@@ -24,7 +24,7 @@ export function localBusinessSchema(contact?: {
     "@id": `${SITE_URL}/#store`,
     name: SITE_NAME,
     url: `${SITE_URL}/`,
-    image: `${SITE_URL}/images/showroom/pickup-auburn-storefront-landscape-crop.jpg`,
+    image: `${SITE_URL}/images/showroom/auburn-storefront-exterior.jpg`,
     telephone: contact?.telephone ?? STORE_PHONE_TEL,
     email: contact?.email ?? STORE_EMAIL,
     foundingDate: "2005",
@@ -42,6 +42,7 @@ export function localBusinessSchema(contact?: {
       longitude: STORE_GEO.longitude,
     },
     hasMap: MAPS_URL,
+    openingHours: STORE_HOURS.openingHours,
     openingHoursSpecification: STORE_HOURS.schema.map((entry) => ({
       "@type": "OpeningHoursSpecification",
       ...entry,

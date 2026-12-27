@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { FaqList } from "@/components/FaqList";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
@@ -51,9 +52,9 @@ export default async function FaqPage() {
             Washington currently requires safety-training proof, a background check, and a
             ten-business-day wait before a dealer may deliver a firearm, unless an exception
             applies.{" "}
-            <a className="tap-link underline underline-offset-4" href="/blog/buying-a-firearm-in-washington-auburn/">
+            <Link className="tap-link underline underline-offset-4" href="/blog/buying-a-firearm-in-washington-auburn/">
               Read the Auburn buying guide
-            </a>{" "}
+            </Link>{" "}
             for the longer explanation.
           </p>
         </div>

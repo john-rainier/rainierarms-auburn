@@ -20,8 +20,8 @@ export const auburnSiteSettings = defineType({
       type: "string",
       group: "store",
       description:
-        "Shown in the footer, Contact page, Visit bar, and other store-info spots. Default matches Google's live hours until John confirms weekday close.",
-      placeholder: "Mon–Fri 10:00 AM – 7:00 PM PT | Sat 10:00 AM – 6:00 PM PT | Sun Closed",
+        "Shown in the footer, Contact page, Visit bar, and other store-info spots. Default matches the Auburn Google Business Profile hours.",
+      placeholder: "Mon–Sat 10:00 AM – 6:00 PM PT | Sun Closed",
       initialValue: LIVE_STORE_SETTINGS.hoursOverride,
     }),
     defineField({
@@ -49,8 +49,8 @@ export const auburnSiteSettings = defineType({
       type: "string",
       group: "store",
       description:
-        "Shown on the FFL Transfers page. Leave the call-for-fee wording until John confirms Auburn's exact Washington transfer fee.",
-      placeholder: "Call (253) 218-2999 for current WA transfer fee",
+        "Shown on the homepage FFL section and the FFL Transfers page. Default Auburn fees: long gun $35, pistol / handgun $75, NFA item $75.",
+      placeholder: "Long gun $35 · Pistol / handgun $75 · NFA item $75",
       initialValue: LIVE_STORE_SETTINGS.transferFeeOverride,
     }),
     defineField({

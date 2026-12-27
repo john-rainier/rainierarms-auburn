@@ -8,7 +8,6 @@ export const DEFAULT_HERO_SLIDES = [
     label: "STACCATO 2011 // SUPPRESSED",
     frame: "hero-frame-a",
     kenBurns: "hero-kenburns-a",
-    objectPosition: "70% center",
   },
   {
     slot: "hero-2",
@@ -35,6 +34,6 @@ export const DEFAULT_HERO_SLIDES = [
     label: "AUBURN HQ // 2504 AUBURN WAY N",
     frame: "hero-frame-d",
     kenBurns: "hero-kenburns-d",
-    objectPosition: "left center",
+    objectPosition: "center center",
   },
 ] as const;

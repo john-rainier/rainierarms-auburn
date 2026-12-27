@@ -9,7 +9,7 @@ import { FFL_TRANSFER_FAQS } from "@/lib/faqs";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbListSchema, faqSchema } from "@/lib/schema";
 import { SHOWCASE } from "@/lib/showcase";
-import { STORE_ADDRESS } from "@/lib/site-config";
+import { STORE_ADDRESS, TRANSFER_FEE_DEFAULT, TRANSFER_FEES } from "@/lib/site-config";
 
 export const metadata = pageMetadata({
   title: "FFL Transfers in Auburn, WA | Rainier Arms Flagship",
@@ -21,7 +21,7 @@ export const metadata = pageMetadata({
 
 export default async function FflTransfersPage() {
   const [contact, photos] = await Promise.all([getStoreContact(), getFeaturedPhotoMap()]);
-  const hero = resolvePhoto(photos, "ffl-hero", SHOWCASE.opticsIsland);
+  const hero = resolvePhoto(photos, "ffl-hero", SHOWCASE.showroomWide);
   const processPhoto = resolvePhoto(photos, "ffl-split", SHOWCASE.storefront);
 
   return (
@@ -50,12 +50,16 @@ export default async function FflTransfersPage() {
         body="Call first with the make, model, and sending dealer. Have the seller ship to Rainier Arms, 2504 Auburn Way N, Auburn, WA 98002. If the seller does not have the license on file, the store can send a copy."
         image={processPhoto.src}
         imageAlt={processPhoto.alt}
-        imageObjectPosition={processPhoto.objectPosition ?? "left center"}
+        imageObjectPosition={processPhoto.objectPosition ?? "center center"}
         specs={[
           { label: "Call first", value: contact.phoneDisplay },
           { label: "Ship to", value: STORE_ADDRESS.full },
-          { label: "Fee", value: contact.transferFeeDisplay },
-          { label: "Hours", value: contact.hoursDisplay },
+          ...(contact.transferFeeDisplay === TRANSFER_FEE_DEFAULT
+            ? [
+                { label: "Long gun", value: TRANSFER_FEES.longGun },
+                { label: "Pistol / handgun", value: TRANSFER_FEES.pistol },
+              ]
+            : [{ label: "Fee", value: contact.transferFeeDisplay }]),
         ]}
       />
       <section className="container-pad grid gap-12 py-16 lg:grid-cols-[1.1fr_0.9fr]">
@@ -81,8 +85,10 @@ export default async function FflTransfersPage() {
           <article>
             <h2 className="display text-[clamp(1.8rem,3vw,2.8rem)]">Transfer Fees & Storage</h2>
             <p className="mt-4 max-w-2xl text-base leading-8 text-bone/80">
-              {contact.transferFeeDisplay}. Call before you ship so staff can confirm the current
-              Auburn fee and any storage policy.
+              {contact.transferFeeDisplay === TRANSFER_FEE_DEFAULT
+                ? `Long gun transfers are ${TRANSFER_FEES.longGun}. Pistol / handgun transfers are ${TRANSFER_FEES.pistol}. NFA item transfers, including suppressors, are ${TRANSFER_FEES.nfa}.`
+                : contact.transferFeeDisplay}{" "}
+              Call before you ship so staff can confirm the current Auburn fee and any storage policy.
             </p>
           </article>
           <article>
@@ -102,7 +108,13 @@ export default async function FflTransfersPage() {
           <p className="kicker mb-4">Auburn transfer details</p>
           <SpecTable
             rows={[
-              { label: "Fee", value: contact.transferFeeDisplay },
+              ...(contact.transferFeeDisplay === TRANSFER_FEE_DEFAULT
+                ? [
+                    { label: "Long gun", value: TRANSFER_FEES.longGun },
+                    { label: "Pistol / handgun", value: TRANSFER_FEES.pistol },
+                    { label: "NFA item", value: TRANSFER_FEES.nfa },
+                  ]
+                : [{ label: "Fee", value: contact.transferFeeDisplay }]),
               { label: "Call first", value: contact.phoneDisplay },
               { label: "Address", value: STORE_ADDRESS.full },
               { label: "Hours", value: contact.hoursDisplay },

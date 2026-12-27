@@ -102,7 +102,7 @@ export const LIVE_FEATURED_PHOTOS: LiveFeaturedPhoto[] = [
   ),
   photo("home-showroom", SHOWCASE.storefront, 50),
   photo("home-gunsmithing", SHOWCASE.custom2011, 60),
-  photo("home-ffl", SHOWCASE.opticsIsland, 70),
+  photo("home-ffl", SHOWCASE.showroomWide, 70),
   ...BUILD_GALLERY.map((image, index) =>
     photo(`gallery-${index + 1}` as PhotoSlot, image, 80 + index * 10, image.label),
   ),
@@ -110,7 +110,7 @@ export const LIVE_FEATURED_PHOTOS: LiveFeaturedPhoto[] = [
   photo("showroom-1", SHOWCASE.staccatoPair, 160),
   photo("showroom-2", SHOWCASE.holosunOptics, 170),
   photo("showroom-3", SHOWCASE.custom2011, 180),
-  photo("ffl-hero", SHOWCASE.opticsIsland, 200),
+  photo("ffl-hero", SHOWCASE.showroomWide, 200),
   photo("ffl-split", SHOWCASE.storefront, 210),
   photo("gunsmithing-hero", SHOWCASE.custom2011, 220),
   photo("gunsmithing-1", SHOWCASE.custom2011, 230),

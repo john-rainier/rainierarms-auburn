@@ -23,21 +23,16 @@ export const STORE_GEO = {
 } as const;
 
 export const STORE_HOURS = {
-  display: "Mon–Fri 10:00 AM – 7:00 PM PT | Sat 10:00 AM – 6:00 PM PT | Sun Closed",
-  short: "Mon–Fri 10 AM – 7 PM · Sat 10 AM – 6 PM PT · Sun Closed",
+  display: "Mon–Sat 10:00 AM – 6:00 PM PT | Sun Closed",
+  short: "Mon–Sat 10 AM – 6 PM PT · Sun Closed",
   days: "Monday–Saturday",
   open: "10:00 AM",
-  weekdayClose: "7:00 PM",
-  saturdayClose: "6:00 PM",
+  close: "6:00 PM",
   timezone: "America/Los_Angeles",
+  openingHours: "Mo-Sa 10:00-18:00",
   schema: [
     {
-      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-      opens: "10:00",
-      closes: "19:00",
-    },
-    {
-      dayOfWeek: "Saturday",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
       opens: "10:00",
       closes: "18:00",
     },
@@ -83,8 +78,14 @@ export const SOCIAL_LINKS = [
 
 export type SocialNetwork = (typeof SOCIAL_LINKS)[number]["id"];
 
+export const TRANSFER_FEES = {
+  longGun: "$35",
+  pistol: "$75",
+  nfa: "$75",
+} as const;
+
 export const TRANSFER_FEE_DEFAULT =
-  "Call (253) 218-2999 for current WA transfer fee";
+  "Long gun $35 · Pistol / handgun $75 · NFA item $75";
 
 export const ONLINE_STORE_URL = "https://www.rainierarms.com/";
 export const NFA_CATALOG_URL = "https://www.rainierarms.com/complete-firearms-class-iii/nfa/";
