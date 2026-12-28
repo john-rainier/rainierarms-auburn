@@ -59,12 +59,45 @@ type SearchTextResponse = {
   places?: PlacePayload[];
 };
 
+const FALLBACK_REVIEW_CARDS: GoogleReviewCard[] = [
+  {
+    authorName: "King Tsang",
+    relativeTime: "Google review",
+    rating: 5,
+    text: "I've always had good experiences at Rainier Arms. The staff is friendly and easy to talk to, and they have one of the biggest selections in the area both in-store and online. They carry a solid selection of higher-end 2011 pistols. Whether you're looking for a Glock, Staccato, Nighthawk, or something different, they can probably get it for you. One of the better shops around.",
+  },
+  {
+    authorName: "Copious Adventures",
+    relativeTime: "Google review",
+    rating: 5,
+    text: "James went above and beyond, taking the time to walk me through every aspect of the purchasing process with remarkable care and clarity. He patiently answered my many questions, breaking down complex topics into easy-to-understand explanations. He didn't just focus on making a sale; he genuinely cared about ensuring I left with the right products for my needs.",
+  },
+  {
+    authorName: "Usbaldo Lamas",
+    relativeTime: "Google review",
+    rating: 5,
+    text: "Purchased suppressors, dual tube night vision goggles, and a fancy lil staccato pistol. Daniel especially is hugely knowledgeable on NVGs, pistols, suppressors. Daniel and James are the main reason I keep coming back to this store as they treat you like family and will answer any question you throw at them!",
+  },
+  {
+    authorName: "Dawayne Thompson",
+    relativeTime: "Google review",
+    rating: 5,
+    text: "One of the smoothest transactions I have ever had. I purchased my first suppressor from Jeff and he made it easy. He was very knowledgeable and guided me through the entire purchase. Trust me I had many dumb questions about the form 4 and he made it very simple for me.",
+  },
+  {
+    authorName: "Seamus O'Brien",
+    relativeTime: "Google review",
+    rating: 5,
+    text: "Built a fantastic rifle with Rainier Arms upper, lower, and Match barrel. Wonderful customer service and high quality rifle parts. The forged upper and lower match more tightly than any other rifle I've used, no need for the tensioning screw.",
+  },
+];
+
 function fallbackReviews(): GoogleReviewsData {
   return {
     rating: STORE_RATING.value,
     reviewCount: STORE_RATING.count,
     googleMapsUri: MAPS_URL,
-    reviews: [],
+    reviews: FALLBACK_REVIEW_CARDS,
     live: false,
   };
 }

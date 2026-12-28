@@ -3,6 +3,7 @@ import { AnnouncementBanner } from "@/components/AnnouncementBanner";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
+import { MobileQuickBar } from "@/components/MobileQuickBar";
 import { getStoreContact } from "@/lib/cms";
 import { localBusinessSchema } from "@/lib/schema";
 import { GA_MEASUREMENT_ID } from "@/lib/site-config";
@@ -26,6 +27,10 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       />
       <main>{children}</main>
       <Footer />
+      <MobileQuickBar
+        phoneTel={contact.phoneTel}
+        hoursLabel={contact.hoursShort}
+      />
       {GA_MEASUREMENT_ID ? (
         <>
           <Script

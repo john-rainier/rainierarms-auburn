@@ -20,8 +20,8 @@ export const metadata = pageMetadata({
 
 export default async function BrandsPage() {
   const [photos, contact] = await Promise.all([getFeaturedPhotoMap(), getStoreContact()]);
-  const hero = resolvePhoto(photos, "brands-hero", SHOWCASE.blackPistol);
-  const pistols = resolvePhoto(photos, "brands-1", SHOWCASE.twoTonePistol);
+  const hero = resolvePhoto(photos, "brands-hero", SHOWCASE.holosunDark);
+  const pistols = resolvePhoto(photos, "brands-1", SHOWCASE.staccatoMoody);
   const optics = resolvePhoto(photos, "brands-2", SHOWCASE.rifleScope);
 
   return (
@@ -39,6 +39,8 @@ export default async function BrandsPage() {
         image={hero.src}
         imageAlt={hero.alt}
         imageObjectPosition={hero.objectPosition}
+        primaryCta={{ href: `tel:${contact.phoneTel}`, label: "Confirm Floor Stock" }}
+        secondaryCta={{ href: ONLINE_STORE_URL, label: "Shop Brand Collections", external: true }}
       />
       <VisitBar />
       <SplitSection

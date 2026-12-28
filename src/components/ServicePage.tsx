@@ -10,6 +10,7 @@ import type { FaqItem } from "@/lib/faqs";
 import { breadcrumbListSchema, faqSchema } from "@/lib/schema";
 import type { ShowcaseImage } from "@/lib/showcase";
 import { getStoreContact } from "@/lib/cms";
+import type { PageHeroCta } from "@/components/PageHero";
 
 type ServiceSplit = {
   kicker: string;
@@ -30,6 +31,8 @@ export async function ServicePage({
   image,
   imageAlt,
   imageObjectPosition,
+  primaryCta,
+  secondaryCta,
   specs,
   sections,
   faqs,
@@ -45,6 +48,8 @@ export async function ServicePage({
   image: string;
   imageAlt: string;
   imageObjectPosition?: string;
+  primaryCta?: PageHeroCta;
+  secondaryCta?: PageHeroCta;
   specs: { label: string; value: string }[];
   sections: { heading: string; copy: ReactNode }[];
   faqs: FaqItem[];
@@ -74,6 +79,8 @@ export async function ServicePage({
         image={image}
         imageAlt={imageAlt}
         imageObjectPosition={imageObjectPosition}
+        primaryCta={primaryCta}
+        secondaryCta={secondaryCta}
       />
       <VisitBar />
       {splits.map((split, index) => (

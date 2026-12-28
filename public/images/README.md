@@ -6,22 +6,32 @@ Overwrite these files in place. Keep the same filenames and the site will pick t
 
 | File | Used for |
 |---|---|
-| `showroom/auburn-storefront-exterior.jpg` | Homepage hero slide 1, showroom/contact/pickup/about/faq/ammo heroes, OG image |
-| `showroom/auburn-showroom-wide.jpg` | Homepage hero slide 2, FFL transfers hero |
+| `showroom/auburn-showroom-wide.jpg` | Homepage hero slide 1, showroom hero |
+| `showroom/auburn-storefront-exterior.jpg` | Homepage hero slide 2, showroom selection split, FFL hero, contact/pickup/about/faq/ammo/apply heroes, OG image |
+
+## Editorial pack
+
+| File | Used for |
+|---|---|
+| `editorial/hero-1-staccato-2011-suppressed-moody.jpg` | Homepage hero slide 3, showroom firearms split, brands pistols, blog hero |
+| `editorial/hero-2-holosun-optics-dark-closeup.jpg` | Homepage hero slide 4, showroom optics split, brands hero |
+| `editorial/hero-3-laugo-alien-optic-black-studio.png` | Homepage gallery, showroom gallery, suppressors display |
+| `editorial/gunsmithing-custom-2011-optic-and-light.jpg` | Homepage gunsmithing split, gunsmithing hero, showroom gallery |
+| `editorial/suppressors-custom-pistol-and-suppressor-leather.jpg` | Homepage suppressors split, suppressors hero |
 
 ## 2026 DMG pack
 
 | File | Used for |
 |---|---|
-| `dmg-2026/dmg-2026-shooter-aiming-scoped-rifle-field.jpg` | Homepage hero slide 3, blog hero |
-| `dmg-2026/dmg-2026-suppressed-rifles-pair-gray-studio.jpg` | Homepage hero slide 4, suppressors display split |
-| `dmg-2026/dmg-2026-tan-suppressed-rifles-pair-white-wide.jpg` | Homepage showroom split, showroom firearms split |
-| `dmg-2026/dmg-2026-pistol-with-weapon-light-studio.jpg` | Homepage gunsmithing split, gunsmithing hero |
-| `dmg-2026/dmg-2026-scoped-rifle-studio-gray.jpg` | Homepage FFL split |
-| `dmg-2026/dmg-2026-precision-rifle-bipod-snow-grass.jpg` | Homepage gallery |
-| `dmg-2026/dmg-2026-suppressed-precision-rifle-bipod-field.jpg` | Homepage gallery, suppressors host split |
-| `dmg-2026/dmg-2026-black-pistol-red-dot-studio.jpg` | Homepage gallery, brands hero |
-| `dmg-2026/dmg-2026-two-tone-pistol-detail.jpg` | Homepage gallery, gunsmithing bench, brands pistols |
-| `dmg-2026/dmg-2026-suppressor-and-scope-closeup.jpg` | Homepage gallery, suppressors hero |
-| `dmg-2026/dmg-2026-rifle-scope-closeup.jpg` | Homepage gallery, showroom optics split, brands optics |
-| `dmg-2026/dmg-2026-shooter-profile-aiming-rifle.jpg` | Showroom Washington selection split |
+| `dmg-2026/dmg-2026-suppressed-rifles-pair-gray-studio.jpg` | Homepage showroom split, suppressors host split |
+| `dmg-2026/dmg-2026-scoped-rifle-studio-gray.jpg` | Homepage FFL split, FFL process split |
+| `dmg-2026/dmg-2026-black-pistol-red-dot-studio.jpg` | Homepage gallery, gunsmithing finished split, showroom gallery |
+| `dmg-2026/dmg-2026-pistol-with-weapon-light-studio.jpg` | Homepage gallery, showroom gallery |
+| `dmg-2026/dmg-2026-two-tone-pistol-detail.jpg` | Homepage gallery, gunsmithing bench, showroom gallery |
+| `dmg-2026/dmg-2026-rifle-scope-closeup.jpg` | Homepage gallery, showroom gallery, brands optics |
+| `dmg-2026/dmg-2026-suppressor-and-scope-closeup.jpg` | Homepage gallery |
+| `dmg-2026/dmg-2026-shooter-aiming-scoped-rifle-field.jpg` | Homepage blog card |
+| `dmg-2026/dmg-2026-shooter-profile-aiming-rifle.jpg` | Homepage blog card |
+| `dmg-2026/dmg-2026-suppressed-precision-rifle-bipod-field.jpg` | Homepage blog card |
+| `dmg-2026/dmg-2026-tan-suppressed-rifles-pair-white-wide.jpg` | Unused on page layouts (white studio cutout) |
+| `dmg-2026/dmg-2026-precision-rifle-bipod-snow-grass.jpg` | Unused on homepage gallery |

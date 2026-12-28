@@ -6,9 +6,9 @@ Washington Headquarters website for [auburn.rainierarms.com](https://auburn.rain
 
 - Address: 2504 Auburn Way N, Auburn, WA 98002
 - Phone: (253) 218-2999
-- Hours default: Mon–Sat 10:00 AM – 6:00 PM PT, closed Sunday
+- Hours default: Monday–Saturday 10:00 AM–6:00 PM PT (Saturday closes at 6:00 PM), Sunday Closed
 - Email: set in `src/lib/site-config.ts` (`STORE_EMAIL`)
-- FFL transfer fees: long gun $35, pistol / handgun $75, NFA item $75
+- FFL transfer fees: long gun $35, pistol / handgun $75, NFA item $105 total ($80 NFA transfer fee + $25 SilencerShop Kiosk fee). SilencerShop charges dealers $25 per suppressor application, and the customer pays that kiosk fee.
 
 Hours, phone, and the FFL transfer fee text are Sanity-editable.
 
@@ -21,7 +21,7 @@ npm run dev
 
 ## Apply form
 
-Copy `.env.example` and set `RESEND_API_KEY`. Applications post to `/api/apply/` and default to `jordan@rainierarms.com`. Override the from-name and subject with `APPLY_FROM_EMAIL` and `APPLY_SUBJECT_PREFIX`.
+Copy `.env.example` and set `RESEND_API_KEY`. Applications post to `/api/apply/` and default to `jordan@rainierarms.com`. Resume emails CC `john@rainierarms.com` by default. Override the CC address with `APPLY_CC_EMAIL`, or set `APPLY_CC_EMAIL` to `none` or `false` to skip CC. If the `to` address already includes the CC recipient, the send skips the duplicate. Override the from-name and subject with `APPLY_FROM_EMAIL` and `APPLY_SUBJECT_PREFIX`.
 
 ## Sanity Studio
 
@@ -43,7 +43,7 @@ Every hero, split, gallery, and inner-page image has a local default under `publ
 
 ## Google reviews
 
-Set `GOOGLE_PLACES_API_KEY` to load live Google Places ratings and review cards on the homepage. `GOOGLE_PLACE_ID` is optional and defaults to the Auburn store (`ChIJq97t9eFYkFQR6cmVPo1gQmY`). The key stays on the server.
+Set `GOOGLE_PLACES_API_KEY` to load live Google Places ratings and review cards on the homepage. `GOOGLE_PLACE_ID` is optional and defaults to the Auburn store (`ChIJq97t9eFYkFQR6cmVPo1gQmY`). The key stays on the server. Without the key, the homepage still shows the verified 4.8 Auburn HQ rating, crimson stars, and a fallback review carousel instead of an empty reviews block.
 
 ## Scripts
 

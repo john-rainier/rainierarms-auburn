@@ -6,9 +6,11 @@ import { BUILD_GALLERY, SHOWCASE, type ShowcaseImage } from "@/lib/showcase";
 import {
   STORE_EMAIL,
   STORE_HOURS,
+  STORE_HOURS_LEGACY_DEFAULTS,
   STORE_PHONE_DISPLAY,
   STORE_PHONE_TEL,
   TRANSFER_FEE_DEFAULT,
+  TRANSFER_FEE_LEGACY_DEFAULT,
 } from "@/lib/site-config";
 import { DEFAULT_HERO_COPY } from "@/sanity/liveContent";
 import { pageMetadata } from "@/lib/metadata";
@@ -123,7 +125,16 @@ function filled(value?: string | null): string | undefined {
 
 function isDefaultHours(value?: string): boolean {
   if (!value) return true;
-  return value === STORE_HOURS.display || value === STORE_HOURS.short;
+  return (
+    value === STORE_HOURS.display ||
+    value === STORE_HOURS.short ||
+    STORE_HOURS_LEGACY_DEFAULTS.includes(value as (typeof STORE_HOURS_LEGACY_DEFAULTS)[number])
+  );
+}
+
+function isDefaultTransferFee(value?: string): boolean {
+  if (!value) return true;
+  return value === TRANSFER_FEE_DEFAULT || value === TRANSFER_FEE_LEGACY_DEFAULT;
 }
 
 function isDefaultPhone(value?: string): boolean {
@@ -156,6 +167,7 @@ export async function getStoreContact(): Promise<StoreContact> {
   const hoursAreDefault = isDefaultHours(hoursOverride);
   const phoneIsDefault = isDefaultPhone(phoneOverride);
   const emailIsDefault = isDefaultEmail(emailOverride);
+  const transferFeeIsDefault = isDefaultTransferFee(transferFeeOverride);
   return {
     phoneDisplay,
     phoneTel: phoneIsDefault ? STORE_PHONE_TEL : phoneToTel(phoneDisplay),
@@ -165,7 +177,7 @@ export async function getStoreContact(): Promise<StoreContact> {
     phoneOverridden: !phoneIsDefault,
     emailDisplay: emailIsDefault ? STORE_EMAIL : emailOverride!,
     emailOverridden: !emailIsDefault,
-    transferFeeDisplay: transferFeeOverride ?? TRANSFER_FEE_DEFAULT,
+    transferFeeDisplay: transferFeeIsDefault ? TRANSFER_FEE_DEFAULT : transferFeeOverride!,
   };
 }
 
@@ -300,7 +312,7 @@ function toCmsPost(doc: NewsDoc): CmsBlogPost | null {
     excerpt: filled(doc.excerpt) ?? title,
     contentHtml: "",
     featuredImage: imageSrc,
-    categories: [{ name: "Auburn Guides", slug: "auburn-guides" }],
+    categories: [{ name: "Auburn Notes", slug: "auburn-guides" }],
     tags: [],
     author: filled(doc.author),
     body: doc.body,

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
-import { APPLY_TO_EMAIL } from "@/lib/site-config";
+import { resolveApplyCcEmail, resolveApplyToEmail } from "@/lib/apply-email";
 
 const MAX_BYTES = 10 * 1024 * 1024;
 const ALLOWED_EXT = /\.(pdf|docx?)$/i;
@@ -48,7 +48,8 @@ export async function POST(request: Request) {
     return bad("Resume must be 10 MB or smaller.");
   }
 
-  const to = process.env.APPLY_TO_EMAIL || APPLY_TO_EMAIL;
+  const to = resolveApplyToEmail();
+  const cc = resolveApplyCcEmail(to);
   const from = process.env.APPLY_FROM_EMAIL || "Rainier Arms Auburn <beth.t@example.com>";
   const subjectPrefix = process.env.APPLY_SUBJECT_PREFIX || "RAAUB application";
   const buffer = Buffer.from(await resume.arrayBuffer());
@@ -58,6 +59,7 @@ export async function POST(request: Request) {
     const { error } = await resend.emails.send({
       from,
       to,
+      ...(cc ? { cc } : {}),
       replyTo: email,
       subject: `${subjectPrefix}: ${fullName}`,
       text: [

@@ -7,14 +7,14 @@ import { SHOWCASE } from "@/lib/showcase";
 export const metadata = pageMetadata({
   title: "Gunsmithing in Auburn, WA | Rainier Arms HQ",
   description:
-    "Rainier Arms offers onsite gunsmithing at Auburn HQ in Washington. Call (253) 218-2999 to confirm current services before you bring a firearm in.",
+    "Rainier Arms offers onsite gunsmithing at Auburn HQ in Washington. Call (253) 218-2999 before drop-off to confirm current services.",
   path: "/gunsmithing/",
   absoluteTitle: true,
 });
 
 export default async function GunsmithingPage() {
   const [photos, contact] = await Promise.all([getFeaturedPhotoMap(), getStoreContact()]);
-  const hero = resolvePhoto(photos, "gunsmithing-hero", SHOWCASE.pistolLight);
+  const hero = resolvePhoto(photos, "gunsmithing-hero", SHOWCASE.gunsmithingCustom);
   const bench = resolvePhoto(photos, "gunsmithing-1", SHOWCASE.twoTonePistol);
   const finished = resolvePhoto(photos, "gunsmithing-2", SHOWCASE.blackPistol);
 
@@ -22,23 +22,25 @@ export default async function GunsmithingPage() {
     <ServicePage
       kicker="Onsite Gunsmithing · Auburn, WA"
       title="Onsite Gunsmithing in Auburn, WA"
-      body="Auburn HQ offers onsite gunsmithing for enthusiasts who want the work done at headquarters. Call to confirm the service, timing, and current pricing before you bring a firearm in."
+      body="Auburn HQ offers onsite gunsmithing for enthusiasts who want the work done at headquarters. Call before drop-off to confirm the service, timing, and current pricing."
       image={hero.src}
       imageAlt={hero.alt}
       imageObjectPosition={hero.objectPosition}
+      primaryCta={{ href: `tel:${contact.phoneTel}`, label: "Call the Bench" }}
+      secondaryCta={{ href: "/contact/", label: "Hours & Directions" }}
       path="/gunsmithing/"
       breadcrumbName="Gunsmithing"
       faqHeading="Gunsmithing FAQ"
       specs={[
-        { label: "Onsite", value: "Gunsmithing available at Auburn HQ" },
-        { label: "Pricing", value: "Call for current services and pricing" },
-        { label: "Phone", value: contact.phoneDisplay },
-        { label: "Hours", value: contact.hoursDisplay },
+        { label: "Bench", value: "AUBURN HQ BENCH" },
+        { label: "Work", value: "OPTICS · TRIGGERS · BUILDS" },
+        { label: "First step", value: `CALL ${contact.phoneDisplay} FIRST` },
+        { label: "Drop-off", value: "CALL BEFORE DROP-OFF" },
       ]}
       sections={[
         {
           heading: "Gunsmithing at Auburn HQ",
-          copy: "Auburn is the headquarters storefront with onsite gunsmithing. Call the store to confirm the work, timing, and current pricing before you bring a firearm in.",
+          copy: "Auburn is the headquarters storefront with onsite gunsmithing. Call before drop-off to confirm the work, timing, and current pricing.",
         },
         {
           heading: "Services",
@@ -46,7 +48,7 @@ export default async function GunsmithingPage() {
         },
         {
           heading: "How to Drop Off a Firearm",
-          copy: `Call ${contact.phoneDisplay} before you bring a firearm in so staff can confirm the job and what to bring. Visit during posted hours at 2504 Auburn Way N.`,
+          copy: `Call ${contact.phoneDisplay} before drop-off so staff can confirm the job and what to bring. Visit during posted hours at 2504 Auburn Way N.`,
         },
       ]}
       splits={[
@@ -57,7 +59,7 @@ export default async function GunsmithingPage() {
           image: bench.src,
           imageAlt: bench.alt,
           specs: [
-            { label: "Drop-off", value: "Call before you bring a firearm in" },
+            { label: "Drop-off", value: "Call before drop-off" },
             { label: "Phone", value: contact.phoneDisplay },
           ],
         },

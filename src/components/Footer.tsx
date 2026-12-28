@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { getStoreContact } from "@/lib/cms";
 import { getGoogleReviews } from "@/lib/google-reviews";
@@ -8,7 +9,6 @@ import {
   formatStoreRatingLabel,
   ONLINE_STORE_URL,
   SIBLING_STORES,
-  SITE_NAME,
   SOCIAL_LINKS,
   STORE_ADDRESS,
   type SocialNetwork,
@@ -80,10 +80,16 @@ export async function Footer() {
   return (
     <footer className="footer-site">
       <div className="footer-camo">
-        <div className="container-pad grid items-start gap-x-10 gap-y-12 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1.1fr_0.75fr_0.75fr] lg:gap-x-12">
-          <div className="min-w-0">
-            <p className="kicker">Washington Headquarters · Est. 2005</p>
-            <p className="display mt-3 text-[clamp(1.85rem,2.6vw,2.45rem)]">{SITE_NAME}</p>
+        <div className="container-pad grid grid-cols-2 items-start gap-x-6 gap-y-10 py-14 lg:grid-cols-[1.4fr_1.1fr_0.75fr_0.75fr] lg:gap-x-12">
+          <div className="col-span-2 min-w-0 lg:col-span-1">
+            <Image
+              src="/brand/rainier-arms-long-logo-white.svg"
+              alt="Rainier Arms"
+              width={220}
+              height={28}
+              className="h-7 w-auto max-w-[220px] object-contain"
+            />
+            <p className="kicker mt-4">Washington Headquarters · Est. 2005</p>
             <p className="mt-3 font-mono text-xs tracking-[0.16em] text-steel uppercase">
               Rainier Arms HQ · Auburn, WA
             </p>
@@ -94,7 +100,7 @@ export async function Footer() {
             {ratingLabel ? <p className="mt-4 font-mono text-sm leading-6">{ratingLabel}</p> : null}
           </div>
 
-          <div className="min-w-0">
+          <div className="col-span-2 min-w-0 lg:col-span-1">
             <p className="kicker">Visit</p>
             <div className="footer-visit mt-2 flex flex-col text-sm leading-6">
               <p className="py-2">{STORE_ADDRESS.full}</p>

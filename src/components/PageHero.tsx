@@ -2,6 +2,12 @@ import Image from "next/image";
 import { getStoreContact } from "@/lib/cms";
 import { DIRECTIONS_URL } from "@/lib/site-config";
 
+export type PageHeroCta = {
+  href: string;
+  label: string;
+  external?: boolean;
+};
+
 export async function PageHero({
   kicker,
   title,
@@ -9,6 +15,8 @@ export async function PageHero({
   image,
   imageAlt,
   imageObjectPosition,
+  primaryCta,
+  secondaryCta,
 }: {
   kicker: string;
   title: string;
@@ -16,8 +24,16 @@ export async function PageHero({
   image: string;
   imageAlt: string;
   imageObjectPosition?: string;
+  primaryCta?: PageHeroCta;
+  secondaryCta?: PageHeroCta;
 }) {
   const contact = await getStoreContact();
+  const primary = primaryCta ?? { href: `tel:${contact.phoneTel}`, label: "Call Storefront" };
+  const secondary = secondaryCta ?? {
+    href: DIRECTIONS_URL,
+    label: "Get Directions",
+    external: true,
+  };
 
   return (
     <section className="relative isolate min-h-[420px] w-full overflow-hidden lg:min-h-[520px]">
@@ -41,16 +57,19 @@ export async function PageHero({
         </h1>
         <p className="mt-4 max-w-2xl text-base leading-7 text-bone/85 lg:mt-5">{body}</p>
         <div className="mt-5 flex flex-col gap-2 sm:mt-6 sm:flex-row sm:flex-wrap sm:gap-3">
-          <a className="btn btn-primary w-full sm:w-auto" href={`tel:${contact.phoneTel}`}>
-            Call Storefront
+          <a
+            className="btn btn-primary w-full sm:w-auto"
+            href={primary.href}
+            {...(primary.external ? { target: "_blank", rel: "noreferrer" } : {})}
+          >
+            {primary.label}
           </a>
           <a
             className="btn btn-ghost w-full sm:w-auto"
-            href={DIRECTIONS_URL}
-            target="_blank"
-            rel="noreferrer"
+            href={secondary.href}
+            {...(secondary.external ? { target: "_blank", rel: "noreferrer" } : {})}
           >
-            Get Directions
+            {secondary.label}
           </a>
         </div>
       </div>
