@@ -83,7 +83,7 @@ export const GUNSMITHING_FAQS: FaqItem[] = [
   {
     question: "How much does gunsmithing cost?",
     answer:
-      "Regular fixed-price jobs are posted in the price list on this page. Call (253) 218-2999 if your work is not listed.",
+      "Regular fixed-price jobs are posted on the Auburn gunsmithing price list. Call (253) 218-2999 if your work is not listed.",
   },
   {
     question: "Should I call before bringing a firearm in?",

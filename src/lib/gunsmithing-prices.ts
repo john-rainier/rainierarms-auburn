@@ -20,6 +20,63 @@ export type GunsmithPriceGroup = {
 export const GUNSMITHING_PRICE_INTRO =
   "Services listed below are our regular fixed price services. If you don't see a service that meets your specific needs, email us at";
 
+export const GUNSMITHING_PRICE_CATALOG_ID =
+  "https://auburn.rainierarms.com/gunsmithing/pricing/#catalog";
+
+export type GunsmithCategoryPreview = {
+  id: string;
+  number: string;
+  eyebrow: string;
+  title: string;
+  startingAt: string;
+  detail: string;
+  summary: string;
+  href: string;
+};
+
+export const GUNSMITHING_CATEGORY_PREVIEWS: GunsmithCategoryPreview[] = [
+  {
+    id: "rifle-ar",
+    number: "01",
+    eyebrow: "RIFLE/AR",
+    title: "Rifle / AR",
+    startingAt: "Starting at $25",
+    detail: "Bolt Head spacing Free · 9 items",
+    summary: "Muzzle devices, pinning, and upper or lower service on the Auburn bench.",
+    href: "/gunsmithing/pricing/#rifle-ar",
+  },
+  {
+    id: "handgun",
+    number: "02",
+    eyebrow: "HANDGUN",
+    title: "Handgun",
+    startingAt: "Starting at $40",
+    detail: "3 services",
+    summary: "Slide optic cuts, sight installs, and trigger work for pistols.",
+    href: "/gunsmithing/pricing/#handgun",
+  },
+  {
+    id: "finishing-engraving",
+    number: "03",
+    eyebrow: "FINISHING & ENGRAVING",
+    title: "Finishing & Engraving",
+    startingAt: "Starting at $40",
+    detail: "Cerakote & Engraving · 2 services",
+    summary: "Cerakote finishes and engraving from the published Auburn list.",
+    href: "/gunsmithing/pricing/#finishing-engraving",
+  },
+  {
+    id: "other",
+    number: "04",
+    eyebrow: "OTHER",
+    title: "Other Services",
+    startingAt: "Starting at $65",
+    detail: "Diagnostics & Hourly Bench · 2 services",
+    summary: "Diagnostics and hourly bench time when the job is not a fixed-price service.",
+    href: "/gunsmithing/pricing/#other",
+  },
+];
+
 export const GUNSMITHING_PRICE_GROUPS: GunsmithPriceGroup[] = [
   {
     id: "rifle-ar",

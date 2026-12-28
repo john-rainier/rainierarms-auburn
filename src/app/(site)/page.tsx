@@ -140,11 +140,11 @@ export default async function HomePage() {
         image={gunsmithingPhoto.src}
         imageAlt={gunsmithingPhoto.alt}
         imageObjectPosition={gunsmithingPhoto.objectPosition}
-        href="/gunsmithing/#pricing"
+        href="/gunsmithing/pricing/"
         cta="View gunsmithing prices"
         specs={[
           { label: "Onsite", value: "Gunsmithing available at Auburn HQ" },
-          { label: "Pricing", value: "Published list on the gunsmithing page" },
+          { label: "Pricing", value: "Published list on the pricing page" },
           { label: "Drop-off", value: "Call before drop-off" },
         ]}
       />

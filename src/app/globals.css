@@ -39,6 +39,11 @@ html {
   background: var(--graphite);
 }
 
+html:has(#pricing),
+html:has(.gunsmith-pricing-page) {
+  scroll-padding-top: 0;
+}
+
 @media (max-width: 767px) {
   html {
     scroll-padding-bottom: 4rem;
@@ -265,6 +270,112 @@ img:not([data-nimg]) {
 
 .container-pad {
   padding-inline: clamp(1.1rem, 4vw, 3.5rem);
+}
+
+.price-anchor {
+  scroll-margin-top: calc(var(--header-h, 4rem) + 0.35rem);
+  scroll-margin-bottom: 4.5rem;
+}
+
+@media (min-width: 768px) {
+  .price-anchor {
+    scroll-margin-bottom: 0;
+  }
+}
+
+.price-jump {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 0.35rem;
+  scrollbar-width: thin;
+}
+
+.price-jump-pill {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  font-family: var(--font-martian), ui-monospace, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bone);
+  white-space: nowrap;
+}
+
+.price-jump-pill:hover,
+.price-jump-pill:focus-visible,
+.price-jump-pill.is-active {
+  border-color: var(--crimson);
+  color: white;
+  outline: none;
+}
+
+.price-jump-pill.is-active {
+  background: var(--crimson);
+}
+
+.price-table {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .price-table {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.price-item {
+  min-width: 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.price-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.75rem 1rem;
+  min-width: 0;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.price-row p:first-child {
+  min-width: 0;
+  font-size: 0.98rem;
+  line-height: 1.4;
+  color: var(--bone);
+  overflow-wrap: break-word;
+}
+
+.price-row p:last-child {
+  margin: 0;
+  font-family: var(--font-martian), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.92rem;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  text-align: right;
+  color: var(--display);
+}
+
+.price-row.is-addon {
+  padding-left: 1rem;
+}
+
+.price-row.is-addon p {
+  color: var(--steel);
 }
 
 @media (min-width: 768px) {

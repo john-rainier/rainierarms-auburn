@@ -1,4 +1,5 @@
 import {
+  GUNSMITHING_PRICE_CATALOG_ID,
   GUNSMITHING_PRICE_GROUPS,
   type GunsmithPrice,
   type GunsmithPriceRow,
@@ -164,18 +165,37 @@ function offersFromRow(row: GunsmithPriceRow) {
   ];
 }
 
-export function gunsmithingPriceSchema() {
+export function gunsmithingServiceSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "Service",
     name: "Gunsmithing",
     serviceType: "Gunsmithing",
+    url: absoluteUrl("/gunsmithing/"),
+    provider: {
+      "@id": `${SITE_URL}/#store`,
+    },
+    areaServed: "Auburn, WA",
+    hasOfferCatalog: {
+      "@id": GUNSMITHING_PRICE_CATALOG_ID,
+    },
+  };
+}
+
+export function gunsmithingPriceCatalogSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "Gunsmithing",
+    serviceType: "Gunsmithing",
+    url: absoluteUrl("/gunsmithing/pricing/"),
     provider: {
       "@id": `${SITE_URL}/#store`,
     },
     areaServed: "Auburn, WA",
     hasOfferCatalog: {
       "@type": "OfferCatalog",
+      "@id": GUNSMITHING_PRICE_CATALOG_ID,
       name: "Gunsmithing Price List",
       itemListElement: GUNSMITHING_PRICE_GROUPS.map((group) => ({
         "@type": "OfferCatalog",
