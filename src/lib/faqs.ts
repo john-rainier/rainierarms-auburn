@@ -78,15 +78,16 @@ export const GUNSMITHING_FAQS: FaqItem[] = [
   {
     question: "Does the Auburn store offer gunsmithing?",
     answer:
-      "Yes. Gunsmithing is available onsite at Auburn HQ. Call (253) 218-2999 to confirm the service you need.",
+      "Yes. The Auburn headquarters bench takes onsite gunsmithing jobs. Call (253) 218-2999 to talk through the work you need.",
   },
   {
     question: "How much does gunsmithing cost?",
-    answer: "Call (253) 218-2999 for current pricing.",
+    answer:
+      "Regular fixed-price jobs are posted in the price list on this page. Call (253) 218-2999 if your work is not listed.",
   },
   {
     question: "Should I call before bringing a firearm in?",
-    answer: "Yes. Call (253) 218-2999 so staff can confirm the work and what to bring.",
+    answer: "Yes. Phone the store first so staff can confirm the job and what to bring.",
   },
 ];
 

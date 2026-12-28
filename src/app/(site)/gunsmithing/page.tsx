@@ -1,13 +1,16 @@
+import { GunsmithingPricing } from "@/components/GunsmithingPricing";
 import { ServicePage } from "@/components/ServicePage";
 import { getFeaturedPhotoMap, getStoreContact, resolvePhoto } from "@/lib/cms";
 import { GUNSMITHING_FAQS } from "@/lib/faqs";
 import { pageMetadata } from "@/lib/metadata";
+import { gunsmithingPriceSchema } from "@/lib/schema";
 import { SHOWCASE } from "@/lib/showcase";
+import { AUBURN_GUNSMITH_EMAIL } from "@/lib/site-config";
 
 export const metadata = pageMetadata({
-  title: "Gunsmithing in Auburn, WA | Rainier Arms HQ",
+  title: "Gunsmithing in Auburn, WA | Prices & Services | Rainier Arms",
   description:
-    "Rainier Arms offers onsite gunsmithing at Auburn HQ in Washington. Call (253) 218-2999 before drop-off to confirm current services.",
+    "Fixed-price gunsmithing at Rainier Arms Auburn HQ, including optic cuts, Cerakote, and pinning. Call (253) 218-2999 or email the bench before drop-off.",
   path: "/gunsmithing/",
   absoluteTitle: true,
 });
@@ -22,40 +25,38 @@ export default async function GunsmithingPage() {
     <ServicePage
       kicker="Onsite Gunsmithing · Auburn, WA"
       title="Onsite Gunsmithing in Auburn, WA"
-      body="Auburn HQ offers onsite gunsmithing for enthusiasts who want the work done at headquarters. Call before drop-off to confirm the service, timing, and current pricing."
+      body="The Auburn headquarters bench handles onsite gunsmithing for enthusiasts. Call before you arrive so staff can confirm the job."
       image={hero.src}
       imageAlt={hero.alt}
       imageObjectPosition={hero.objectPosition}
       primaryCta={{ href: `tel:${contact.phoneTel}`, label: "Call the Bench" }}
-      secondaryCta={{ href: "/contact/", label: "Hours & Directions" }}
+      secondaryCta={{ href: "/gunsmithing/#pricing", label: "View Pricing" }}
       path="/gunsmithing/"
       breadcrumbName="Gunsmithing"
       faqHeading="Gunsmithing FAQ"
+      extraJsonLd={gunsmithingPriceSchema()}
       specs={[
         { label: "Bench", value: "AUBURN HQ BENCH" },
         { label: "Work", value: "OPTICS · TRIGGERS · BUILDS" },
         { label: "First step", value: `CALL ${contact.phoneDisplay} FIRST` },
-        { label: "Drop-off", value: "CALL BEFORE DROP-OFF" },
+        { label: "Gunsmith email", value: AUBURN_GUNSMITH_EMAIL },
       ]}
+      afterSplits={<GunsmithingPricing />}
       sections={[
         {
           heading: "Gunsmithing at Auburn HQ",
-          copy: "Auburn is the headquarters storefront with onsite gunsmithing. Call before drop-off to confirm the work, timing, and current pricing.",
-        },
-        {
-          heading: "Services",
-          copy: "Ask the Auburn counter which services are available today. Custom work quotes can also go to the armory team after you call the store.",
+          copy: "Headquarters keeps an onsite bench for enthusiast rifles and pistols. Use the published list for regular jobs, then talk with the bench about fit and timing.",
         },
         {
           heading: "How to Drop Off a Firearm",
-          copy: `Call ${contact.phoneDisplay} before drop-off so staff can confirm the job and what to bring. Visit during posted hours at 2504 Auburn Way N.`,
+          copy: `Visit 2504 Auburn Way N during posted hours after you call ${contact.phoneDisplay}. Staff will tell you what to bring for the job.`,
         },
       ]}
       splits={[
         {
           kicker: "The Bench",
           title: "Onsite work at headquarters",
-          body: "Call before drop-off so the bench can confirm the job, timing, and what to bring to 2504 Auburn Way N.",
+          body: "The Auburn bench confirms timing and the parts or firearm you should bring to 2504 Auburn Way N.",
           image: bench.src,
           imageAlt: bench.alt,
           specs: [

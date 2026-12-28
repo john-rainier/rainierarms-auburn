@@ -5,6 +5,10 @@ function isPhoneValue(value: string) {
   return digits === "2532182999" || value.trim() === STORE_PHONE_DISPLAY;
 }
 
+function isEmailValue(value: string) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
+}
+
 export function SpecTable({
   rows,
 }: {
@@ -18,6 +22,10 @@ export function SpecTable({
           <dd>
             {isPhoneValue(row.value) ? (
               <a className="tap-link justify-end" href={`tel:${STORE_PHONE_TEL}`}>
+                {row.value}
+              </a>
+            ) : isEmailValue(row.value) ? (
+              <a className="tap-link justify-end break-all" href={`mailto:${row.value.trim()}`}>
                 {row.value}
               </a>
             ) : (

@@ -1,4 +1,9 @@
 import {
+  GUNSMITHING_PRICE_GROUPS,
+  type GunsmithPrice,
+  type GunsmithPriceRow,
+} from "@/lib/gunsmithing-prices";
+import {
   MAPS_URL,
   SITE_NAME,
   SITE_URL,
@@ -107,6 +112,77 @@ export function blogPostingSchema(post: BlogPost) {
       },
     },
     mainEntityOfPage: `${SITE_URL}/blog/${post.slug}/`,
+  };
+}
+
+function offerFromPrice(name: string, price: GunsmithPrice) {
+  const itemOffered = {
+    "@type": "Service",
+    name,
+  };
+
+  if (price.kind === "range") {
+    return {
+      "@type": "Offer",
+      itemOffered,
+      priceCurrency: "USD",
+      priceSpecification: {
+        "@type": "PriceSpecification",
+        minPrice: price.min,
+        maxPrice: price.max,
+        priceCurrency: "USD",
+      },
+    };
+  }
+
+  if (price.kind === "hourly") {
+    return {
+      "@type": "Offer",
+      itemOffered,
+      priceCurrency: "USD",
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price: price.amount,
+        priceCurrency: "USD",
+        unitText: "hour",
+      },
+    };
+  }
+
+  return {
+    "@type": "Offer",
+    itemOffered,
+    price: price.kind === "free" ? 0 : price.amount,
+    priceCurrency: "USD",
+  };
+}
+
+function offersFromRow(row: GunsmithPriceRow) {
+  return [
+    offerFromPrice(row.name, row.price),
+    ...(row.addons ?? []).map((addon) => offerFromPrice(addon.name, addon.price)),
+  ];
+}
+
+export function gunsmithingPriceSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "Gunsmithing",
+    serviceType: "Gunsmithing",
+    provider: {
+      "@id": `${SITE_URL}/#store`,
+    },
+    areaServed: "Auburn, WA",
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "Gunsmithing Price List",
+      itemListElement: GUNSMITHING_PRICE_GROUPS.map((group) => ({
+        "@type": "OfferCatalog",
+        name: group.title,
+        itemListElement: group.rows.flatMap(offersFromRow),
+      })),
+    },
   };
 }
 
