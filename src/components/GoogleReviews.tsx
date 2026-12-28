@@ -13,7 +13,7 @@ export async function GoogleReviews() {
           <div>
             <p className="kicker">Google Reviews</p>
             <h2 className="display mt-3 max-w-3xl text-[clamp(2rem,4vw,3.4rem)]">
-              Rated at the Auburn flagship
+              Rated at Rainier Arms HQ
             </h2>
             {data.live ? (
               <div className="mt-6 flex flex-wrap items-end gap-5">
@@ -29,7 +29,7 @@ export async function GoogleReviews() {
               </div>
             ) : (
               <p className="mt-5 max-w-xl text-base leading-7 text-bone/80">
-                Read current Google reviews for the Auburn flagship.
+                Read current Google reviews for Rainier Arms Auburn HQ.
               </p>
             )}
           </div>

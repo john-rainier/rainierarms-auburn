@@ -8,9 +8,9 @@ import { SHOWCASE } from "@/lib/showcase";
 import { APPLY_TO_EMAIL } from "@/lib/site-config";
 
 export const metadata = pageMetadata({
-  title: "Careers at the Auburn Flagship",
+  title: "Careers at Rainier Arms Auburn HQ",
   description:
-    "Apply to join Rainier Arms Auburn. Submit your availability and resume for the flagship showroom team.",
+    "Apply to join Rainier Arms Auburn. Submit your availability and resume for the headquarters showroom team.",
   path: "/apply/",
 });
 
@@ -19,7 +19,7 @@ export default function ApplyPage() {
     <>
       <JsonLd
         data={breadcrumbListSchema([
-          { name: "Auburn Flagship", path: "/" },
+          { name: "Auburn HQ", path: "/" },
           { name: "Apply", path: "/apply/" },
         ])}
       />

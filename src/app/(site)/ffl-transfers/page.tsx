@@ -12,9 +12,9 @@ import { SHOWCASE } from "@/lib/showcase";
 import { STORE_ADDRESS, TRANSFER_FEE_DEFAULT, TRANSFER_FEES } from "@/lib/site-config";
 
 export const metadata = pageMetadata({
-  title: "FFL Transfers in Auburn, WA | Rainier Arms Flagship",
+  title: "FFL Transfers in Auburn, WA | Rainier Arms HQ",
   description:
-    "Transfer a firearm through Rainier Arms in Auburn, WA. Learn the Washington dealer process and how to start your FFL paperwork at the flagship store.",
+    "Transfer a firearm through Rainier Arms in Auburn, WA. Learn the Washington dealer process and how to start your FFL paperwork at Auburn HQ.",
   path: "/ffl-transfers/",
   absoluteTitle: true,
 });
@@ -30,7 +30,7 @@ export default async function FflTransfersPage() {
         data={[
           faqSchema(FFL_TRANSFER_FAQS),
           breadcrumbListSchema([
-            { name: "Auburn Flagship", path: "/" },
+            { name: "Auburn HQ", path: "/" },
             { name: "FFL Transfers", path: "/ffl-transfers/" },
           ]),
         ]}
@@ -38,7 +38,7 @@ export default async function FflTransfersPage() {
       <PageHero
         kicker="FFL Transfers · Auburn, WA"
         title="FFL Transfers in Auburn, WA"
-        body="Bought a firearm online or from another dealer? Call the Auburn flagship before it ships, then start the Washington dealer process at the counter."
+        body="Bought a firearm online or from another dealer? Call Auburn HQ before it ships, then start the Washington dealer process at the counter."
         image={hero.src}
         imageAlt={hero.alt}
         imageObjectPosition={hero.objectPosition}
@@ -46,7 +46,7 @@ export default async function FflTransfersPage() {
       <VisitBar />
       <SplitSection
         kicker="The Process"
-        title="How a Transfer Works at the Auburn Flagship"
+        title="How a Transfer Works at Auburn HQ"
         body="Call first with the make, model, and sending dealer. Have the seller ship to Rainier Arms, 2504 Auburn Way N, Auburn, WA 98002. If the seller does not have the license on file, the store can send a copy."
         image={processPhoto.src}
         imageAlt={processPhoto.alt}
@@ -97,7 +97,7 @@ export default async function FflTransfersPage() {
             </h2>
             <p className="mt-4 max-w-2xl text-base leading-8 text-bone/80">
               Customers from Kent, Federal Way, and nearby South King County cities use the Auburn
-              flagship for inbound transfers. Directions and hours are on the contact page.
+              headquarters store for inbound transfers. Directions and hours are on the contact page.
             </p>
           </article>
           <a className="btn btn-primary" href={`tel:${contact.phoneTel}`}>

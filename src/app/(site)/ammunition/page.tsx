@@ -9,9 +9,9 @@ import { SHOWCASE } from "@/lib/showcase";
 import { AMMO_CATALOG_URL } from "@/lib/site-config";
 
 export const metadata = pageMetadata({
-  title: "Ammunition in Auburn, WA | Rainier Arms Flagship Store",
+  title: "Ammunition in Auburn, WA | Rainier Arms HQ",
   description:
-    "Shop ammunition in person at Rainier Arms in Auburn, WA. Ask the flagship about current in-store ammo, or browse ammunition online at RainierArms.com.",
+    "Shop ammunition in person at Rainier Arms HQ in Auburn, WA. Ask the store about current in-store ammo, or browse ammunition online at RainierArms.com.",
   path: "/ammunition/",
   absoluteTitle: true,
 });
@@ -24,13 +24,13 @@ export default async function AmmunitionPage() {
     <>
       <JsonLd
         data={breadcrumbListSchema([
-          { name: "Auburn Flagship", path: "/" },
+          { name: "Auburn HQ", path: "/" },
           { name: "Ammunition", path: "/ammunition/" },
         ])}
       />
       <PageHero
         kicker="Ammunition · Auburn, WA"
-        title="Ammunition at the Auburn Flagship"
+        title="Ammunition at Auburn HQ"
         body="Buy ammunition in person at the Auburn store. Call ahead for current shelf stock."
         image={hero.src}
         imageAlt={hero.alt}
@@ -42,7 +42,7 @@ export default async function AmmunitionPage() {
           <article>
             <h2 className="display text-[clamp(1.8rem,3vw,2.8rem)]">Buy Ammunition in Store</h2>
             <p className="mt-4 max-w-2xl text-base leading-8 text-bone/80">
-              Visit the Auburn flagship at 2504 Auburn Way N to buy ammunition in person. Ask staff
+              Visit Auburn HQ at 2504 Auburn Way N to buy ammunition in person. Ask staff
               about current availability.
             </p>
           </article>

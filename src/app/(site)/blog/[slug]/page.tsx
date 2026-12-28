@@ -16,7 +16,7 @@ const STORE_SERVICE_LINKS = [
   { href: "/gunsmithing/", label: "Onsite gunsmithing" },
   { href: "/ffl-transfers/", label: "FFL transfers in Auburn" },
   { href: "/suppressors/", label: "Suppressors and NFA questions" },
-  { href: "/showroom/", label: "Auburn flagship showroom" },
+  { href: "/showroom/", label: "Auburn headquarters showroom" },
 ] as const;
 
 export async function generateStaticParams() {
@@ -56,8 +56,8 @@ export default async function BlogPostPage({ params }: Props) {
         data={[
           blogPostingSchema(post),
           breadcrumbListSchema([
-            { name: "Auburn Flagship", path: "/" },
-            { name: "Guides", path: "/blog/" },
+            { name: "Auburn HQ", path: "/" },
+            { name: "Blog", path: "/blog/" },
             { name: post.title, path: `/blog/${post.slug}/` },
           ]),
         ]}
@@ -89,7 +89,7 @@ export default async function BlogPostPage({ params }: Props) {
             <div className="prose-auburn" dangerouslySetInnerHTML={{ __html: post.contentHtml }} />
           )}
           <aside className="h-fit border-t border-hairline pt-5">
-            <p className="kicker">More Auburn guides</p>
+            <p className="kicker">More from the Blog</p>
             <div className="mt-4 flex flex-col gap-4">
               {related.map((item) => (
                 <Link
@@ -102,7 +102,7 @@ export default async function BlogPostPage({ params }: Props) {
               ))}
             </div>
             <Link href="/blog/" className="btn btn-ghost mt-6 w-full">
-              Back to guides
+              Back to Blog
             </Link>
           </aside>
         </div>
@@ -111,7 +111,7 @@ export default async function BlogPostPage({ params }: Props) {
             <div>
               <p className="kicker">Auburn Store Services</p>
               <h2 className="display mt-3 text-[clamp(1.8rem,3vw,2.8rem)]">
-                Visit the Auburn flagship
+                Visit Rainier Arms HQ
               </h2>
               <p className="mt-4 max-w-xl text-base leading-8 text-bone/80">
                 Rainier Arms Auburn at 2504 Auburn Way N handles the showroom, gunsmithing, FFL

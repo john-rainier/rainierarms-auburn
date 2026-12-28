@@ -19,7 +19,7 @@ export async function VisitBar() {
         </div>
         <div className="min-w-0">
           <p className="kicker">Hours</p>
-          <p className="mt-1 font-mono text-sm leading-6">{contact.hoursShort}</p>
+          <p className="mt-1 font-mono text-sm leading-6">{contact.hoursDisplay}</p>
         </div>
         <div className="hidden items-end md:flex">
           <a className="btn btn-primary w-full md:w-auto" href={DIRECTIONS_URL} target="_blank" rel="noreferrer">

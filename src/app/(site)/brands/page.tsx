@@ -13,29 +13,29 @@ import { ONLINE_STORE_URL } from "@/lib/site-config";
 export const metadata = pageMetadata({
   title: "Featured Firearm Brands in Auburn | Rainier Arms",
   description:
-    "See featured firearm and optics brands associated with Rainier Arms in Auburn, WA. Call the flagship store to confirm what is in the showroom today.",
+    "See featured firearm and optics brands associated with Rainier Arms in Auburn, WA. Call Auburn HQ to confirm what is in the showroom today.",
   path: "/brands/",
   absoluteTitle: true,
 });
 
 export default async function BrandsPage() {
   const [photos, contact] = await Promise.all([getFeaturedPhotoMap(), getStoreContact()]);
-  const hero = resolvePhoto(photos, "brands-hero", SHOWCASE.staccatoPair);
-  const pistols = resolvePhoto(photos, "brands-1", SHOWCASE.custom2011);
-  const optics = resolvePhoto(photos, "brands-2", SHOWCASE.holosunOptics);
+  const hero = resolvePhoto(photos, "brands-hero", SHOWCASE.blackPistol);
+  const pistols = resolvePhoto(photos, "brands-1", SHOWCASE.twoTonePistol);
+  const optics = resolvePhoto(photos, "brands-2", SHOWCASE.rifleScope);
 
   return (
     <>
       <JsonLd
         data={breadcrumbListSchema([
-          { name: "Auburn Flagship", path: "/" },
+          { name: "Auburn HQ", path: "/" },
           { name: "Featured Brands", path: "/brands/" },
         ])}
       />
       <PageHero
         kicker="Featured Brands · Auburn, WA"
-        title="Featured Brands at the Auburn Flagship"
-        body="Call the flagship to confirm which high-end firearm and optics brands are in the showroom today."
+        title="Featured Brands at Auburn HQ"
+        body="Call Auburn HQ to confirm which high-end firearm and optics brands are in the showroom today."
         image={hero.src}
         imageAlt={hero.alt}
         imageObjectPosition={hero.objectPosition}
@@ -64,7 +64,7 @@ export default async function BrandsPage() {
         imageObjectPosition={optics.objectPosition}
         specs={[
           { label: "Optics", value: "Ask staff what is on the counter" },
-          { label: "Hours", value: contact.hoursShort },
+          { label: "Hours", value: contact.hoursDisplay },
         ]}
       />
       <section className="container-pad grid gap-12 py-16 lg:grid-cols-2">

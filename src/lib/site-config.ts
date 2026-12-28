@@ -97,6 +97,7 @@ export const NAV_LINKS = [
   { href: "/gunsmithing/", label: "Gunsmithing" },
   { href: "/suppressors/", label: "Suppressors" },
   { href: "/in-store-pickup/", label: "Pickup" },
+  { href: "/blog/", label: "Blog" },
   { href: "/contact/", label: "Contact" },
 ] as const;
 
@@ -111,7 +112,7 @@ export const FOOTER_STORE_LINKS = [
 ] as const;
 
 export const FOOTER_INFO_LINKS = [
-  { href: "/blog/", label: "Guides" },
+  { href: "/blog/", label: "Blog" },
   { href: "/about/", label: "About" },
   { href: "/faq/", label: "FAQ" },
   { href: "/contact/", label: "Contact" },

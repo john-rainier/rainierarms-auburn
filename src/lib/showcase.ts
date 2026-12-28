@@ -14,29 +14,53 @@ export const SHOWCASE = {
     alt: "Rainier Arms Auburn showroom interior with glass cases, a counter kiosk, and a brushed-steel display wall",
     objectPosition: "center center",
   },
-  staccatoSuppressed: {
-    src: "/images/editorial/hero-1-staccato-2011-suppressed-moody.jpg",
-    alt: "Staccato 2011 pistol with red-dot optic, weapon light, and suppressor on a wood bench",
+  tanSuppressedPair: {
+    src: "/images/dmg-2026/dmg-2026-tan-suppressed-rifles-pair-white-wide.jpg",
+    alt: "Pair of tan camouflage suppressed rifles with mounted optics on a white studio background",
   },
-  holosunOptics: {
-    src: "/images/editorial/hero-2-holosun-optics-dark-closeup.jpg",
-    alt: "Holosun red-dot optics mounted on a black rifle rail in a dark close-up",
+  shooterAiming: {
+    src: "/images/dmg-2026/dmg-2026-shooter-aiming-scoped-rifle-field.jpg",
+    alt: "Shooter aiming a scoped camouflage rifle in an open field",
   },
-  laugoAlien: {
-    src: "/images/editorial/hero-3-laugo-alien-optic-black-studio.png",
-    alt: "Laugo Alien pistol with red-dot optic and gold trigger on a black studio background",
+  suppressedPairGray: {
+    src: "/images/dmg-2026/dmg-2026-suppressed-rifles-pair-gray-studio.jpg",
+    alt: "Two suppressed precision rifles with scopes on a gray studio surface",
   },
-  custom2011: {
-    src: "/images/editorial/gunsmithing-custom-2011-optic-and-light.jpg",
-    alt: "Custom 2011 pistol with red-dot optic, weapon light, and purple grips on a workbench",
+  precisionSnow: {
+    src: "/images/dmg-2026/dmg-2026-precision-rifle-bipod-snow-grass.jpg",
+    alt: "Black precision rifle with a large scope and bipod resting on snow and grass",
   },
-  suppressorPistol: {
-    src: "/images/editorial/suppressors-custom-pistol-and-suppressor-leather.jpg",
-    alt: "Custom pistol with threaded barrel beside a black suppressor on dark leather",
+  suppressedField: {
+    src: "/images/dmg-2026/dmg-2026-suppressed-precision-rifle-bipod-field.jpg",
+    alt: "Suppressed black precision rifle with a scope and bipod in a grassy mountain field",
   },
-  staccatoPair: {
-    src: "/images/editorial/brands-staccato-hd-p4-pair-studio.jpg",
-    alt: "Staccato HD P4 and P4.5 pistols with red-dot optics on a dark studio background",
+  blackPistol: {
+    src: "/images/dmg-2026/dmg-2026-black-pistol-red-dot-studio.jpg",
+    alt: "Black pistol with a red-dot optic and weapon light on a dark studio surface",
+  },
+  pistolLight: {
+    src: "/images/dmg-2026/dmg-2026-pistol-with-weapon-light-studio.jpg",
+    alt: "Two-tone pistol with a red-dot optic and weapon light on a dark studio surface",
+  },
+  twoTonePistol: {
+    src: "/images/dmg-2026/dmg-2026-two-tone-pistol-detail.jpg",
+    alt: "Close-up of a two-tone pistol with a textured grip on a dark surface",
+  },
+  suppressorCloseup: {
+    src: "/images/dmg-2026/dmg-2026-suppressor-and-scope-closeup.jpg",
+    alt: "Suppressed precision rifle with a scope and bipod in dry grass",
+  },
+  rifleScope: {
+    src: "/images/dmg-2026/dmg-2026-rifle-scope-closeup.jpg",
+    alt: "Close-up of a black rifle scope mounted on a precision rifle",
+  },
+  scopedRifleGray: {
+    src: "/images/dmg-2026/dmg-2026-scoped-rifle-studio-gray.jpg",
+    alt: "Black scoped rifle with a suppressor on a gray studio surface",
+  },
+  shooterProfile: {
+    src: "/images/dmg-2026/dmg-2026-shooter-profile-aiming-rifle.jpg",
+    alt: "Shooter in profile aiming a scoped camouflage rifle outdoors",
   },
 } as const;
 
@@ -47,10 +71,19 @@ export type ShowcaseImage = {
 };
 
 export const BUILD_GALLERY: ShowcaseImage[] = [
-  { ...SHOWCASE.staccatoSuppressed, label: "Staccato 2011" },
-  { ...SHOWCASE.holosunOptics, label: "Holosun optics" },
-  { ...SHOWCASE.laugoAlien, label: "Laugo Alien" },
-  { ...SHOWCASE.suppressorPistol, label: "Pistol and suppressor" },
-  { ...SHOWCASE.staccatoPair, label: "Staccato HD pair" },
-  { ...SHOWCASE.custom2011, label: "Custom 2011" },
+  { ...SHOWCASE.precisionSnow, label: "Precision rifle" },
+  { ...SHOWCASE.suppressedField, label: "Suppressed field rifle" },
+  { ...SHOWCASE.blackPistol, label: "Pistol with red dot" },
+  { ...SHOWCASE.twoTonePistol, label: "Two-tone pistol" },
+  { ...SHOWCASE.suppressorCloseup, label: "Suppressor and optic" },
+  { ...SHOWCASE.rifleScope, label: "Rifle scope" },
+];
+
+export const SHOWROOM_GALLERY: ShowcaseImage[] = [
+  { ...SHOWCASE.precisionSnow, label: "Precision setup" },
+  { ...SHOWCASE.suppressedField, label: "Field rifle" },
+  { ...SHOWCASE.blackPistol, label: "Pistol with red dot" },
+  { ...SHOWCASE.pistolLight, label: "Pistol with light" },
+  { ...SHOWCASE.twoTonePistol, label: "Two-tone pistol" },
+  { ...SHOWCASE.suppressorCloseup, label: "Suppressor and optic" },
 ];

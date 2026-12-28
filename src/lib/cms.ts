@@ -242,9 +242,13 @@ export function resolvePhoto(
   };
 }
 
-export function resolveGallery(photos: Record<string, FeaturedPhoto>): ShowcaseImage[] {
-  return BUILD_GALLERY.map((image, index) => {
-    const override = photos[`gallery-${index + 1}`];
+export function resolveGallery(
+  photos: Record<string, FeaturedPhoto>,
+  gallery: ShowcaseImage[] = BUILD_GALLERY,
+  slotPrefix = "gallery",
+): ShowcaseImage[] {
+  return gallery.map((image, index) => {
+    const override = photos[`${slotPrefix}-${index + 1}`];
     if (!override) return image;
     return {
       src: override.src,

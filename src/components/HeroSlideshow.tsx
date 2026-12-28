@@ -2,10 +2,12 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { StoreStatusBadge } from "@/components/StoreStatusBadge";
 import { DEFAULT_HERO_SLIDES } from "@/lib/hero-slides";
 
 const SLIDE_MS = 5500;
 const IDLE_MS = 1400;
+const TURRET_DETENT_DEG = 18;
 
 export type HeroSlide = {
   src: string;
@@ -169,7 +171,17 @@ export function HeroSlideshow({ slides = DEFAULT_HERO_SLIDES }: { slides?: reado
   }, []);
 
   const slide = SLIDES[index];
-  const progressActive = !reducedMotion;
+  const progressActive = !reducedMotion && !paused;
+  const turretDeg = reducedMotion ? 0 : lockTick * TURRET_DETENT_DEG;
+  const [mobileFrame, setMobileFrame] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 767px)");
+    const sync = () => setMobileFrame(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
 
   return (
     <div
@@ -178,6 +190,7 @@ export function HeroSlideshow({ slides = DEFAULT_HERO_SLIDES }: { slides?: reado
       data-paused={paused ? "true" : "false"}
       data-reduced={reducedMotion ? "true" : "false"}
       data-locking={lockTick > 0 ? "true" : "false"}
+      style={{ ["--hero-turret" as string]: `${turretDeg}deg` }}
     >
       <div className="hero-plane hero-plane-bg">
         {SLIDES.map((item, slideIndex) => {
@@ -189,7 +202,7 @@ export function HeroSlideshow({ slides = DEFAULT_HERO_SLIDES }: { slides?: reado
               aria-hidden={!active}
             >
               <div
-                className={`hero-kenburns ${active && !reducedMotion ? item.kenBurns : ""}`}
+                className={`hero-kenburns ${item.frame === "hero-frame-a" ? "hero-kenburns-storefront" : ""} ${active && !reducedMotion ? item.kenBurns : ""}`}
                 style={{ animationPlayState: paused ? "paused" : "running" }}
               >
                 <Image
@@ -201,7 +214,13 @@ export function HeroSlideshow({ slides = DEFAULT_HERO_SLIDES }: { slides?: reado
                   fetchPriority={slideIndex === 0 ? "high" : "low"}
                   loading={slideIndex === 0 ? "eager" : "lazy"}
                   className={`object-cover ${item.frame}`}
-                  style={item.objectPosition ? { objectPosition: item.objectPosition } : undefined}
+                  style={
+                    mobileFrame && item.frame === "hero-frame-a"
+                      ? { objectPosition: "28% 55%" }
+                      : item.objectPosition
+                        ? { objectPosition: item.objectPosition }
+                        : undefined
+                  }
                 />
               </div>
             </div>
@@ -209,11 +228,55 @@ export function HeroSlideshow({ slides = DEFAULT_HERO_SLIDES }: { slides?: reado
         })}
       </div>
 
-      <div className="absolute inset-0 bg-gradient-to-r from-graphite via-graphite/80 to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-t from-graphite via-transparent to-graphite/20" />
+      <div className="hero-overlay-x absolute inset-0 bg-gradient-to-r from-graphite via-graphite/80 to-transparent" />
+      <div className="hero-overlay-y absolute inset-0 bg-gradient-to-t from-graphite via-transparent to-graphite/20" />
+      <div className="hero-lens-vignette pointer-events-none absolute inset-0" />
+      <div className="hero-lens-sheen pointer-events-none absolute inset-0" />
+
+      <div
+        className={`hero-plane hero-plane-optic pointer-events-none absolute ${lockTick > 0 && !reducedMotion ? "is-locking" : ""}`}
+        aria-hidden="true"
+      >
+        <svg className="hero-optic-svg" viewBox="0 0 220 220" fill="none">
+          <circle className="hero-optic-halo-back" cx="110" cy="110" r="96" />
+          <circle className="hero-optic-halo" cx="110" cy="110" r="96" />
+          <g className="hero-optic-bezel">
+            <circle className="hero-optic-bezel-ring" cx="110" cy="110" r="86" />
+            <circle className="hero-optic-bezel-knurl" cx="110" cy="110" r="86" />
+            <path d="M110 16v12M110 192v12M16 110h12M192 110h12" />
+            <path d="M46 46l9 9M165 46l-9 9M46 174l9-9M165 174l-9-9" />
+          </g>
+          <g className="hero-optic-reticle-arc">
+            <path d="M110 38a72 72 0 0 1 62 36" />
+            <path d="M172 146a72 72 0 0 1-62 36" />
+            <path d="M48 146a72 72 0 0 1 0-72" />
+          </g>
+          <circle className="hero-optic-inner" cx="110" cy="110" r="46" />
+          <circle className="hero-optic-reticle" cx="110" cy="110" r="18" />
+          <path className="hero-optic-cross" d="M110 86v12M110 122v12M86 110h12M122 110h12" />
+          <circle className="hero-optic-dot" cx="110" cy="110" r="3.6" />
+        </svg>
+      </div>
 
       <div className="hero-tracker">
+        <StoreStatusBadge />
         <p className="hero-tracker-label">{slide.label}</p>
+        <div className="hero-progress" aria-hidden="true">
+          {SLIDES.map((item, slideIndex) => {
+            const state =
+              slideIndex < index ? "is-complete" : slideIndex === index ? "is-active" : "";
+            return (
+              <span key={`${item.src}-progress-${slideIndex}`} className={`hero-progress-seg ${state}`}>
+                {slideIndex === index ? (
+                  <span
+                    key={index}
+                    className={`hero-progress-fill ${progressActive ? "is-running" : ""}`}
+                  />
+                ) : null}
+              </span>
+            );
+          })}
+        </div>
         <div className="hero-tracker-row">
           <div className="hero-tracker-dots" role="tablist" aria-label="Hero slides">
             {SLIDES.map((item, slideIndex) => {
@@ -232,10 +295,6 @@ export function HeroSlideshow({ slides = DEFAULT_HERO_SLIDES }: { slides?: reado
                     <>
                       <span className="hero-dot-ring" />
                       <span className="hero-dot-core" />
-                      <span
-                        key={index}
-                        className={`hero-dot-progress ${progressActive ? "is-running" : ""}`}
-                      />
                     </>
                   ) : (
                     <span className="hero-dot-idle" />

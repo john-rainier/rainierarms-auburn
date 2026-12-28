@@ -6,9 +6,9 @@ import { SHOWCASE } from "@/lib/showcase";
 import { ONLINE_STORE_URL } from "@/lib/site-config";
 
 export const metadata = pageMetadata({
-  title: "In-Store Pickup in Auburn, WA | Rainier Arms Flagship",
+  title: "In-Store Pickup in Auburn, WA | Rainier Arms HQ",
   description:
-    "Pick up eligible RainierArms.com orders at the Auburn, WA flagship. See how local pickup works, what to bring, and store hours before you come in.",
+    "Pick up eligible RainierArms.com orders at Auburn HQ. See how local pickup works, what to bring, and store hours before you come in.",
   path: "/in-store-pickup/",
   absoluteTitle: true,
 });
@@ -20,8 +20,8 @@ export default async function InStorePickupPage() {
   return (
     <ServicePage
       kicker="In-Store Pickup · Auburn, WA"
-      title="In-Store Pickup at the Auburn Flagship"
-      body="Ask the store which RainierArms.com orders can be picked up at the Auburn flagship. Checkout stays on the national store."
+      title="In-Store Pickup at Auburn HQ"
+      body="Ask the store which RainierArms.com orders can be picked up at Auburn HQ. Checkout stays on the national store."
       image={hero.src}
       imageAlt={hero.alt}
       imageObjectPosition={hero.objectPosition}
@@ -51,7 +51,7 @@ export default async function InStorePickupPage() {
           heading: "Hours & Directions",
           copy: (
             <>
-              The flagship is at 2504 Auburn Way N, Auburn, WA 98002. Hours: {contact.hoursDisplay}.{" "}
+              Auburn HQ is at 2504 Auburn Way N, Auburn, WA 98002. Hours: {contact.hoursDisplay}.{" "}
               <a className="underline underline-offset-4" href={ONLINE_STORE_URL}>
                 Place an order on RainierArms.com
               </a>

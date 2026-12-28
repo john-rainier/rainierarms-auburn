@@ -20,12 +20,12 @@ export const STORE_FAQS: FaqItem[] = [
   {
     question: "Is there a shooting range at the Auburn store?",
     answer:
-      "No. The Auburn flagship is a retail showroom with onsite gunsmithing. There is no indoor shooting range at the Auburn store.",
+      "No. The Auburn headquarters store is a retail showroom with onsite gunsmithing. There is no indoor shooting range at the Auburn store.",
   },
   {
     question: "Can I pick up a RainierArms.com order in Auburn?",
     answer:
-      "Ask the store which orders can be picked up at the Auburn flagship. The in-store pickup page explains the local process. Checkout stays on RainierArms.com.",
+      "Ask the store which orders can be picked up at Auburn HQ. The in-store pickup page explains the local process. Checkout stays on RainierArms.com.",
   },
   {
     question: "Does Auburn accept FFL transfers?",
@@ -60,7 +60,7 @@ export const SUPPRESSOR_FAQS: FaqItem[] = [
   {
     question: "Can I buy a suppressor through Rainier Arms in Auburn?",
     answer:
-      "Call the Auburn flagship to confirm current suppressor and NFA transfer steps before you visit.",
+      "Call Auburn HQ to confirm current suppressor and NFA transfer steps before you visit.",
   },
   {
     question: "Are suppressors legal to use in Washington?",
@@ -78,7 +78,7 @@ export const GUNSMITHING_FAQS: FaqItem[] = [
   {
     question: "Does the Auburn store offer gunsmithing?",
     answer:
-      "Yes. Gunsmithing is available onsite at the Auburn flagship. Call (253) 218-2999 to confirm the service you need.",
+      "Yes. Gunsmithing is available onsite at Auburn HQ. Call (253) 218-2999 to confirm the service you need.",
   },
   {
     question: "How much does gunsmithing cost?",
@@ -92,7 +92,7 @@ export const GUNSMITHING_FAQS: FaqItem[] = [
 
 export const SHOWROOM_FAQS: FaqItem[] = [
   {
-    question: "What can I see in the Auburn flagship showroom?",
+    question: "What can I see in the Auburn headquarters showroom?",
     answer:
       "The Auburn floor is a retail showroom for firearms, optics, and gear that are lawful to sell in Washington. Staff can walk you through current inventory.",
   },
@@ -103,7 +103,7 @@ export const SHOWROOM_FAQS: FaqItem[] = [
   },
   {
     question: "Is there a shooting range at the Auburn showroom?",
-    answer: "No. The Auburn flagship is a retail showroom. There is no shooting range on site.",
+    answer: "No. The Auburn headquarters store is a retail showroom. There is no shooting range on site.",
   },
 ];
 
@@ -111,7 +111,7 @@ export const PICKUP_FAQS: FaqItem[] = [
   {
     question: "Can I pick up a RainierArms.com order in Auburn?",
     answer:
-      "Ask the store which orders can be picked up at the Auburn flagship. Eligibility, ID, and hold time should be confirmed by phone at (253) 218-2999.",
+      "Ask the store which orders can be picked up at Auburn HQ. Eligibility, ID, and hold time should be confirmed by phone at (253) 218-2999.",
   },
   {
     question: "Can I pick up a firearm the same day?",
@@ -120,6 +120,6 @@ export const PICKUP_FAQS: FaqItem[] = [
   },
   {
     question: "Where do I place the order?",
-    answer: "Place the order on RainierArms.com. The Auburn flagship handles local pickup questions.",
+    answer: "Place the order on RainierArms.com. Auburn HQ handles local pickup questions.",
   },
 ];

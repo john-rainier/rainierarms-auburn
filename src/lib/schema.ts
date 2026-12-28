@@ -28,6 +28,8 @@ export function localBusinessSchema(contact?: {
     telephone: contact?.telephone ?? STORE_PHONE_TEL,
     email: contact?.email ?? STORE_EMAIL,
     foundingDate: "2005",
+    description:
+      "Rainier Arms HQ in Auburn, WA — Washington Headquarters, Est. 2005. The Premier Enthusiast Store at 2504 Auburn Way N.",
     address: {
       "@type": "PostalAddress",
       streetAddress: STORE_ADDRESS.street,

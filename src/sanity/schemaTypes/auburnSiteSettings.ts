@@ -6,7 +6,7 @@ export const auburnSiteSettings = defineType({
   title: "Auburn Site Settings",
   type: "document",
   description:
-    "One shared settings page for the Auburn flagship. Use the tabs across the top. Save a draft while you edit, then Publish when the website should update.",
+    "One shared settings page for Rainier Arms Auburn HQ. Use the tabs across the top. Save a draft while you edit, then Publish when the website should update.",
   groups: [
     { name: "store", title: "Store Info & Hours", default: true },
     { name: "promo", title: "Top Promo / Holiday Bar" },
@@ -69,7 +69,7 @@ export const auburnSiteSettings = defineType({
       rows: 3,
       group: "promo",
       description: "The sentence customers read in the slim bar at the very top of every page.",
-      placeholder: "Holiday hours: call the Auburn flagship before you visit.",
+      placeholder: "Holiday hours: call Auburn HQ before you visit.",
       hidden: ({ document }) => !document?.announcementEnabled,
     }),
     defineField({

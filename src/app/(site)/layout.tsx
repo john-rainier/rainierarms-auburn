@@ -22,7 +22,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <Header
         phoneDisplay={contact.phoneDisplay}
         phoneTel={contact.phoneTel}
-        hoursDisplay={contact.hoursShort}
+        hoursDisplay={contact.hoursDisplay}
       />
       <main>{children}</main>
       <Footer />

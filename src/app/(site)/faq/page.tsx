@@ -12,7 +12,7 @@ import { SHOWCASE } from "@/lib/showcase";
 export const metadata = pageMetadata({
   title: "Auburn Gun Store FAQ | FFL, Buying & Pickup | Rainier",
   description:
-    "Answers about the Rainier Arms Auburn flagship: store hours, directions, FFL transfers, Washington buying steps, and in-store pickup of online orders.",
+    "Answers about Rainier Arms Auburn HQ: store hours, directions, FFL transfers, Washington buying steps, and in-store pickup of online orders.",
   path: "/faq/",
   absoluteTitle: true,
 });
@@ -27,7 +27,7 @@ export default async function FaqPage() {
         data={[
           faqSchema(STORE_FAQS),
           breadcrumbListSchema([
-            { name: "Auburn Flagship", path: "/" },
+            { name: "Auburn HQ", path: "/" },
             { name: "FAQ", path: "/faq/" },
           ]),
         ]}
@@ -35,7 +35,7 @@ export default async function FaqPage() {
       <PageHero
         kicker="FAQ · Auburn, WA"
         title="Auburn Store FAQ"
-        body="Short answers about visiting the Auburn flagship, Washington buying steps, FFL transfers, suppressors, and in-store pickup."
+        body="Short answers about visiting Auburn HQ, Washington buying steps, FFL transfers, suppressors, and in-store pickup."
         image={hero.src}
         imageAlt={hero.alt}
         imageObjectPosition={hero.objectPosition}
@@ -65,7 +65,7 @@ export default async function FaqPage() {
         <div>
           <h2 className="display mb-6 text-[clamp(1.8rem,3vw,2.8rem)]">Suppressors</h2>
           <p className="max-w-2xl text-base leading-8 text-bone/80">
-            Call the Auburn flagship to confirm current suppressor and NFA transfer steps.
+            Call Auburn HQ to confirm current suppressor and NFA transfer steps.
             Washington use depends on federal registration.
           </p>
         </div>
