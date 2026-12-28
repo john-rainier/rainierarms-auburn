@@ -10,6 +10,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbListSchema, faqSchema } from "@/lib/schema";
 import { SHOWCASE } from "@/lib/showcase";
 import {
+  DIRECTIONS_URL,
   STORE_ADDRESS,
   TRANSFER_FEE_DEFAULT,
   TRANSFER_FEE_PROSE,
@@ -61,9 +62,7 @@ export default async function FflTransfersPage() {
         specs={[
           { label: "Call first", value: contact.phoneDisplay },
           { label: "Ship to", value: STORE_ADDRESS.full },
-          ...(contact.transferFeeDisplay === TRANSFER_FEE_DEFAULT
-            ? [...TRANSFER_FEE_SPEC_ROWS]
-            : [{ label: "Fee", value: contact.transferFeeDisplay }]),
+          { label: "Hours", value: contact.hoursDisplay },
         ]}
       />
       <section className="container-pad grid gap-12 py-16 lg:grid-cols-[1.1fr_0.9fr]">
@@ -94,6 +93,15 @@ export default async function FflTransfersPage() {
                 : contact.transferFeeDisplay}{" "}
               Call before you ship so staff can confirm the current Auburn fee and any storage policy.
             </p>
+            <div className="mt-6 max-w-xl">
+              <SpecTable
+                rows={
+                  contact.transferFeeDisplay === TRANSFER_FEE_DEFAULT
+                    ? [...TRANSFER_FEE_SPEC_ROWS]
+                    : [{ label: "Fee", value: contact.transferFeeDisplay }]
+                }
+              />
+            </div>
           </article>
           <article>
             <h2 className="display text-[clamp(1.8rem,3vw,2.8rem)]">
@@ -112,14 +120,23 @@ export default async function FflTransfersPage() {
           <p className="kicker mb-4">Auburn transfer details</p>
           <SpecTable
             rows={[
-              ...(contact.transferFeeDisplay === TRANSFER_FEE_DEFAULT
-                ? [...TRANSFER_FEE_SPEC_ROWS]
-                : [{ label: "Fee", value: contact.transferFeeDisplay }]),
               { label: "Call first", value: contact.phoneDisplay },
+              { label: "FFL email", value: contact.emailDisplay },
               { label: "Address", value: STORE_ADDRESS.full },
               { label: "Hours", value: contact.hoursDisplay },
             ]}
           />
+          <div className="mt-6 flex flex-col gap-3">
+            <a className="btn btn-primary w-fit" href={`tel:${contact.phoneTel}`}>
+              Call Storefront
+            </a>
+            <a className="btn btn-ghost w-fit" href={`mailto:${contact.emailDisplay}`}>
+              Email FFL desk
+            </a>
+            <a className="btn btn-ghost w-fit" href={DIRECTIONS_URL} target="_blank" rel="noreferrer">
+              Get Directions
+            </a>
+          </div>
         </aside>
       </section>
       <section className="container-pad pb-20">

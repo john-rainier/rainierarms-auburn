@@ -12,6 +12,7 @@ export const metadata = pageMetadata({
   description:
     "Apply to join Rainier Arms Auburn. Submit your availability and resume for the headquarters showroom team.",
   path: "/apply/",
+  absoluteTitle: true,
 });
 
 export default function ApplyPage() {

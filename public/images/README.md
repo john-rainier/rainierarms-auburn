@@ -30,8 +30,8 @@ Overwrite these files in place. Keep the same filenames and the site will pick t
 | `dmg-2026/dmg-2026-two-tone-pistol-detail.jpg` | Homepage gallery, gunsmithing bench, showroom gallery |
 | `dmg-2026/dmg-2026-rifle-scope-closeup.jpg` | Homepage gallery, showroom gallery, brands optics |
 | `dmg-2026/dmg-2026-suppressor-and-scope-closeup.jpg` | Homepage gallery |
-| `dmg-2026/dmg-2026-shooter-aiming-scoped-rifle-field.jpg` | Homepage blog card |
+| `dmg-2026/dmg-2026-precision-rifle-bipod-snow-grass.jpg` | Homepage and Blog card for the Washington buying guide |
 | `dmg-2026/dmg-2026-shooter-profile-aiming-rifle.jpg` | Homepage blog card |
 | `dmg-2026/dmg-2026-suppressed-precision-rifle-bipod-field.jpg` | Homepage blog card |
+| `dmg-2026/dmg-2026-shooter-aiming-scoped-rifle-field.jpg` | Unused on page layouts (near-duplicate of the profile shooter) |
 | `dmg-2026/dmg-2026-tan-suppressed-rifles-pair-white-wide.jpg` | Unused on page layouts (white studio cutout) |
-| `dmg-2026/dmg-2026-precision-rifle-bipod-snow-grass.jpg` | Unused on homepage gallery |

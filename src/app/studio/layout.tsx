@@ -2,9 +2,10 @@ import type { Metadata, Viewport } from "next";
 import { NextStudioLayout, viewport as studioViewport } from "next-sanity/studio";
 
 export const metadata: Metadata = {
-  title: "Rainier Arms Auburn Studio",
+  title: { absolute: "Rainier Arms Auburn Studio" },
   robots: { index: false, follow: false },
   referrer: "same-origin",
+  alternates: { canonical: null },
 };
 
 export const viewport: Viewport = {
