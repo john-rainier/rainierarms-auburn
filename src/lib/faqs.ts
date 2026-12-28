@@ -15,7 +15,7 @@ export const STORE_FAQS: FaqItem[] = [
   {
     question: "What are the Auburn store hours?",
     answer:
-      "Monday–Saturday, 10:00 AM–6:00 PM PT. Saturday closes at 6:00 PM. Closed Sunday. Call (253) 218-2999 if you are visiting on a holiday.",
+      "Mon–Sat 10:00 AM – 6:00 PM. Sunday closed. Call (253) 218-2999 if you are visiting on a holiday.",
   },
   {
     question: "Is there a shooting range at the Auburn store?",

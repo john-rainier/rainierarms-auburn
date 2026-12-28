@@ -26,12 +26,10 @@ export const STORE_GEO = {
 } as const;
 
 export const STORE_HOURS = {
-  display:
-    "Monday–Saturday 10:00 AM–6:00 PM PT · Saturday closes at 6:00 PM · Sunday Closed",
-  short: "Mon–Sat 10 AM–6 PM PT · Sat closes 6 PM · Sun Closed",
-  bar: "Mon–Sat 10 AM–6 PM PT",
-  saturday: "Sat closes 6:00 PM",
-  sunday: "Sun Closed",
+  display: "Mon–Sat 10:00 AM – 6:00 PM · Sunday closed",
+  short: "Mon–Sat 10:00 AM – 6:00 PM · Sunday closed",
+  bar: "Mon–Sat 10:00 AM – 6:00 PM",
+  sunday: "Sunday closed",
   days: "Monday–Saturday",
   open: "10:00 AM",
   close: "6:00 PM",
@@ -50,6 +48,8 @@ export const STORE_HOURS = {
 export const STORE_HOURS_LEGACY_DEFAULTS = [
   "Mon–Sat 10:00 AM – 6:00 PM PT | Sun Closed",
   "Mon–Sat 10 AM–6 PM PT · Sun Closed",
+  "Monday–Saturday 10:00 AM–6:00 PM PT · Saturday closes at 6:00 PM · Sunday Closed",
+  "Mon–Sat 10 AM–6 PM PT · Sat closes 6 PM · Sun Closed",
 ] as const;
 
 export const STORE_RATING = {

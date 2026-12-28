@@ -122,7 +122,7 @@ const posts: BlogPost[] = [
     contentHtml: `
 <p>Rainier Arms HQ is at 2504 Auburn Way N, Auburn, WA 98002. Customers drive in from Kent, Federal Way, Tacoma, Puyallup, Renton, and nearby South King County cities for the showroom, FFL transfers, and onsite gunsmithing.</p>
 <h2>Hours and phone</h2>
-<p>Call <a href="tel:+12532182999">(253) 218-2999</a>. Posted hours are Monday–Saturday, 10:00 AM–6:00 PM PT. Saturday closes at 6:00 PM. The store is closed Sunday. Check the <a href="/contact/">contact page</a> before you leave.</p>
+<p>Call <a href="tel:+12532182999">(253) 218-2999</a>. Posted hours are Mon–Sat 10:00 AM – 6:00 PM. Sunday closed. Check the <a href="/contact/">contact page</a> before you leave.</p>
 <h2>What the store is</h2>
 <p>Auburn is the Washington Headquarters · Est. 2005 and The Premier Enthusiast Store. It is not a shooting range. Come in to see firearms, optics, and gear that are lawful to sell in Washington, and ask staff about transfers or gunsmithing.</p>
 <h2>Plan the visit</h2>

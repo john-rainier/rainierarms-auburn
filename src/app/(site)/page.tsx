@@ -28,7 +28,6 @@ import {
   STORE_METRO_CITIES,
   NFA_FEE_BREAKDOWN,
   TRANSFER_FEE_DEFAULT,
-  TRANSFER_FEE_PROSE,
   TRANSFER_FEE_SPEC_ROWS,
 } from "@/lib/site-config";
 
@@ -153,8 +152,8 @@ export default async function HomePage() {
       <SplitSection
         tone="peak"
         kicker="03  /  Transfers & Pickup"
-        title="FFL Transfers & Online Order Pickup"
-        body={`Rainier Arms accepts transfers from other dealers. ${TRANSFER_FEE_PROSE} Ask which RainierArms.com orders can be picked up at Auburn HQ.`}
+        title="Purchased a gun online? Start the transfer at Rainier Arms."
+        body="Notify the seller you would like the firearm shipped to Rainier Arms. They will request Rainier Arms' Federal Firearms License (FFL). If they do not have it on file, we will provide a copy for you."
         image={fflPhoto.src}
         imageAlt={fflPhoto.alt}
         imageObjectPosition={fflPhoto.objectPosition}

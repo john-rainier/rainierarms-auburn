@@ -4,7 +4,6 @@ import { DIRECTIONS_URL, STORE_ADDRESS, STORE_HOURS } from "@/lib/site-config";
 export async function VisitBar() {
   const contact = await getStoreContact();
   const hoursPrimary = contact.hoursOverridden ? contact.hoursDisplay : STORE_HOURS.bar;
-  const hoursSaturday = contact.hoursOverridden ? null : STORE_HOURS.saturday;
   const hoursSunday = contact.hoursOverridden ? null : STORE_HOURS.sunday;
 
   return (
@@ -24,7 +23,6 @@ export async function VisitBar() {
           <p className="kicker">Hours</p>
           <p className="mt-1 font-mono text-[0.68rem] uppercase leading-5 tracking-[0.08em]">
             <span className="block">{hoursPrimary}</span>
-            {hoursSaturday ? <span className="block">{hoursSaturday}</span> : null}
             {hoursSunday ? <span className="block">{hoursSunday}</span> : null}
           </p>
         </div>

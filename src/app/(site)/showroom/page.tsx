@@ -40,7 +40,7 @@ export default async function ShowroomPage() {
       <PageHero
         kicker="Headquarters Showroom · Auburn, WA"
         title="The Auburn Headquarters Showroom"
-        body="Walk the headquarters floor for high-end firearms, optics, and enthusiast gear. Staff can explain what is lawful to sell in Washington."
+        body="Walk the headquarters floor for high-end firearms, optics, and enthusiast gear. Our staff is educational and provides guidance tailored to each customer, ensuring compliance with Washington state laws."
         image={hero.src}
         imageAlt={hero.alt}
         imageObjectPosition={hero.objectPosition ?? "center center"}
@@ -67,7 +67,7 @@ export default async function ShowroomPage() {
         tone="charcoal"
         kicker="02  /  Optics & Gear"
         title="Optics & Gear"
-        body="High-end optics and enthusiast gear belong on a counter you can actually use. Ask the floor team what is on the Auburn counter today, and call ahead if you need a specific piece."
+        body="High-end optics and enthusiast gear ready for your next mission. Whether you are a beginner or an expert, ask the floor team about the latest and greatest optics, accessories, and equipment."
         image={optics.src}
         imageAlt={optics.alt}
         imageObjectPosition={optics.objectPosition}
@@ -80,7 +80,7 @@ export default async function ShowroomPage() {
       <SplitSection
         kicker="03  /  Washington Selection"
         title="Washington-Compliant Selection"
-        body="Washington restricts the sale of firearms defined as assault weapons and magazines over 10 rounds, with limited exceptions. Staff can explain what is lawful to sell in Washington."
+        body="Experience hands-on the top industry-leading manufacturers that meet Washington State compliance."
         image={selection.src}
         imageAlt={selection.alt}
         imageObjectPosition={selection.objectPosition}
