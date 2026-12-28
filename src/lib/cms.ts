@@ -303,6 +303,7 @@ function toCmsPost(doc: NewsDoc): CmsBlogPost | null {
   if (!slug || !title) return null;
   const published = filled(doc.publishedAt) ?? new Date().toISOString();
   const imageSrc = urlForImage(doc.coverImage) ?? SHOWCASE.buildingFront.src;
+  const hotspot = hotspotObjectPosition(doc.coverImage);
   return {
     id: Number.parseInt(doc._id.replace(/\D/g, "").slice(0, 9), 10) || 0,
     slug,
@@ -312,6 +313,7 @@ function toCmsPost(doc: NewsDoc): CmsBlogPost | null {
     excerpt: filled(doc.excerpt) ?? title,
     contentHtml: "",
     featuredImage: imageSrc,
+    featuredImagePosition: hotspot ? { mobile: hotspot, desktop: hotspot } : undefined,
     categories: [{ name: "Auburn Notes", slug: "auburn-guides" }],
     tags: [],
     author: filled(doc.author),

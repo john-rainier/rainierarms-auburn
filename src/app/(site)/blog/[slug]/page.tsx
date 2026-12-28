@@ -71,7 +71,13 @@ export default async function BlogPostPage({ params }: Props) {
             preload
             fetchPriority="high"
             sizes="100vw"
-            className="object-cover"
+            className="blog-hero-image object-cover"
+            style={{
+              ["--blog-hero-pos-mobile" as string]:
+                post.featuredImagePosition?.mobile ?? "center center",
+              ["--blog-hero-pos-desktop" as string]:
+                post.featuredImagePosition?.desktop ?? "center center",
+            }}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-graphite via-graphite/80 to-graphite/45" />
           <div className="relative z-10 flex min-h-[58svh] flex-col justify-end container-pad pb-12 pt-28">

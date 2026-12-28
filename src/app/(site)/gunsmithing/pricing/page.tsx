@@ -35,7 +35,7 @@ export default async function GunsmithingPricingPage() {
       />
 
       <header className="border-b border-hairline bg-charcoal">
-        <div className="container-pad py-10 md:py-14">
+        <div className="container-pad py-8 md:py-14">
           <nav aria-label="Breadcrumb" className="font-mono text-[0.68rem] tracking-[0.14em] text-steel uppercase">
             <ol className="flex flex-wrap items-center gap-2">
               <li>

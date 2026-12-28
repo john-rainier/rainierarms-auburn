@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 import { DEFAULT_HERO_SLIDES } from "@/lib/hero-slides";
 
 const SLIDE_MS = 5500;
+const FADE_MS = 900;
 const IDLE_MS = 1400;
 const TURRET_DETENT_DEG = 18;
 
@@ -41,20 +42,29 @@ function getReducedMotionServerSnapshot() {
   return false;
 }
 
+function writePlaneTransform(node: HTMLElement | null, plane: Plane) {
+  if (!node) return;
+  const next = `translate3d(${plane.x.toFixed(2)}px, ${plane.y.toFixed(2)}px, 0)`;
+  if (node.style.transform !== next) node.style.transform = next;
+}
+
 export function HeroSlideshow({ slides = DEFAULT_HERO_SLIDES }: { slides?: readonly HeroSlide[] }) {
   const SLIDES = slides;
   const rootRef = useRef<HTMLDivElement>(null);
+  const bgPlaneRef = useRef<HTMLDivElement>(null);
+  const opticPlaneRef = useRef<HTMLDivElement>(null);
   const pointerRef = useRef({ x: 0, y: 0, active: false, lastMove: 0 });
   const planesRef = useRef({
     bg: { x: 0, y: 0 } satisfies Plane,
-    hud: { x: 0, y: 0 } satisfies Plane,
     optic: { x: 0, y: 0 } satisfies Plane,
   });
   const rafRef = useRef<number>(0);
   const reducedRef = useRef(false);
   const visibleRef = useRef(true);
+  const fadeTimerRef = useRef<number>(0);
 
   const [index, setIndex] = useState(0);
+  const [outgoing, setOutgoing] = useState<number | null>(null);
   const [paused, setPaused] = useState(false);
   const [lockTick, setLockTick] = useState(0);
   const reducedMotion = useSyncExternalStore(
@@ -67,6 +77,7 @@ export function HeroSlideshow({ slides = DEFAULT_HERO_SLIDES }: { slides?: reado
     (next: number) => {
       const resolved = (next + SLIDES.length) % SLIDES.length;
       if (resolved === index) return;
+      setOutgoing(index);
       setIndex(resolved);
       setLockTick((tick) => tick + 1);
     },
@@ -78,12 +89,20 @@ export function HeroSlideshow({ slides = DEFAULT_HERO_SLIDES }: { slides?: reado
   }, [reducedMotion]);
 
   useEffect(() => {
+    if (outgoing === null) return;
+    window.clearTimeout(fadeTimerRef.current);
+    fadeTimerRef.current = window.setTimeout(() => setOutgoing(null), FADE_MS);
+    return () => window.clearTimeout(fadeTimerRef.current);
+  }, [outgoing, index]);
+
+  useEffect(() => {
     if (reducedMotion || paused) return;
-    const timer = window.setInterval(() => {
+    const timer = window.setTimeout(() => {
+      setOutgoing(index);
       setIndex((current) => (current + 1) % SLIDES.length);
       setLockTick((tick) => tick + 1);
     }, SLIDE_MS);
-    return () => window.clearInterval(timer);
+    return () => window.clearTimeout(timer);
   }, [reducedMotion, paused, index, SLIDES.length]);
 
   useEffect(() => {
@@ -122,49 +141,63 @@ export function HeroSlideshow({ slides = DEFAULT_HERO_SLIDES }: { slides?: reado
       };
     };
 
-    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    const coarseQuery = window.matchMedia("(pointer: coarse)");
+    let pointerLoop = false;
 
-    const applyPlane = (name: string, plane: Plane) => {
-      root.style.setProperty(`--hero-${name}-x`, `${plane.x.toFixed(2)}px`);
-      root.style.setProperty(`--hero-${name}-y`, `${plane.y.toFixed(2)}px`);
+    const restoreIdleMotion = () => {
+      pointerLoop = false;
+      planesRef.current.bg = { x: 0, y: 0 };
+      planesRef.current.optic = { x: 0, y: 0 };
+      if (bgPlaneRef.current) {
+        bgPlaneRef.current.style.transform = "";
+        bgPlaneRef.current.style.removeProperty("animation");
+      }
+      if (opticPlaneRef.current) {
+        opticPlaneRef.current.style.transform = "";
+        opticPlaneRef.current.style.removeProperty("animation");
+      }
     };
 
     const tick = (now: number) => {
-      rafRef.current = window.requestAnimationFrame(tick);
-      if (reducedRef.current || !visibleRef.current) {
-        applyPlane("bg", { x: 0, y: 0 });
-        applyPlane("hud", { x: 0, y: 0 });
-        applyPlane("optic", { x: 0, y: 0 });
+      const pointer = pointerRef.current;
+      const idle =
+        reducedRef.current ||
+        !visibleRef.current ||
+        !pointer.active ||
+        coarseQuery.matches ||
+        now - pointer.lastMove > IDLE_MS;
+
+      if (idle) {
+        restoreIdleMotion();
+        rafRef.current = 0;
         return;
       }
 
-      const pointer = pointerRef.current;
-      const coarse = window.matchMedia("(pointer: coarse)").matches;
-      const idle = !pointer.active || coarse || now - pointer.lastMove > IDLE_MS;
-      const driftX = Math.sin(now / 4200) * 0.42 + Math.sin(now / 7100) * 0.18;
-      const driftY = Math.cos(now / 5100) * 0.34 + Math.sin(now / 6300) * 0.16;
-      const targetX = idle ? driftX : pointer.x;
-      const targetY = idle ? driftY : pointer.y;
-      const ease = idle ? 0.035 : 0.07;
-
       const planes = planesRef.current;
-      planes.bg.x = lerp(planes.bg.x, -targetX * 8, ease);
-      planes.bg.y = lerp(planes.bg.y, -targetY * 8, ease);
-      planes.hud.x = lerp(planes.hud.x, targetX * 4, ease);
-      planes.hud.y = lerp(planes.hud.y, targetY * 4, ease);
-      planes.optic.x = lerp(planes.optic.x, targetX * 18, ease * 0.85);
-      planes.optic.y = lerp(planes.optic.y, targetY * 18, ease * 0.85);
-
-      applyPlane("bg", planes.bg);
-      applyPlane("hud", planes.hud);
-      applyPlane("optic", planes.optic);
+      planes.bg.x = lerp(planes.bg.x, -pointer.x * 8, 0.07);
+      planes.bg.y = lerp(planes.bg.y, -pointer.y * 8, 0.07);
+      planes.optic.x = lerp(planes.optic.x, pointer.x * 18, 0.06);
+      planes.optic.y = lerp(planes.optic.y, pointer.y * 18, 0.06);
+      writePlaneTransform(bgPlaneRef.current, planes.bg);
+      writePlaneTransform(opticPlaneRef.current, planes.optic);
+      rafRef.current = window.requestAnimationFrame(tick);
     };
 
-    rafRef.current = window.requestAnimationFrame(tick);
+    const onPointerMoveTracked = (event: PointerEvent) => {
+      onPointerMove(event);
+      if (!pointerRef.current.active || coarseQuery.matches || reducedRef.current) return;
+      if (pointerLoop) return;
+      pointerLoop = true;
+      bgPlaneRef.current?.style.setProperty("animation", "none");
+      opticPlaneRef.current?.style.setProperty("animation", "none");
+      rafRef.current = window.requestAnimationFrame(tick);
+    };
+
+    window.addEventListener("pointermove", onPointerMoveTracked, { passive: true });
 
     return () => {
       observer.disconnect();
-      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointermove", onPointerMoveTracked);
       window.cancelAnimationFrame(rafRef.current);
     };
   }, []);
@@ -181,27 +214,30 @@ export function HeroSlideshow({ slides = DEFAULT_HERO_SLIDES }: { slides?: reado
       data-locking={lockTick > 0 ? "true" : "false"}
       style={{ ["--hero-turret" as string]: `${turretDeg}deg` }}
     >
-      <div className="hero-plane hero-plane-bg">
+      <div ref={bgPlaneRef} className="hero-plane hero-plane-bg">
         {SLIDES.map((item, slideIndex) => {
           const active = slideIndex === index;
+          const leaving = slideIndex === outgoing;
+          const zooming = !reducedMotion && (active || leaving);
           return (
             <div
               key={`${item.src}-${slideIndex}`}
-              className={`hero-slide ${active ? "is-active" : ""}`}
+              className={`hero-slide ${active ? "is-active" : ""} ${leaving ? "is-outgoing" : ""}`}
               aria-hidden={!active}
             >
               <div
-                className={`hero-kenburns ${active && !reducedMotion ? item.kenBurns : ""}`}
+                className={`hero-kenburns ${zooming ? item.kenBurns : ""}`}
                 style={{ animationPlayState: paused ? "paused" : "running" }}
               >
                 <Image
                   src={item.src}
                   alt={item.alt}
                   fill
-                  sizes="100vw"
+                  sizes="(max-width: 767px) 140vw, 130vw"
                   preload={slideIndex === 0}
                   fetchPriority={slideIndex === 0 ? "high" : "low"}
-                  loading={slideIndex === 0 ? "eager" : "lazy"}
+                  loading="eager"
+                  decoding={slideIndex === 0 ? "sync" : "async"}
                   className={`object-cover ${item.frame}`}
                   style={item.objectPosition ? { objectPosition: item.objectPosition } : undefined}
                 />
@@ -217,6 +253,7 @@ export function HeroSlideshow({ slides = DEFAULT_HERO_SLIDES }: { slides?: reado
       <div className="hero-lens-sheen pointer-events-none absolute inset-0" />
 
       <div
+        ref={opticPlaneRef}
         className={`hero-plane hero-plane-optic pointer-events-none absolute ${lockTick > 0 && !reducedMotion ? "is-locking" : ""}`}
         aria-hidden="true"
       >
@@ -237,6 +274,7 @@ export function HeroSlideshow({ slides = DEFAULT_HERO_SLIDES }: { slides?: reado
           <circle className="hero-optic-inner" cx="110" cy="110" r="46" />
           <circle className="hero-optic-reticle" cx="110" cy="110" r="18" />
           <path className="hero-optic-cross" d="M110 86v12M110 122v12M86 110h12M122 110h12" />
+          <circle className="hero-optic-dot-glow" cx="110" cy="110" r="7.5" />
           <circle className="hero-optic-dot" cx="110" cy="110" r="3.6" />
         </svg>
       </div>

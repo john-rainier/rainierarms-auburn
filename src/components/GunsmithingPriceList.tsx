@@ -41,14 +41,14 @@ function PriceRow({ row, muted = false }: { row: GunsmithPriceRow; muted?: boole
 export function GunsmithingPriceList() {
   return (
     <div className="gunsmith-pricing-page">
-      <div className="container-pad pt-6">
+      <div className="container-pad pt-4 md:pt-6">
         <PriceJumpNav />
       </div>
 
       {GUNSMITHING_PRICE_GROUPS.map((group) => {
         const photo = GROUP_PHOTOS[group.id as keyof typeof GROUP_PHOTOS];
         return (
-          <section key={group.id} id={group.id} className="price-anchor mt-8">
+          <section key={group.id} id={group.id} className="price-anchor mt-4 md:mt-8">
             <div className="relative isolate h-40 w-full overflow-hidden md:h-52">
               <Image
                 src={photo.src}
