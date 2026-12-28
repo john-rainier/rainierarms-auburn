@@ -41,7 +41,7 @@ export default async function AboutPage() {
       <SplitSection
         kicker="Heritage"
         title="Founded in Washington"
-        body="Rainier Arms opened in Washington in 2005. Auburn is currently the company's 3rd Washington location and remains headquarters, well before the Wichita academy in 2018–2019 and the Oklahoma City store. Oklahoma City is the Flagship store."
+        body="Founded in Washington in 2005, Auburn is our third Washington storefront and remains Rainier Arms headquarters—years before we expanded to Wichita in 2018–2019 and Oklahoma City in 2021. Oklahoma City is the Flagship store."
         image={SHOWCASE.showroomWide.src}
         imageAlt={SHOWCASE.showroomWide.alt}
         imageObjectPosition="center center"

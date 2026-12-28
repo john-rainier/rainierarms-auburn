@@ -25,7 +25,7 @@ const posts: BlogPost[] = [
     modified: "2026-12-27T12:00:00",
     excerpt:
       "A practical Auburn guide to buying a firearm in Washington: ID, current safety-training proof, the background check, and the ten-business-day wait.",
-    featuredImage: "/images/dmg-2026/dmg-2026-shooter-aiming-scoped-rifle-field.jpg",
+    featuredImage: "/images/dmg-2026/dmg-2026-precision-rifle-bipod-snow-grass.jpg",
     categories: [{ name: "WA Compliance", slug: "buying-guides" }],
     tags: [{ name: "Washington", slug: "washington" }],
     contentHtml: `

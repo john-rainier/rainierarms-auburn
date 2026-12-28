@@ -1,6 +1,5 @@
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
-import { SpecTable } from "@/components/SpecTable";
 import { SplitSection } from "@/components/SplitSection";
 import { VisitBar } from "@/components/VisitBar";
 import { getFeaturedPhotoMap, getStoreContact, resolvePhoto } from "@/lib/cms";
@@ -54,12 +53,8 @@ export default async function ContactPage() {
           { label: "Hours", value: contact.hoursDisplay },
         ]}
       />
-      <section className="container-pad grid gap-12 py-16 lg:grid-cols-2">
-        <div className="space-y-10">
-          <article>
-            <h2 className="display text-[clamp(1.8rem,3vw,2.8rem)]">Store Hours</h2>
-            <p className="mt-4 max-w-xl text-base leading-8 text-bone/80">{contact.hoursDisplay}</p>
-          </article>
+      <section className="container-pad py-16">
+        <div className="max-w-3xl space-y-10">
           <article>
             <h2 className="display text-[clamp(1.8rem,3vw,2.8rem)]">Directions & Parking</h2>
             <p className="mt-4 max-w-xl text-base leading-8 text-bone/80">
@@ -95,14 +90,6 @@ export default async function ContactPage() {
             </a>
           </div>
         </div>
-        <SpecTable
-          rows={[
-            { label: "Address", value: STORE_ADDRESS.full },
-            { label: "Phone", value: contact.phoneDisplay },
-            { label: "Email", value: contact.emailDisplay },
-            { label: "Hours", value: contact.hoursDisplay },
-          ]}
-        />
       </section>
     </>
   );
