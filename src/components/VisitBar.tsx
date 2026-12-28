@@ -1,15 +1,18 @@
 import { getStoreContact } from "@/lib/cms";
-import { DIRECTIONS_URL, STORE_ADDRESS } from "@/lib/site-config";
+import { DIRECTIONS_URL, STORE_ADDRESS, STORE_HOURS } from "@/lib/site-config";
 
 export async function VisitBar() {
   const contact = await getStoreContact();
+  const hoursPrimary = contact.hoursOverridden ? contact.hoursDisplay : STORE_HOURS.bar;
+  const hoursSaturday = contact.hoursOverridden ? null : STORE_HOURS.saturday;
+  const hoursSunday = contact.hoursOverridden ? null : STORE_HOURS.sunday;
 
   return (
-    <div className="border-y border-hairline bg-charcoal">
-      <div className="container-pad grid grid-cols-1 gap-2 py-3 md:grid-cols-4 md:items-end md:gap-4 md:py-4">
+    <div className="visit-bar border-y border-hairline bg-charcoal">
+      <div className="container-pad grid grid-cols-2 items-center gap-x-4 gap-y-3 py-4 md:min-h-[103px] md:grid-cols-4 md:gap-6 md:py-3">
         <div className="min-w-0">
           <p className="kicker">Address</p>
-          <p className="mt-1 text-sm leading-6">{STORE_ADDRESS.full}</p>
+          <p className="mt-1 text-sm leading-5">{STORE_ADDRESS.full}</p>
         </div>
         <div className="min-w-0">
           <p className="kicker">Phone</p>
@@ -17,11 +20,15 @@ export async function VisitBar() {
             {contact.phoneDisplay}
           </a>
         </div>
-        <div className="min-w-0">
+        <div className="col-span-2 min-w-0 md:col-span-1">
           <p className="kicker">Hours</p>
-          <p className="mt-1 font-mono text-sm leading-6">{contact.hoursDisplay}</p>
+          <p className="mt-1 font-mono text-[0.68rem] uppercase leading-5 tracking-[0.08em]">
+            <span className="block">{hoursPrimary}</span>
+            {hoursSaturday ? <span className="block">{hoursSaturday}</span> : null}
+            {hoursSunday ? <span className="block">{hoursSunday}</span> : null}
+          </p>
         </div>
-        <div className="hidden items-end md:flex">
+        <div className="col-span-2 flex items-end md:col-span-1">
           <a className="btn btn-primary w-full md:w-auto" href={DIRECTIONS_URL} target="_blank" rel="noreferrer">
             Get Directions
           </a>

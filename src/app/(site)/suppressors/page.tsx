@@ -3,7 +3,7 @@ import { getFeaturedPhotoMap, getStoreContact, resolvePhoto } from "@/lib/cms";
 import { SUPPRESSOR_FAQS } from "@/lib/faqs";
 import { pageMetadata } from "@/lib/metadata";
 import { SHOWCASE } from "@/lib/showcase";
-import { NFA_CATALOG_URL } from "@/lib/site-config";
+import { NFA_CATALOG_URL, NFA_FEE_BREAKDOWN, NFA_FEE_PROSE, TRANSFER_FEES } from "@/lib/site-config";
 
 
 export const metadata = pageMetadata({
@@ -16,23 +16,28 @@ export const metadata = pageMetadata({
 
 export default async function SuppressorsPage() {
   const [photos, contact] = await Promise.all([getFeaturedPhotoMap(), getStoreContact()]);
-  const hero = resolvePhoto(photos, "suppressors-hero", SHOWCASE.suppressorCloseup);
-  const host = resolvePhoto(photos, "suppressors-1", SHOWCASE.suppressedField);
-  const display = resolvePhoto(photos, "suppressors-2", SHOWCASE.suppressedPairGray);
+  const hero = resolvePhoto(photos, "suppressors-hero", SHOWCASE.suppressorLeather);
+  const host = resolvePhoto(photos, "suppressors-1", SHOWCASE.staccatoMoody);
+  const display = resolvePhoto(photos, "suppressors-2", SHOWCASE.laugoStudio);
 
   return (
     <ServicePage
       kicker="Suppressors & NFA · Auburn, WA"
       title="Suppressors & NFA in Auburn, WA"
-      body="Call Auburn HQ before you visit. Washington rules on suppressor use depend on federal registration, and the current transfer process should be confirmed with the counter."
+      body={`Call Auburn HQ before you visit. Washington rules on suppressor use depend on federal registration, and the current transfer process should be confirmed with the counter. Auburn NFA transfers are ${NFA_FEE_BREAKDOWN}.`}
       image={hero.src}
       imageAlt={hero.alt}
       imageObjectPosition={hero.objectPosition}
+      primaryCta={{ href: `tel:${contact.phoneTel}`, label: "Ask About NFA" }}
+      secondaryCta={{ href: NFA_CATALOG_URL, label: "Browse NFA Catalog", external: true }}
       path="/suppressors/"
       breadcrumbName="Suppressors"
       faqHeading="Suppressor FAQ"
       specs={[
         { label: "Ask first", value: contact.phoneDisplay },
+        { label: "NFA total", value: TRANSFER_FEES.nfa },
+        { label: "NFA transfer", value: TRANSFER_FEES.nfaBase },
+        { label: "SilencerShop Kiosk", value: TRANSFER_FEES.silencerShopKiosk },
         { label: "Washington", value: "Lawful use depends on federal registration" },
         { label: "Pickup", value: "Do not plan on same-day pickup" },
         { label: "Hours", value: contact.hoursDisplay },
@@ -40,7 +45,7 @@ export default async function SuppressorsPage() {
       sections={[
         {
           heading: "Suppressors at Auburn HQ",
-          copy: "Call Auburn HQ to confirm current suppressor and NFA transfer steps before you visit.",
+          copy: `Call Auburn HQ to confirm current suppressor and NFA transfer steps before you visit. ${NFA_FEE_PROSE}`,
         },
         {
           heading: "Washington Rules on Suppressor Use",
@@ -48,7 +53,7 @@ export default async function SuppressorsPage() {
         },
         {
           heading: "How to Start an NFA Transfer",
-          copy: `Call ${contact.phoneDisplay} before you buy or ship a suppressor. Staff can explain the current Auburn process and what to bring.`,
+          copy: `Call ${contact.phoneDisplay} before you buy or ship a suppressor. Staff can explain the current Auburn process and what to bring. ${NFA_FEE_PROSE}`,
         },
         {
           heading: "Talk With the Auburn Counter",

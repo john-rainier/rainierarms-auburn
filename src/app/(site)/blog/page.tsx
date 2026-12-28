@@ -16,7 +16,7 @@ export const metadata = pageMetadata({
 
 export default async function BlogPage() {
   const [posts, photos] = await Promise.all([getMergedPosts(), getFeaturedPhotoMap()]);
-  const hero = resolvePhoto(photos, "blog-hero", SHOWCASE.shooterAiming);
+  const hero = resolvePhoto(photos, "blog-hero", SHOWCASE.staccatoMoody);
   const guides = posts.filter((post) => post.categories.some((category) => category.slug === "buying-guides" || category.slug === "auburn-guides"));
   const updates = posts.filter((post) => post.categories.some((category) => category.slug === "store-updates"));
 
@@ -35,8 +35,10 @@ export default async function BlogPage() {
         image={hero.src}
         imageAlt={hero.alt}
         imageObjectPosition={hero.objectPosition}
+        primaryCta={{ href: "/blog/#guides", label: "Read the Guides" }}
+        secondaryCta={{ href: "/contact/", label: "Visit Auburn HQ" }}
       />
-      <section className="container-pad py-12">
+      <section id="guides" className="container-pad scroll-mt-24 py-12">
         <h2 className="display text-[clamp(1.8rem,3vw,2.8rem)]">Buying Guides</h2>
       </section>
       <section className="pb-10 md:pb-16">
@@ -49,6 +51,7 @@ export default async function BlogPage() {
               excerpt={post.excerpt}
               date={post.date}
               image={post.featuredImage}
+              post={post}
             />
           ))}
         </div>
@@ -68,6 +71,7 @@ export default async function BlogPage() {
                   excerpt={post.excerpt}
                   date={post.date}
                   image={post.featuredImage}
+                  post={post}
                 />
               ))}
             </div>

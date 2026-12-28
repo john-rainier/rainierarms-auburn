@@ -12,7 +12,7 @@ type SplitSectionProps = {
   reverse?: boolean;
   href?: string;
   cta?: string;
-  tone?: "graphite" | "charcoal";
+  tone?: "graphite" | "charcoal" | "peak";
 };
 
 export function SplitSection({
@@ -28,7 +28,12 @@ export function SplitSection({
   cta,
   tone = "graphite",
 }: SplitSectionProps) {
-  const panel = tone === "charcoal" ? "bg-charcoal text-bone" : "bg-graphite text-bone";
+  const panel =
+    tone === "charcoal"
+      ? "bg-charcoal text-bone"
+      : tone === "peak"
+        ? "bg-peak text-bone"
+        : "bg-graphite text-bone";
 
   return (
     <section className="grid lg:min-h-[70vh] lg:grid-cols-2">
@@ -38,7 +43,7 @@ export function SplitSection({
         }`}
       >
         <p className="kicker">{kicker}</p>
-        <h2 className="display mt-3 text-[clamp(1.85rem,8vw,3.6rem)] lg:mt-4 lg:text-[clamp(2.1rem,4.2vw,3.6rem)]">
+        <h2 className="display mt-3 text-[clamp(1.85rem,8vw,3.6rem)] lg:mt-4 lg:text-[clamp(2.4rem,4.6vw,4.25rem)]">
           {title}
         </h2>
         <p className="mt-4 max-w-xl text-base leading-7 text-bone/80 lg:mt-5">{body}</p>

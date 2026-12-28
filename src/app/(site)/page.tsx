@@ -6,6 +6,8 @@ import { HeroSlideshow } from "@/components/HeroSlideshow";
 import { PhotoMosaic } from "@/components/PhotoMosaic";
 import { SpecTable } from "@/components/SpecTable";
 import { SplitSection } from "@/components/SplitSection";
+import { StoreStatusBadge } from "@/components/StoreStatusBadge";
+import { VisitBar } from "@/components/VisitBar";
 import {
   getActiveEvents,
   getFeaturedPhotoMap,
@@ -17,15 +19,17 @@ import {
   resolveGallery,
   resolvePhoto,
 } from "@/lib/cms";
+import { getGoogleReviews } from "@/lib/google-reviews";
 import { DEFAULT_HERO_SLIDES } from "@/lib/hero-slides";
 import { SHOWCASE } from "@/lib/showcase";
 import {
   DIRECTIONS_URL,
-  ONLINE_STORE_URL,
   STORE_ADDRESS,
   STORE_METRO_CITIES,
+  NFA_FEE_BREAKDOWN,
   TRANSFER_FEE_DEFAULT,
-  TRANSFER_FEES,
+  TRANSFER_FEE_PROSE,
+  TRANSFER_FEE_SPEC_ROWS,
 } from "@/lib/site-config";
 
 const HOME_METADATA = {
@@ -36,18 +40,26 @@ const HOME_METADATA = {
   absoluteTitle: true,
 } as const;
 
+const DRIVE_TIMES = [
+  "10 MIN FROM KENT",
+  "15 MIN FROM FEDERAL WAY",
+  "20 MIN FROM TACOMA",
+  "RIGHT OFF SR-167",
+] as const;
+
 export async function generateMetadata() {
   const settings = await getStoreSettings();
   return metadataWithSeo(HOME_METADATA, settings?.seo);
 }
 
 export default async function HomePage() {
-  const [posts, contact, hero, photos, events] = await Promise.all([
+  const [posts, contact, hero, photos, events, reviews] = await Promise.all([
     getMergedPosts(),
     getStoreContact(),
     getHeroCopy(),
     getFeaturedPhotoMap(),
     getActiveEvents(),
+    getGoogleReviews(),
   ]);
   const latestPosts = posts.slice(0, 3);
   const featuredEvents = events.filter((event) => event.featured);
@@ -59,20 +71,28 @@ export default async function HomePage() {
       src: photo.src,
       alt: photo.alt && photo.alt !== "Rainier Arms Auburn" ? photo.alt : slide.alt,
       label: photo.caption || slide.label,
-      objectPosition: slide.slot === "hero-1" ? undefined : photo.objectPosition,
+      objectPosition: photo.objectPosition ?? slide.objectPosition,
     };
   });
-  const showroomPhoto = resolvePhoto(photos, "home-showroom", SHOWCASE.tanSuppressedPair);
-  const gunsmithingPhoto = resolvePhoto(photos, "home-gunsmithing", SHOWCASE.pistolLight);
-  const fflPhoto = resolvePhoto(photos, "home-ffl", SHOWCASE.scopedRifleGray);
+  const showroomPhoto = resolvePhoto(photos, "home-showroom", SHOWCASE.blackPistol);
+  const gunsmithingPhoto = resolvePhoto(photos, "home-gunsmithing", SHOWCASE.gunsmithingCustom);
+  const fflPhoto = resolvePhoto(photos, "home-ffl", SHOWCASE.pistolLight);
+  const suppressorsPhoto = resolvePhoto(photos, "home-suppressors", SHOWCASE.suppressorLeather);
 
   return (
     <>
-      <section className="relative isolate min-h-[calc(100svh-4.25rem)] w-full overflow-hidden lg:min-h-[85vh]">
+      <section className="relative isolate min-h-[calc(100svh-4.25rem)] w-full overflow-hidden">
         <HeroSlideshow slides={heroSlides} />
-        <div className="pointer-events-none relative z-10 flex min-h-[calc(100svh-4.25rem)] flex-col justify-end container-pad pb-28 pt-[19.25rem] lg:min-h-[85vh] lg:pb-16 lg:pt-16">
+        <div className="pointer-events-none relative z-10 flex min-h-[calc(100svh-4.25rem)] flex-col justify-end container-pad pb-16 pt-20 lg:pb-16 lg:pt-24">
           <span className="hero-accent" aria-hidden="true" />
-          <p className="kicker kicker-hero mt-3 max-w-[18rem] sm:mt-4 sm:max-w-none">{hero.eyebrow}</p>
+          <div className="mt-3 flex flex-wrap items-center gap-3 sm:mt-4">
+            <StoreStatusBadge />
+            <p className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-bone/90">
+              {reviews.rating.toFixed(1)} · {reviews.reviewCount.toLocaleString("en-US")}
+              {reviews.live ? "" : "+"} Google Reviews
+            </p>
+          </div>
+          <p className="kicker kicker-hero mt-3 sm:mt-4">{hero.eyebrow}</p>
           <h1 className="display mt-2 max-w-3xl text-[clamp(2.05rem,9.4vw,2.55rem)] leading-[0.9] sm:mt-5 sm:text-[clamp(2.8rem,6.4vw,5.6rem)]">
             {hero.headline}
           </h1>
@@ -86,39 +106,11 @@ export default async function HomePage() {
             <a className="btn btn-ghost w-full sm:w-auto" href={DIRECTIONS_URL} target="_blank" rel="noreferrer">
               Get Directions
             </a>
-            <a className="btn btn-ghost hidden w-full sm:inline-flex sm:w-auto" href={ONLINE_STORE_URL}>
-              Shop Online · In-Store Pickup
-            </a>
           </div>
         </div>
       </section>
 
-      <section className="border-y border-hairline bg-charcoal">
-        <div className="container-pad py-6">
-          <SpecTable
-            rows={[
-              { label: "Address", value: STORE_ADDRESS.full },
-              { label: "Hours", value: contact.hoursDisplay },
-              { label: "Phone", value: contact.phoneDisplay },
-              { label: "Services", value: "Showroom · Gunsmithing · FFL Transfers · Online Pickup" },
-            ]}
-          />
-        </div>
-      </section>
-
-      <section className="border-b border-hairline bg-graphite">
-        <div className="container-pad flex flex-col gap-4 py-6 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="kicker">Blog</p>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-bone/85">
-              Washington buying notes, FFL transfer steps, and Auburn visit details from the headquarters store.
-            </p>
-          </div>
-          <Link href="/blog/" className="btn btn-ghost w-fit">
-            Read the Blog
-          </Link>
-        </div>
-      </section>
+      <VisitBar />
 
       {featuredEvents.length > 0 ? (
         <EventsBoard events={featuredEvents} kicker="Happening in Auburn" title="Events & specials" />
@@ -136,8 +128,7 @@ export default async function HomePage() {
         specs={[
           { label: "Founded", value: "Washington, 2005" },
           { label: "Focus", value: "High-end firearms, optics, and gear" },
-          { label: "Hours", value: contact.hoursDisplay },
-          { label: "Ask", value: contact.phoneDisplay },
+          { label: "Role", value: "Washington Headquarters · Est. 2005" },
         ]}
       />
 
@@ -155,15 +146,15 @@ export default async function HomePage() {
         specs={[
           { label: "Onsite", value: "Gunsmithing available at Auburn HQ" },
           { label: "Pricing", value: "Call for current services and pricing" },
-          { label: "Drop-off", value: "Call before you bring a firearm in" },
-          { label: "Phone", value: contact.phoneDisplay },
+          { label: "Drop-off", value: "Call before drop-off" },
         ]}
       />
 
       <SplitSection
+        tone="peak"
         kicker="03  /  Transfers & Pickup"
         title="FFL Transfers & Online Order Pickup"
-        body="Rainier Arms accepts transfers from other dealers. Long gun transfers are $35, pistol / handgun transfers are $75, and NFA item transfers are $75. Ask which RainierArms.com orders can be picked up at Auburn HQ."
+        body={`Rainier Arms accepts transfers from other dealers. ${TRANSFER_FEE_PROSE} Ask which RainierArms.com orders can be picked up at Auburn HQ.`}
         image={fflPhoto.src}
         imageAlt={fflPhoto.alt}
         imageObjectPosition={fflPhoto.objectPosition}
@@ -172,25 +163,80 @@ export default async function HomePage() {
         specs={[
           { label: "Transfers", value: "Accepted from other dealers" },
           ...(contact.transferFeeDisplay === TRANSFER_FEE_DEFAULT
-            ? [
-                { label: "Long gun", value: TRANSFER_FEES.longGun },
-                { label: "Pistol / handgun", value: TRANSFER_FEES.pistol },
-                { label: "NFA item", value: TRANSFER_FEES.nfa },
-              ]
+            ? [...TRANSFER_FEE_SPEC_ROWS]
             : [{ label: "Fee", value: contact.transferFeeDisplay }]),
         ]}
       />
 
-      <section className="border-y border-hairline bg-[#2e3236]">
+      <section className="border-y border-hairline bg-charcoal">
+        <div className="container-pad py-14">
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <p className="kicker">04  /  Featured Brands</p>
+              <h2 className="display mt-3 max-w-4xl text-[clamp(2rem,5vw,3.6rem)] lg:text-[clamp(2.6rem,4.6vw,4.25rem)]">
+                Names enthusiasts ask to handle
+              </h2>
+            </div>
+            <Link href="/brands/" className="btn btn-ghost w-fit">
+              Featured Brands
+            </Link>
+          </div>
+          <p className="mt-5 max-w-2xl text-base leading-8 text-bone/80">
+            Call Auburn HQ to confirm which high-end firearm and optics brands are on the Washington
+            Headquarters floor today. Brand collections and checkout stay on RainierArms.com.
+          </p>
+          <ul className="mt-8 grid grid-cols-2 gap-x-8 border-t border-hairline md:grid-cols-4">
+            {["Staccato", "Nighthawk", "Nightforce", "Aimpoint", "HUXWRX", "SilencerCo", "Trijicon", "Daniel Defense"].map(
+              (brand) => (
+                <li
+                  key={brand}
+                  className="flex min-h-11 items-center border-b border-hairline font-mono text-[0.72rem] uppercase tracking-[0.14em] text-bone"
+                >
+                  {brand}
+                </li>
+              ),
+            )}
+          </ul>
+        </div>
+      </section>
+
+      <SplitSection
+        reverse
+        kicker="05  /  Suppressors & NFA"
+        title="Suppressors & NFA"
+        body={`Call Auburn HQ before you visit. Washington rules on suppressor use depend on federal registration, and the current transfer process should be confirmed with the counter. Auburn NFA transfers are ${NFA_FEE_BREAKDOWN}.`}
+        image={suppressorsPhoto.src}
+        imageAlt={suppressorsPhoto.alt}
+        imageObjectPosition={suppressorsPhoto.objectPosition}
+        href="/suppressors/"
+        cta="Suppressors & NFA"
+        specs={[
+          { label: "Ask first", value: contact.phoneDisplay },
+          { label: "NFA total", value: NFA_FEE_BREAKDOWN },
+          { label: "Washington", value: "Lawful use depends on federal registration" },
+        ]}
+      />
+
+      <section className="border-y border-hairline bg-peak">
         <div className="container-pad py-14">
           <p className="kicker">Est. 2005 · Auburn Headquarters</p>
-          <h2 className="display mt-3 max-w-4xl text-[clamp(2rem,5vw,3.6rem)]">
+          <h2 className="display mt-3 max-w-4xl text-[clamp(2rem,5vw,3.6rem)] lg:text-[clamp(2.6rem,4.6vw,4.25rem)]">
             Serving South King County & the South Sound
           </h2>
           <p className="mt-5 max-w-2xl text-base leading-8 text-bone/80">
             Enthusiasts drive in from Kent, Federal Way, Tacoma, Puyallup, and across South King
             County for the headquarters showroom, transfers, and onsite gunsmithing.
           </p>
+          <ul className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4">
+            {DRIVE_TIMES.map((item) => (
+              <li
+                key={item}
+                className="border border-hairline bg-graphite px-4 py-4 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-bone"
+              >
+                {item}
+              </li>
+            ))}
+          </ul>
           <ul className="mt-8 grid grid-cols-2 gap-x-8 border-t border-hairline">
             {STORE_METRO_CITIES.map((city) => (
               <li
@@ -220,7 +266,9 @@ export default async function HomePage() {
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
               <p className="kicker">Blog</p>
-              <h2 className="display mt-3 text-[clamp(2rem,4vw,3.4rem)]">Auburn & Washington notes</h2>
+              <h2 className="display mt-3 text-[clamp(2rem,4vw,3.4rem)] lg:text-[clamp(2.6rem,4.6vw,4.25rem)]">
+                Auburn & Washington notes
+              </h2>
             </div>
             <Link href="/blog/" className="btn btn-ghost w-fit">
               All Blog posts
@@ -237,6 +285,7 @@ export default async function HomePage() {
               date={post.date}
               image={post.featuredImage}
               heading="h3"
+              post={post}
             />
           ))}
         </div>
@@ -246,7 +295,9 @@ export default async function HomePage() {
         <div className="container-pad grid gap-10 py-16 lg:grid-cols-2">
           <div>
             <p className="kicker">Visit</p>
-            <h2 className="display mt-3 text-[clamp(2rem,4vw,3.4rem)]">Visit Rainier Arms HQ</h2>
+            <h2 className="display mt-3 text-[clamp(2rem,4vw,3.4rem)] lg:text-[clamp(2.6rem,4.6vw,4.25rem)]">
+              Visit Rainier Arms HQ
+            </h2>
             <p className="mt-4 max-w-xl text-base leading-8 text-bone/80">
               2504 Auburn Way N, Auburn, WA 98002. Call {contact.phoneDisplay} or get directions
               before you drive in from Kent, Federal Way, Tacoma, or Puyallup.

@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { StoreStatusBadge } from "@/components/StoreStatusBadge";
 import { DEFAULT_HERO_SLIDES } from "@/lib/hero-slides";
 
 const SLIDE_MS = 5500;
@@ -173,16 +172,6 @@ export function HeroSlideshow({ slides = DEFAULT_HERO_SLIDES }: { slides?: reado
   const slide = SLIDES[index];
   const progressActive = !reducedMotion && !paused;
   const turretDeg = reducedMotion ? 0 : lockTick * TURRET_DETENT_DEG;
-  const [mobileFrame, setMobileFrame] = useState(false);
-
-  useEffect(() => {
-    const media = window.matchMedia("(max-width: 767px)");
-    const sync = () => setMobileFrame(media.matches);
-    sync();
-    media.addEventListener("change", sync);
-    return () => media.removeEventListener("change", sync);
-  }, []);
-
   return (
     <div
       ref={rootRef}
@@ -202,7 +191,7 @@ export function HeroSlideshow({ slides = DEFAULT_HERO_SLIDES }: { slides?: reado
               aria-hidden={!active}
             >
               <div
-                className={`hero-kenburns ${item.frame === "hero-frame-a" ? "hero-kenburns-storefront" : ""} ${active && !reducedMotion ? item.kenBurns : ""}`}
+                className={`hero-kenburns ${active && !reducedMotion ? item.kenBurns : ""}`}
                 style={{ animationPlayState: paused ? "paused" : "running" }}
               >
                 <Image
@@ -214,13 +203,7 @@ export function HeroSlideshow({ slides = DEFAULT_HERO_SLIDES }: { slides?: reado
                   fetchPriority={slideIndex === 0 ? "high" : "low"}
                   loading={slideIndex === 0 ? "eager" : "lazy"}
                   className={`object-cover ${item.frame}`}
-                  style={
-                    mobileFrame && item.frame === "hero-frame-a"
-                      ? { objectPosition: "28% 55%" }
-                      : item.objectPosition
-                        ? { objectPosition: item.objectPosition }
-                        : undefined
-                  }
+                  style={item.objectPosition ? { objectPosition: item.objectPosition } : undefined}
                 />
               </div>
             </div>
@@ -258,8 +241,15 @@ export function HeroSlideshow({ slides = DEFAULT_HERO_SLIDES }: { slides?: reado
         </svg>
       </div>
 
+      <div className="hero-brackets pointer-events-none absolute inset-0 z-10" aria-hidden="true">
+        <span className="hero-bracket hero-bracket-tl" />
+        <span className="hero-bracket hero-bracket-tr" />
+        <span className="hero-bracket hero-bracket-bl" />
+        <span className="hero-bracket hero-bracket-br" />
+      </div>
+
       <div className="hero-tracker">
-        <StoreStatusBadge />
+        <p className="hero-tracker-geo">47.33° N · 122.22° W // AUBURN HQ</p>
         <p className="hero-tracker-label">{slide.label}</p>
         <div className="hero-progress" aria-hidden="true">
           {SLIDES.map((item, slideIndex) => {

@@ -23,8 +23,12 @@ export const STORE_GEO = {
 } as const;
 
 export const STORE_HOURS = {
-  display: "Mon–Sat 10:00 AM – 6:00 PM PT | Sun Closed",
-  short: "Mon–Sat 10 AM – 6 PM PT · Sun Closed",
+  display:
+    "Monday–Saturday 10:00 AM–6:00 PM PT · Saturday closes at 6:00 PM · Sunday Closed",
+  short: "Mon–Sat 10 AM–6 PM PT · Sat closes 6 PM · Sun Closed",
+  bar: "Mon–Sat 10 AM–6 PM PT",
+  saturday: "Sat closes 6:00 PM",
+  sunday: "Sun Closed",
   days: "Monday–Saturday",
   open: "10:00 AM",
   close: "6:00 PM",
@@ -38,6 +42,12 @@ export const STORE_HOURS = {
     },
   ],
 } as const;
+
+/** Previous default strings still treated as the confirmed Auburn hours. */
+export const STORE_HOURS_LEGACY_DEFAULTS = [
+  "Mon–Sat 10:00 AM – 6:00 PM PT | Sun Closed",
+  "Mon–Sat 10 AM–6 PM PT · Sun Closed",
+] as const;
 
 export const STORE_RATING = {
   value: 4.8,
@@ -81,11 +91,33 @@ export type SocialNetwork = (typeof SOCIAL_LINKS)[number]["id"];
 export const TRANSFER_FEES = {
   longGun: "$35",
   pistol: "$75",
-  nfa: "$75",
+  nfa: "$105",
+  nfaBase: "$80",
+  silencerShopKiosk: "$25",
 } as const;
 
+export const NFA_FEE_BREAKDOWN =
+  "$105 total ($80 NFA transfer fee + $25 SilencerShop Kiosk fee)";
+
+export const NFA_FEE_PROSE =
+  "NFA item transfers, including suppressors, are $105 total: $80 NFA transfer fee + $25 SilencerShop Kiosk fee. SilencerShop charges dealers $25 per suppressor application, and the customer pays that kiosk fee.";
+
+export const TRANSFER_FEE_PROSE =
+  `Long gun transfers are ${TRANSFER_FEES.longGun}. Pistol / handgun transfers are ${TRANSFER_FEES.pistol}. ${NFA_FEE_PROSE}`;
+
 export const TRANSFER_FEE_DEFAULT =
+  "Long gun $35 · Pistol / handgun $75 · NFA item $105 ($80 NFA transfer fee + $25 SilencerShop Kiosk fee)";
+
+export const TRANSFER_FEE_LEGACY_DEFAULT =
   "Long gun $35 · Pistol / handgun $75 · NFA item $75";
+
+export const TRANSFER_FEE_SPEC_ROWS = [
+  { label: "Long gun", value: TRANSFER_FEES.longGun },
+  { label: "Pistol / handgun", value: TRANSFER_FEES.pistol },
+  { label: "NFA total", value: TRANSFER_FEES.nfa },
+  { label: "NFA transfer", value: TRANSFER_FEES.nfaBase },
+  { label: "SilencerShop Kiosk", value: TRANSFER_FEES.silencerShopKiosk },
+] as const;
 
 export const ONLINE_STORE_URL = "https://www.rainierarms.com/";
 export const NFA_CATALOG_URL = "https://www.rainierarms.com/complete-firearms-class-iii/nfa/";

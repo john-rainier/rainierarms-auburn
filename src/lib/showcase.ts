@@ -62,6 +62,26 @@ export const SHOWCASE = {
     src: "/images/dmg-2026/dmg-2026-shooter-profile-aiming-rifle.jpg",
     alt: "Shooter in profile aiming a scoped camouflage rifle outdoors",
   },
+  staccatoMoody: {
+    src: "/images/editorial/hero-1-staccato-2011-suppressed-moody.jpg",
+    alt: "Suppressed Staccato 2011 pistol with an optic and weapon light on a dark wood bench",
+  },
+  holosunDark: {
+    src: "/images/editorial/hero-2-holosun-optics-dark-closeup.jpg",
+    alt: "Holosun red-dot optics mounted on a dark rifle rail in close-up",
+  },
+  laugoStudio: {
+    src: "/images/editorial/hero-3-laugo-alien-optic-black-studio.png",
+    alt: "Laugo Arms Alien pistol with a red-dot optic against a black studio background",
+  },
+  gunsmithingCustom: {
+    src: "/images/editorial/gunsmithing-custom-2011-optic-and-light.jpg",
+    alt: "Custom 2011 pistol with an optic, weapon light, and aftermarket trigger on a workbench",
+  },
+  suppressorLeather: {
+    src: "/images/editorial/suppressors-custom-pistol-and-suppressor-leather.jpg",
+    alt: "Custom pistol with a threaded barrel beside a black suppressor on dark leather",
+  },
 } as const;
 
 export type ShowcaseImage = {
@@ -71,19 +91,19 @@ export type ShowcaseImage = {
 };
 
 export const BUILD_GALLERY: ShowcaseImage[] = [
-  { ...SHOWCASE.precisionSnow, label: "Precision rifle" },
-  { ...SHOWCASE.suppressedField, label: "Suppressed field rifle" },
-  { ...SHOWCASE.blackPistol, label: "Pistol with red dot" },
+  { ...SHOWCASE.laugoStudio, label: "Custom pistol" },
+  { ...SHOWCASE.suppressedPairGray, label: "Suppressed rifles" },
   { ...SHOWCASE.twoTonePistol, label: "Two-tone pistol" },
-  { ...SHOWCASE.suppressorCloseup, label: "Suppressor and optic" },
+  { ...SHOWCASE.scopedRifleGray, label: "Scoped rifle" },
   { ...SHOWCASE.rifleScope, label: "Rifle scope" },
+  { ...SHOWCASE.suppressorCloseup, label: "Suppressor and optic" },
 ];
 
 export const SHOWROOM_GALLERY: ShowcaseImage[] = [
-  { ...SHOWCASE.precisionSnow, label: "Precision setup" },
-  { ...SHOWCASE.suppressedField, label: "Field rifle" },
+  { ...SHOWCASE.laugoStudio, label: "Enthusiast pistol" },
   { ...SHOWCASE.blackPistol, label: "Pistol with red dot" },
-  { ...SHOWCASE.pistolLight, label: "Pistol with light" },
   { ...SHOWCASE.twoTonePistol, label: "Two-tone pistol" },
-  { ...SHOWCASE.suppressorCloseup, label: "Suppressor and optic" },
+  { ...SHOWCASE.pistolLight, label: "Pistol with light" },
+  { ...SHOWCASE.gunsmithingCustom, label: "Optic and light" },
+  { ...SHOWCASE.rifleScope, label: "Rifle scope" },
 ];

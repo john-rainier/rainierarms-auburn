@@ -21,10 +21,10 @@ export const metadata = pageMetadata({
 
 export default async function ShowroomPage() {
   const [photos, contact] = await Promise.all([getFeaturedPhotoMap(), getStoreContact()]);
-  const hero = resolvePhoto(photos, "showroom-hero", SHOWCASE.storefront);
-  const firearms = resolvePhoto(photos, "showroom-1", SHOWCASE.tanSuppressedPair);
-  const optics = resolvePhoto(photos, "showroom-2", SHOWCASE.rifleScope);
-  const selection = resolvePhoto(photos, "showroom-3", SHOWCASE.shooterProfile);
+  const hero = resolvePhoto(photos, "showroom-hero", SHOWCASE.showroomWide);
+  const firearms = resolvePhoto(photos, "showroom-1", SHOWCASE.staccatoMoody);
+  const optics = resolvePhoto(photos, "showroom-2", SHOWCASE.holosunDark);
+  const selection = resolvePhoto(photos, "showroom-3", SHOWCASE.storefront);
 
   return (
     <>
@@ -44,8 +44,11 @@ export default async function ShowroomPage() {
         image={hero.src}
         imageAlt={hero.alt}
         imageObjectPosition={hero.objectPosition ?? "center center"}
+        primaryCta={{ href: "/showroom/#floor", label: "Walk the Floor" }}
+        secondaryCta={{ href: `tel:${contact.phoneTel}`, label: "Call Auburn HQ" }}
       />
       <VisitBar />
+      <div id="floor" className="scroll-mt-24" />
       <SplitSection
         kicker="01  /  In Person"
         title="Firearms You Can See in Person"

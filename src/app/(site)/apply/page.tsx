@@ -29,9 +29,11 @@ export default function ApplyPage() {
         body="Rainier Arms Auburn hires people who know the product and treat customers like fellow shooters. Send a short application and a resume."
         image={SHOWCASE.buildingFront.src}
         imageAlt={SHOWCASE.buildingFront.alt}
+        primaryCta={{ href: "/apply/#application", label: "Start Application" }}
+        secondaryCta={{ href: "/contact/", label: "Visit Auburn HQ" }}
       />
       <VisitBar />
-      <section id="application" className="container-pad grid gap-12 py-16 lg:grid-cols-[0.9fr_1.1fr]">
+      <section id="application" className="container-pad grid scroll-mt-24 gap-12 py-16 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
           <h2 className="display text-4xl">Application</h2>
           <p className="mt-4 max-w-md text-base leading-8 text-bone/80">

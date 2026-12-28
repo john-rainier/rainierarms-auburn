@@ -97,7 +97,7 @@ export function Header({
               </Link>
             ))}
             <a className="btn btn-primary whitespace-nowrap" href={`tel:${phoneTel}`}>
-              Call
+              {phoneDisplay}
             </a>
           </nav>
           <div className="flex items-center gap-2 min-[1280px]:hidden">

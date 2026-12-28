@@ -15,7 +15,7 @@ export const STORE_FAQS: FaqItem[] = [
   {
     question: "What are the Auburn store hours?",
     answer:
-      "Monday–Saturday, 10:00 AM–6:00 PM PT. Closed Sunday. Call (253) 218-2999 if you are visiting on a holiday.",
+      "Monday–Saturday, 10:00 AM–6:00 PM PT. Saturday closes at 6:00 PM. Closed Sunday. Call (253) 218-2999 if you are visiting on a holiday.",
   },
   {
     question: "Is there a shooting range at the Auburn store?",
@@ -52,7 +52,7 @@ export const FFL_TRANSFER_FAQS: FaqItem[] = [
   {
     question: "How much is an FFL transfer in Auburn?",
     answer:
-      "Long gun transfers are $35. Pistol / handgun transfers are $75. NFA item transfers, including suppressors, are $75. Call (253) 218-2999 before you ship a firearm.",
+      "Long gun transfers are $35. Pistol / handgun transfers are $75. NFA item transfers, including suppressors, are $105 total: $80 NFA transfer fee + $25 SilencerShop Kiosk fee. SilencerShop charges dealers $25 per suppressor application, and the customer pays that kiosk fee. Call (253) 218-2999 before you ship a firearm.",
   },
 ];
 
@@ -60,7 +60,7 @@ export const SUPPRESSOR_FAQS: FaqItem[] = [
   {
     question: "Can I buy a suppressor through Rainier Arms in Auburn?",
     answer:
-      "Call Auburn HQ to confirm current suppressor and NFA transfer steps before you visit.",
+      "Call Auburn HQ to confirm current suppressor and NFA transfer steps before you visit. Auburn NFA transfers are $105 total: $80 NFA transfer fee + $25 SilencerShop Kiosk fee. SilencerShop charges dealers $25 per suppressor application, and the customer pays that kiosk fee.",
   },
   {
     question: "Are suppressors legal to use in Washington?",
