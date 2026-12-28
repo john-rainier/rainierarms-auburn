@@ -28,7 +28,7 @@ function PriceRow({ row, muted = false }: { row: GunsmithPriceRow; muted?: boole
 
 export function GunsmithingPricing() {
   return (
-    <section id="pricing" className="scroll-mt-24 border-y border-hairline bg-charcoal">
+    <section id="pricing" className="scroll-mt-24 scroll-mb-16 border-y border-hairline bg-charcoal md:scroll-mb-0">
       <div className="container-pad py-16">
         <p className="kicker">Fixed Price Bench Work</p>
         <h2 className="display mt-3 text-[clamp(1.8rem,3vw,2.8rem)]">
@@ -67,7 +67,7 @@ export function GunsmithingPricing() {
 
         <div className="mt-10 grid grid-cols-1 gap-x-12 gap-y-12 md:grid-cols-2">
           {GUNSMITHING_PRICE_GROUPS.map((group) => (
-            <section key={group.id} id={group.id} className="scroll-mt-24 min-w-0">
+            <section key={group.id} id={group.id} className="scroll-mt-24 scroll-mb-16 min-w-0 md:scroll-mb-0">
               <div className="border-t-2 border-crimson pt-4">
                 <p className="kicker">
                   {group.number} / {group.title}

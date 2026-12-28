@@ -31,18 +31,18 @@ export const GUNSMITHING_PRICE_GROUPS: GunsmithPriceGroup[] = [
         price: { kind: "range", min: 40, max: 65, display: "$40–$65" },
       },
       {
-        name: "Upper Service (includes gas block pinning)",
+        name: "Upper Service (includes GB pinning)",
         price: { kind: "fixed", amount: 150, display: "$150" },
         addons: [
           {
-            name: "add-on: Include Lapping Upper",
+            name: "Include Lapping Upper",
             price: { kind: "fixed", amount: 25, display: "$25" },
           },
         ],
       },
       {
         name: "Barrel Pinning Service",
-        price: { kind: "fixed", amount: 135, display: "Pinning $135" },
+        price: { kind: "fixed", amount: 135, display: "$135" },
         addons: [
           {
             name: "Unpinning",
@@ -59,7 +59,7 @@ export const GUNSMITHING_PRICE_GROUPS: GunsmithPriceGroup[] = [
         price: { kind: "fixed", amount: 75, display: "$75" },
       },
       {
-        name: "Bolt Headspacing",
+        name: "Bolt Head spacing",
         price: { kind: "free", display: "Free" },
       },
       {

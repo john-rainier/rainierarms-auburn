@@ -39,6 +39,12 @@ html {
   background: var(--graphite);
 }
 
+@media (max-width: 767px) {
+  html {
+    scroll-padding-bottom: 4rem;
+  }
+}
+
 body {
   margin: 0;
   overflow-x: clip;

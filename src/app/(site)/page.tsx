@@ -137,15 +137,15 @@ export default async function HomePage() {
         tone="charcoal"
         kicker="02  /  Onsite Gunsmithing"
         title="Onsite Gunsmithing"
-        body="Onsite gunsmithing is part of the Auburn headquarters store. Bring a rifle or pistol only after you call, so the bench can confirm the work, timing, and current pricing before the job starts."
+        body="Onsite gunsmithing is part of the Auburn headquarters store. Review the published price list, then call before drop-off so the bench can confirm the work and timing."
         image={gunsmithingPhoto.src}
         imageAlt={gunsmithingPhoto.alt}
         imageObjectPosition={gunsmithingPhoto.objectPosition}
-        href="/gunsmithing/"
-        cta="Gunsmithing in Auburn"
+        href="/gunsmithing/#pricing"
+        cta="View gunsmithing prices"
         specs={[
           { label: "Onsite", value: "Gunsmithing available at Auburn HQ" },
-          { label: "Pricing", value: "Call for current services and pricing" },
+          { label: "Pricing", value: "Published list on the gunsmithing page" },
           { label: "Drop-off", value: "Call before drop-off" },
         ]}
       />
