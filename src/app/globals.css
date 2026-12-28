@@ -285,29 +285,47 @@ img:not([data-nimg]) {
 
 .price-jump {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  -webkit-overflow-scrolling: touch;
+  overflow-x: visible;
   padding-bottom: 0.35rem;
-  scrollbar-width: thin;
 }
 
 .price-jump-pill {
   display: inline-flex;
-  flex: 0 0 auto;
+  flex: 1 1 calc(50% - 0.25rem);
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  padding: 0.55rem 0.9rem;
+  max-width: 100%;
+  padding: 0.55rem 0.7rem;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 2px;
   font-family: var(--font-martian), ui-monospace, monospace;
-  font-size: 0.68rem;
-  letter-spacing: 0.12em;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--bone);
-  white-space: nowrap;
+  text-align: center;
+  white-space: normal;
+}
+
+@media (min-width: 768px) {
+  .price-jump {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
+  .price-jump-pill {
+    flex: 0 0 auto;
+    padding: 0.55rem 0.9rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+  }
 }
 
 .price-jump-pill:hover,

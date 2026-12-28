@@ -21,7 +21,7 @@ npm run dev
 
 ## Apply form
 
-Copy `.env.example` and set `RESEND_API_KEY`. Applications post to `/api/apply/` and default to `jordan@rainierarms.com`. Resume emails CC `john@rainierarms.com` by default. Override the CC address with `APPLY_CC_EMAIL`, or set `APPLY_CC_EMAIL` to `none` or `false` to skip CC. If the `to` address already includes the CC recipient, the send skips the duplicate. Override the from-name and subject with `APPLY_FROM_EMAIL` and `APPLY_SUBJECT_PREFIX`.
+Copy `.env.example` and set `RESEND_API_KEY`. Applications post to `/api/apply/` and default to `daniel.y@rainierarms.com`. Resume emails CC `john@rainierarms.com` by default. Override the CC address with `APPLY_CC_EMAIL`, or set `APPLY_CC_EMAIL` to `none` or `false` to skip CC. If the `to` address already includes the CC recipient, the send skips the duplicate. Override the from-name and subject with `APPLY_FROM_EMAIL` and `APPLY_SUBJECT_PREFIX`.
 
 ## Sanity Studio
 

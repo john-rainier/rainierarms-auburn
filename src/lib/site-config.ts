@@ -71,7 +71,7 @@ export function formatStoreRatingLabel(
 export const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() || "";
 
 /** Careers applications are delivered here. */
-export const APPLY_TO_EMAIL = "jordan@rainierarms.com";
+export const APPLY_TO_EMAIL = "daniel.y@rainierarms.com";
 
 export const DIRECTIONS_URL =
   "https://www.google.com/maps/dir/?api=1&destination=2504+Auburn+Way+N,+Auburn,+WA+98002";
