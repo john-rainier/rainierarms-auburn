@@ -59,6 +59,11 @@ a {
   text-decoration: none;
 }
 
+a.underline {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 img:not([data-nimg]) {
   max-width: 100%;
   height: auto;
