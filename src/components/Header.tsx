@@ -79,6 +79,10 @@ export function Header({
                 alt="Rainier Arms Seattle"
                 width={862}
                 height={648}
+                sizes="(max-width: 639px) 72px, 80px"
+                priority
+                loading="eager"
+                fetchPriority="high"
                 className="h-[3.25rem] w-auto self-center object-contain sm:h-14"
               />
               <span className="whitespace-nowrap font-mono text-[9px] uppercase tracking-[0.16em] text-bone/80 sm:text-[10px]">
@@ -134,6 +138,10 @@ export function Header({
                   alt="Rainier Arms Seattle"
                   width={862}
                   height={648}
+                  sizes="72px"
+                  priority
+                  loading="eager"
+                  fetchPriority="high"
                   className="h-[3.25rem] w-auto self-center object-contain"
                 />
                 <span className="whitespace-nowrap font-mono text-[9px] uppercase tracking-[0.16em] text-bone/80">

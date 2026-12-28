@@ -6,7 +6,7 @@ import { DEFAULT_HERO_SLIDES } from "@/lib/hero-slides";
 
 const SLIDE_MS = 5500;
 const FADE_MS = 900;
-const IDLE_MS = 1400;
+const POINTER_HOLD_MS = 90;
 const TURRET_DETENT_DEG = 18;
 
 export type HeroSlide = {
@@ -60,6 +60,7 @@ export function HeroSlideshow({ slides = DEFAULT_HERO_SLIDES }: { slides?: reado
   });
   const rafRef = useRef<number>(0);
   const reducedRef = useRef(false);
+  const pausedRef = useRef(false);
   const visibleRef = useRef(true);
   const fadeTimerRef = useRef<number>(0);
 
@@ -87,6 +88,10 @@ export function HeroSlideshow({ slides = DEFAULT_HERO_SLIDES }: { slides?: reado
   useEffect(() => {
     reducedRef.current = reducedMotion;
   }, [reducedMotion]);
+
+  useEffect(() => {
+    pausedRef.current = paused;
+  }, [paused]);
 
   useEffect(() => {
     if (outgoing === null) return;
@@ -142,62 +147,63 @@ export function HeroSlideshow({ slides = DEFAULT_HERO_SLIDES }: { slides?: reado
     };
 
     const coarseQuery = window.matchMedia("(pointer: coarse)");
-    let pointerLoop = false;
+    const mobileQuery = window.matchMedia("(max-width: 767px)");
+    let lastTick = performance.now();
+    let motionCleared = false;
 
-    const restoreIdleMotion = () => {
-      pointerLoop = false;
+    const clearMotion = () => {
+      if (motionCleared) return;
+      motionCleared = true;
       planesRef.current.bg = { x: 0, y: 0 };
       planesRef.current.optic = { x: 0, y: 0 };
-      if (bgPlaneRef.current) {
-        bgPlaneRef.current.style.transform = "";
-        bgPlaneRef.current.style.removeProperty("animation");
-      }
-      if (opticPlaneRef.current) {
-        opticPlaneRef.current.style.transform = "";
-        opticPlaneRef.current.style.removeProperty("animation");
-      }
+      if (bgPlaneRef.current) bgPlaneRef.current.style.transform = "";
+      if (opticPlaneRef.current) opticPlaneRef.current.style.transform = "";
     };
 
     const tick = (now: number) => {
-      const pointer = pointerRef.current;
-      const idle =
-        reducedRef.current ||
-        !visibleRef.current ||
-        !pointer.active ||
-        coarseQuery.matches ||
-        now - pointer.lastMove > IDLE_MS;
+      rafRef.current = window.requestAnimationFrame(tick);
+      const dt = Math.min(48, Math.max(0, now - lastTick));
+      lastTick = now;
 
-      if (idle) {
-        restoreIdleMotion();
-        rafRef.current = 0;
+      if (reducedRef.current || !visibleRef.current || mobileQuery.matches || coarseQuery.matches) {
+        clearMotion();
         return;
       }
+      motionCleared = false;
+
+      const pointer = pointerRef.current;
+      const following = pointer.active && now - pointer.lastMove <= POINTER_HOLD_MS;
+      const driftX = Math.sin(now / 4200) * 0.42 + Math.sin(now / 7100) * 0.18;
+      const driftY = Math.cos(now / 5100) * 0.34 + Math.sin(now / 6300) * 0.16;
+      const hold = pausedRef.current && !following;
+      const targetBgX = hold ? planesRef.current.bg.x : following ? -pointer.x * 8 : -driftX * 8;
+      const targetBgY = hold ? planesRef.current.bg.y : following ? -pointer.y * 8 : -driftY * 8;
+      const targetOpticX = hold ? planesRef.current.optic.x : following ? pointer.x * 18 : driftX * 18;
+      const targetOpticY = hold ? planesRef.current.optic.y : following ? pointer.y * 18 : driftY * 18;
+      // Follow quickly; when the pointer stops, ease back into the drift over about 500ms.
+      const ease = 1 - Math.exp(-dt / (following ? 120 : 170));
 
       const planes = planesRef.current;
-      planes.bg.x = lerp(planes.bg.x, -pointer.x * 8, 0.07);
-      planes.bg.y = lerp(planes.bg.y, -pointer.y * 8, 0.07);
-      planes.optic.x = lerp(planes.optic.x, pointer.x * 18, 0.06);
-      planes.optic.y = lerp(planes.optic.y, pointer.y * 18, 0.06);
+      planes.bg.x = lerp(planes.bg.x, targetBgX, ease);
+      planes.bg.y = lerp(planes.bg.y, targetBgY, ease);
+      planes.optic.x = lerp(planes.optic.x, targetOpticX, ease);
+      planes.optic.y = lerp(planes.optic.y, targetOpticY, ease);
       writePlaneTransform(bgPlaneRef.current, planes.bg);
       writePlaneTransform(opticPlaneRef.current, planes.optic);
-      rafRef.current = window.requestAnimationFrame(tick);
     };
 
-    const onPointerMoveTracked = (event: PointerEvent) => {
-      onPointerMove(event);
-      if (!pointerRef.current.active || coarseQuery.matches || reducedRef.current) return;
-      if (pointerLoop) return;
-      pointerLoop = true;
-      bgPlaneRef.current?.style.setProperty("animation", "none");
-      opticPlaneRef.current?.style.setProperty("animation", "none");
-      rafRef.current = window.requestAnimationFrame(tick);
+    const onPointerLeave = () => {
+      pointerRef.current.active = false;
     };
 
-    window.addEventListener("pointermove", onPointerMoveTracked, { passive: true });
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    root.addEventListener("pointerleave", onPointerLeave);
+    rafRef.current = window.requestAnimationFrame(tick);
 
     return () => {
       observer.disconnect();
-      window.removeEventListener("pointermove", onPointerMoveTracked);
+      window.removeEventListener("pointermove", onPointerMove);
+      root.removeEventListener("pointerleave", onPointerLeave);
       window.cancelAnimationFrame(rafRef.current);
     };
   }, []);
