@@ -109,7 +109,7 @@ export function blogPostingSchema(post: BlogPost) {
       url: SITE_URL,
       logo: {
         "@type": "ImageObject",
-        url: `${SITE_URL}/brand/rainier-arms-long-logo-white.svg`,
+        url: `${SITE_URL}/brand/rainier-arms-seattle-logo-black.png`,
       },
     },
     mainEntityOfPage: `${SITE_URL}/blog/${post.slug}/`,

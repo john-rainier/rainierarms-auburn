@@ -83,11 +83,11 @@ export async function Footer() {
         <div className="container-pad grid grid-cols-2 items-start gap-x-6 gap-y-10 py-14 lg:grid-cols-[1.4fr_1.1fr_0.75fr_0.75fr] lg:gap-x-12">
           <div className="col-span-2 min-w-0 lg:col-span-1">
             <Image
-              src="/brand/rainier-arms-long-logo-white.svg"
-              alt="Rainier Arms"
-              width={220}
-              height={28}
-              className="h-7 w-auto max-w-[220px] object-contain"
+              src="/brand/rainier-arms-seattle-logo-white.png"
+              alt="Rainier Arms Seattle"
+              width={862}
+              height={648}
+              className="h-24 w-auto self-start object-contain"
             />
             <p className="kicker mt-4">Washington Headquarters · Est. 2005</p>
             <p className="mt-3 font-mono text-xs tracking-[0.16em] text-steel uppercase">
