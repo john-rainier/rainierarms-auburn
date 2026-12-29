@@ -7,6 +7,9 @@ import { DEFAULT_HERO_SLIDES } from "@/lib/hero-slides";
 const SLIDE_MS = 5500;
 const FADE_MS = 900;
 const POINTER_HOLD_MS = 90;
+const FOLLOW_IN_MS = 420;
+const FOLLOW_OUT_MS = 520;
+const MAX_PLANE_STEP_PX = 0.9;
 const TURRET_DETENT_DEG = 18;
 
 export type HeroSlide = {
@@ -46,6 +49,26 @@ function writePlaneTransform(node: HTMLElement | null, plane: Plane) {
   if (!node) return;
   const next = `translate3d(${plane.x.toFixed(2)}px, ${plane.y.toFixed(2)}px, 0)`;
   if (node.style.transform !== next) node.style.transform = next;
+}
+
+function smoothstep(value: number) {
+  const t = Math.max(0, Math.min(1, value));
+  return t * t * (3 - 2 * t);
+}
+
+function stepPlane(plane: Plane, targetX: number, targetY: number, ease: number, maxStep: number) {
+  const nextX = lerp(plane.x, targetX, ease);
+  const nextY = lerp(plane.y, targetY, ease);
+  const dx = nextX - plane.x;
+  const dy = nextY - plane.y;
+  const dist = Math.hypot(dx, dy);
+  if (dist <= maxStep || dist === 0) {
+    plane.x = nextX;
+    plane.y = nextY;
+    return;
+  }
+  plane.x += (dx / dist) * maxStep;
+  plane.y += (dy / dist) * maxStep;
 }
 
 export function HeroSlideshow({ slides = DEFAULT_HERO_SLIDES }: { slides?: readonly HeroSlide[] }) {
@@ -150,10 +173,12 @@ export function HeroSlideshow({ slides = DEFAULT_HERO_SLIDES }: { slides?: reado
     const mobileQuery = window.matchMedia("(max-width: 767px)");
     let lastTick = performance.now();
     let motionCleared = false;
+    let followBlend = 0;
 
     const clearMotion = () => {
       if (motionCleared) return;
       motionCleared = true;
+      followBlend = 0;
       planesRef.current.bg = { x: 0, y: 0 };
       planesRef.current.optic = { x: 0, y: 0 };
       if (bgPlaneRef.current) bgPlaneRef.current.style.transform = "";
@@ -172,22 +197,29 @@ export function HeroSlideshow({ slides = DEFAULT_HERO_SLIDES }: { slides?: reado
       motionCleared = false;
 
       const pointer = pointerRef.current;
-      const following = pointer.active && now - pointer.lastMove <= POINTER_HOLD_MS;
+      const wantsFollow = pointer.active && now - pointer.lastMove <= POINTER_HOLD_MS;
+      followBlend = wantsFollow
+        ? Math.min(1, followBlend + dt / FOLLOW_IN_MS)
+        : Math.max(0, followBlend - dt / FOLLOW_OUT_MS);
+      const follow = smoothstep(followBlend);
       const driftX = Math.sin(now / 4200) * 0.42 + Math.sin(now / 7100) * 0.18;
       const driftY = Math.cos(now / 5100) * 0.34 + Math.sin(now / 6300) * 0.16;
-      const hold = pausedRef.current && !following;
-      const targetBgX = hold ? planesRef.current.bg.x : following ? -pointer.x * 8 : -driftX * 8;
-      const targetBgY = hold ? planesRef.current.bg.y : following ? -pointer.y * 8 : -driftY * 8;
-      const targetOpticX = hold ? planesRef.current.optic.x : following ? pointer.x * 18 : driftX * 18;
-      const targetOpticY = hold ? planesRef.current.optic.y : following ? pointer.y * 18 : driftY * 18;
-      // Follow quickly; when the pointer stops, ease back into the drift over about 500ms.
-      const ease = 1 - Math.exp(-dt / (following ? 120 : 170));
+      const hold = pausedRef.current && followBlend === 0;
+      const driftBgX = -driftX * 8;
+      const driftBgY = -driftY * 8;
+      const driftOpticX = driftX * 18;
+      const driftOpticY = driftY * 18;
+      const targetBgX = hold ? planesRef.current.bg.x : driftBgX + (-pointer.x * 8 - driftBgX) * follow;
+      const targetBgY = hold ? planesRef.current.bg.y : driftBgY + (-pointer.y * 8 - driftBgY) * follow;
+      const targetOpticX = hold ? planesRef.current.optic.x : driftOpticX + (pointer.x * 18 - driftOpticX) * follow;
+      const targetOpticY = hold ? planesRef.current.optic.y : driftOpticY + (pointer.y * 18 - driftOpticY) * follow;
+      // Ramp follow in from the current drift, then ease back out without resetting.
+      const tau = 170 - 50 * follow;
+      const ease = 1 - Math.exp(-dt / tau);
 
       const planes = planesRef.current;
-      planes.bg.x = lerp(planes.bg.x, targetBgX, ease);
-      planes.bg.y = lerp(planes.bg.y, targetBgY, ease);
-      planes.optic.x = lerp(planes.optic.x, targetOpticX, ease);
-      planes.optic.y = lerp(planes.optic.y, targetOpticY, ease);
+      stepPlane(planes.bg, targetBgX, targetBgY, ease, MAX_PLANE_STEP_PX);
+      stepPlane(planes.optic, targetOpticX, targetOpticY, ease, MAX_PLANE_STEP_PX);
       writePlaneTransform(bgPlaneRef.current, planes.bg);
       writePlaneTransform(opticPlaneRef.current, planes.optic);
     };
@@ -198,12 +230,14 @@ export function HeroSlideshow({ slides = DEFAULT_HERO_SLIDES }: { slides?: reado
 
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     root.addEventListener("pointerleave", onPointerLeave);
+    document.documentElement.addEventListener("mouseleave", onPointerLeave);
     rafRef.current = window.requestAnimationFrame(tick);
 
     return () => {
       observer.disconnect();
       window.removeEventListener("pointermove", onPointerMove);
       root.removeEventListener("pointerleave", onPointerLeave);
+      document.documentElement.removeEventListener("mouseleave", onPointerLeave);
       window.cancelAnimationFrame(rafRef.current);
     };
   }, []);
