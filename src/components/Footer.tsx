@@ -11,6 +11,7 @@ import {
   SIBLING_STORES,
   SOCIAL_LINKS,
   STORE_ADDRESS,
+  STORE_HOURS,
   type SocialNetwork,
 } from "@/lib/site-config";
 
@@ -95,7 +96,7 @@ export async function Footer() {
             </p>
             <p className="mt-3 max-w-sm text-base leading-[26px] text-bone/90">
               The Premier Enthusiast Store. High-end firearms, optics, onsite
-              gunsmithing, and FFL transfers at 2504 Auburn Way N.
+              gunsmithing, and FFL transfers.
             </p>
             {ratingLabel ? <p className="mt-4 font-mono text-[15px] leading-[22px]">{ratingLabel}</p> : null}
           </div>
@@ -108,10 +109,28 @@ export async function Footer() {
                 <a className="w-fit hover:text-white" href={`tel:${contact.phoneTel}`}>
                   {contact.phoneDisplay}
                 </a>
-                <a className="w-fit break-all hover:text-white" href={`mailto:${contact.emailDisplay}`}>
-                  {contact.emailDisplay}
+                <a className="w-fit break-words hover:text-white" href={`mailto:${contact.emailDisplay}`}>
+                  {contact.emailDisplay.includes("@") ? (
+                    <>
+                      {contact.emailDisplay.split("@")[0]}@
+                      <wbr />
+                      {contact.emailDisplay.split("@")[1]}
+                    </>
+                  ) : (
+                    contact.emailDisplay
+                  )}
                 </a>
-                <p className="py-1 text-[15px] leading-[22px]">{contact.hoursDisplay}</p>
+                {contact.hoursOverridden ? (
+                  <p className="py-1 text-[15px] leading-[22px]">{contact.hoursDisplay}</p>
+                ) : (
+                  <>
+                    <p className="footer-hours py-1 text-[15px] leading-[22px] md:hidden">
+                      <span className="block">Mon–Sat 10 AM–6 PM</span>
+                      <span className="block">{STORE_HOURS.sunday}</span>
+                    </p>
+                    <p className="hidden py-1 text-[15px] leading-[22px] md:block">{contact.hoursDisplay}</p>
+                  </>
+                )}
                 <a
                   className="w-fit underline underline-offset-4 hover:text-white"
                   href={DIRECTIONS_URL}
@@ -141,7 +160,7 @@ export async function Footer() {
 
       <div className="footer-legal container-pad flex flex-col gap-2 border-t border-hairline py-3 text-[13px] leading-[18px] text-[#C5C9CE] sm:flex-row sm:items-center sm:justify-between sm:gap-4">
         <p>© 2027 Rainier Arms, LLC</p>
-        <div className="flex flex-wrap items-center gap-2 sm:gap-4">
+        <div className="footer-legal-actions flex flex-wrap items-center gap-2 sm:gap-4">
           <a className="tap-link hover:text-white" href={ONLINE_STORE_URL}>
             Shop Online at RainierArms.com
           </a>
