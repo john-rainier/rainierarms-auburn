@@ -71,6 +71,16 @@ a {
   text-decoration: none;
 }
 
+a.btn-primary,
+.btn-primary {
+  color: #ffffff;
+}
+
+a.btn-primary:hover,
+.btn-primary:hover {
+  color: #ffffff;
+}
+
 a.underline {
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -519,6 +529,51 @@ img:not([data-nimg]) {
 .footer-visit a:hover,
 .footer-visit a:focus-visible {
   color: white;
+}
+
+@media (max-width: 767px) {
+  .footer-camo > .container-pad {
+    padding-top: 1.35rem;
+    padding-bottom: 1.15rem;
+    row-gap: 0.85rem;
+  }
+
+  .footer-site .footer-nav,
+  .footer-site .footer-visit {
+    margin-top: 0.35rem;
+  }
+
+  .footer-nav a,
+  .footer-visit a {
+    min-height: 38px;
+    min-width: 32px;
+  }
+
+  .footer-visit p {
+    padding-block: 0.15rem;
+  }
+
+  .footer-legal {
+    gap: 0.35rem;
+    padding-block: 0.5rem;
+  }
+
+  .footer-legal .tap-link {
+    display: inline-flex;
+    min-height: 36px;
+    min-width: 32px;
+    padding-block: 4px;
+    margin-block: -4px;
+    box-sizing: content-box;
+  }
+
+  .footer-social a {
+    width: 36px;
+    height: 36px;
+    padding: 4px;
+    margin: -4px;
+    box-sizing: content-box;
+  }
 }
 
 .reviews-carousel {
