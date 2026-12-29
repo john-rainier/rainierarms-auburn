@@ -559,13 +559,20 @@ img:not([data-nimg]) {
   }
 
   .footer-legal .tap-link {
+    display: inline-flex;
     min-height: 36px;
     min-width: 32px;
+    padding-block: 4px;
+    margin-block: -4px;
+    box-sizing: content-box;
   }
 
   .footer-social a {
     width: 36px;
     height: 36px;
+    padding: 4px;
+    margin: -4px;
+    box-sizing: content-box;
   }
 }
 
