@@ -71,6 +71,16 @@ a {
   text-decoration: none;
 }
 
+a.btn-primary,
+.btn-primary {
+  color: #ffffff;
+}
+
+a.btn-primary:hover,
+.btn-primary:hover {
+  color: #ffffff;
+}
+
 a.underline {
   text-decoration: underline;
   text-underline-offset: 3px;
