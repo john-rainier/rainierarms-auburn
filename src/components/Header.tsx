@@ -181,7 +181,7 @@ export function Header({
             <p className="mb-2 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-steel">
               {hoursDisplay}
             </p>
-            <a className="btn btn-primary w-full" href={`tel:${phoneTel}`} onClick={() => setOpen(false)}>
+            <a className="btn btn-primary w-full md:hidden" href={`tel:${phoneTel}`} onClick={() => setOpen(false)}>
               Call Storefront
             </a>
             <a
