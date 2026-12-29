@@ -97,7 +97,7 @@ export default async function ShowroomPage() {
       <section className="container-pad grid gap-12 py-16 lg:grid-cols-2">
         <article>
           <h2 className="display text-[clamp(1.8rem,3vw,2.8rem)]">Shop Online, Visit the Store</h2>
-          <p className="mt-4 max-w-2xl text-base leading-8 text-bone/80">
+          <p className="mt-4 max-w-2xl text-base leading-[26px] text-bone/80">
             National catalog shopping and checkout stay on RainierArms.com. Use the Auburn showroom
             when you want to see product in person.
           </p>

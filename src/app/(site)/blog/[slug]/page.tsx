@@ -101,7 +101,7 @@ export default async function BlogPostPage({ params }: Props) {
                 <Link
                   key={item.slug}
                   href={`/blog/${item.slug}/`}
-                  className="flex min-h-11 items-center text-sm leading-6 hover:text-white"
+                  className="flex min-h-11 items-center text-base leading-[26px] hover:text-white"
                 >
                   {item.title}
                 </Link>
@@ -119,7 +119,7 @@ export default async function BlogPostPage({ params }: Props) {
               <h2 className="display mt-3 text-[clamp(1.8rem,3vw,2.8rem)]">
                 Visit Rainier Arms HQ
               </h2>
-              <p className="mt-4 max-w-xl text-base leading-8 text-bone/80">
+              <p className="mt-4 max-w-xl text-base leading-[26px] text-bone/80">
                 Rainier Arms Auburn at 2504 Auburn Way N handles the showroom, gunsmithing, FFL
                 transfers, and local pickup questions. Call{" "}
                 <a className="tap-link underline underline-offset-4" href="tel:+12532182999">

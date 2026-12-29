@@ -83,7 +83,7 @@ export function GunsmithingPricing({ usedSrcs = [] }: { usedSrcs?: string[] }) {
       <div className="container-pad pt-16 pb-8">
         <p className="kicker">Fixed Price Bench Work</p>
         <h2 className="display mt-3 text-[clamp(1.8rem,3vw,2.8rem)]">Gunsmithing price groups</h2>
-        <p className="mt-4 max-w-2xl text-base leading-8 text-bone/80">
+        <p className="mt-4 max-w-2xl text-base leading-[26px] text-bone/80">
           Four Auburn categories cover the published list. Open a group for the exact prices.
         </p>
       </div>
@@ -113,16 +113,16 @@ export function GunsmithingPricing({ usedSrcs = [] }: { usedSrcs?: string[] }) {
               />
               <div className="relative z-10 flex min-h-[280px] flex-col justify-end p-5 md:min-h-[360px] md:p-7">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <p className="font-mono text-[0.68rem] tracking-[0.16em] text-bone uppercase">
+                  <p className="font-mono text-[13px] leading-[18px] tracking-[0.16em] text-bone uppercase">
                     {category.number} / {category.eyebrow}
                   </p>
-                  <p className="border border-hairline bg-graphite/70 px-2.5 py-1 font-mono text-[0.68rem] tracking-[0.12em] text-display uppercase">
+                  <p className="border border-hairline bg-graphite/70 px-2.5 py-1 font-mono text-[13px] leading-[18px] tracking-[0.12em] text-display uppercase">
                     {category.startingAt}
                   </p>
                 </div>
                 <h3 className="display mt-3 text-[clamp(1.7rem,4vw,2.6rem)]">{category.title}</h3>
-                <p className="mt-3 max-w-md text-sm leading-6 text-bone/90">{category.summary}</p>
-                <p className="mt-3 font-mono text-[0.68rem] tracking-[0.12em] text-bone/80 uppercase">
+                <p className="mt-3 max-w-md text-base leading-[26px] text-bone/90">{category.summary}</p>
+                <p className="mt-3 font-mono text-[13px] leading-[18px] tracking-[0.12em] text-bone/80 uppercase">
                   {category.detail}
                 </p>
               </div>

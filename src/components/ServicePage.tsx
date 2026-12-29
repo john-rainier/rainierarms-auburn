@@ -98,7 +98,7 @@ export async function ServicePage({
           {sections.map((section) => (
             <article key={section.heading}>
               <h2 className="display text-[clamp(1.8rem,3vw,2.8rem)]">{section.heading}</h2>
-              <div className="mt-4 max-w-2xl text-base leading-8 text-bone/80">{section.copy}</div>
+              <div className="mt-4 max-w-2xl text-base leading-[26px] text-bone/80">{section.copy}</div>
             </article>
           ))}
           <a className="btn btn-primary md:hidden" href={`tel:${contact.phoneTel}`}>

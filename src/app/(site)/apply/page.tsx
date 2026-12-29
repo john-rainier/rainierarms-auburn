@@ -37,7 +37,7 @@ export default function ApplyPage() {
       <section id="application" className="container-pad grid scroll-mt-24 gap-12 py-16 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
           <h2 className="display text-4xl">Application</h2>
-          <p className="mt-4 max-w-md text-base leading-8 text-bone/80">
+          <p className="mt-4 max-w-md text-base leading-[26px] text-bone/80">
             Tell us who you are, when you can work, and attach a resume. Applications go to {APPLY_TO_EMAIL}.
           </p>
         </div>

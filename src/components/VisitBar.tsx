@@ -11,17 +11,17 @@ export async function VisitBar() {
       <div className="container-pad grid grid-cols-2 items-center gap-x-4 gap-y-3 py-4 md:min-h-[103px] md:grid-cols-4 md:gap-6 md:py-3">
         <div className="min-w-0">
           <p className="kicker">Address</p>
-          <p className="mt-1 text-sm leading-5">{STORE_ADDRESS.full}</p>
+          <p className="mt-1 text-base leading-[26px]">{STORE_ADDRESS.full}</p>
         </div>
         <div className="min-w-0">
           <p className="kicker">Phone</p>
-          <a className="tap-link mt-1 text-sm hover:text-white" href={`tel:${contact.phoneTel}`}>
+          <a className="tap-link mt-1 text-base leading-[26px] hover:text-white" href={`tel:${contact.phoneTel}`}>
             {contact.phoneDisplay}
           </a>
         </div>
         <div className="col-span-2 min-w-0 md:col-span-1">
           <p className="kicker">Hours</p>
-          <p className="mt-1 font-mono text-[0.68rem] uppercase leading-5 tracking-[0.08em]">
+          <p className="mt-1 font-mono text-[13px] uppercase leading-[18px] tracking-[0.08em]">
             <span className="block">{hoursPrimary}</span>
             {hoursSunday ? <span className="block">{hoursSunday}</span> : null}
           </p>

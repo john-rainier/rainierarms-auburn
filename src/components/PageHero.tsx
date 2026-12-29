@@ -55,7 +55,7 @@ export async function PageHero({
         <h1 className="display mt-3 max-w-5xl text-[clamp(2.05rem,9vw,5.4rem)] lg:mt-4">
           {title}
         </h1>
-        <p className="mt-4 max-w-2xl text-base leading-7 text-bone/85 lg:mt-5">{body}</p>
+        <p className="mt-4 max-w-2xl text-base leading-[26px] text-bone/85 lg:mt-5">{body}</p>
         <div className="mt-5 flex flex-col gap-2 sm:mt-6 sm:flex-row sm:flex-wrap sm:gap-3">
           <a
             className={`btn btn-primary w-full sm:w-auto${primary.label === "Call Storefront" ? " md:hidden" : ""}`}

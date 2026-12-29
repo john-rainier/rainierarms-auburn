@@ -48,7 +48,7 @@ export default async function FaqPage() {
         </div>
         <div>
           <h2 className="display mb-6 text-[clamp(1.8rem,3vw,2.8rem)]">Buying a Firearm in Washington</h2>
-          <p className="mb-6 max-w-2xl text-base leading-8 text-bone/80">
+          <p className="mb-6 max-w-2xl text-base leading-[26px] text-bone/80">
             Washington currently requires safety-training proof, a background check, and a
             ten-business-day wait before a dealer may deliver a firearm, unless an exception
             applies.{" "}
@@ -64,7 +64,7 @@ export default async function FaqPage() {
         </div>
         <div>
           <h2 className="display mb-6 text-[clamp(1.8rem,3vw,2.8rem)]">Suppressors</h2>
-          <p className="max-w-2xl text-base leading-8 text-bone/80">
+          <p className="max-w-2xl text-base leading-[26px] text-bone/80">
             Call Auburn HQ to confirm current suppressor and NFA transfer steps.
             Auburn NFA transfers are $105 total: $80 NFA transfer fee + $25 SilencerShop Kiosk fee.
             SilencerShop charges dealers $25 per suppressor application, and the customer pays that kiosk fee.

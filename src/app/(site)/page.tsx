@@ -86,7 +86,7 @@ export default async function HomePage() {
           <span className="hero-accent" aria-hidden="true" />
           <div className="mt-3 flex flex-wrap items-center gap-3 sm:mt-4">
             <StoreStatusBadge />
-            <p className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-bone/90">
+            <p className="font-mono text-[13px] leading-[18px] uppercase tracking-[0.14em] text-bone/90">
               {reviews.rating.toFixed(1)} · {reviews.reviewCount.toLocaleString("en-US")}
               {reviews.live ? "" : "+"} Google Reviews
             </p>
@@ -95,7 +95,7 @@ export default async function HomePage() {
           <h1 className="display mt-2 max-w-3xl text-[clamp(2.05rem,9.4vw,2.55rem)] leading-[0.9] sm:mt-5 sm:text-[clamp(2.8rem,6.4vw,5.6rem)]">
             {hero.headline}
           </h1>
-          <p className="mt-3 max-w-xl text-[0.95rem] leading-6 text-bone/90 sm:mt-6 sm:text-lg sm:leading-8">
+          <p className="mt-3 max-w-xl text-base leading-[26px] text-bone/90 sm:mt-6 sm:text-lg sm:leading-8">
             {hero.subheadline}
           </p>
           <div className="pointer-events-auto mt-4 flex flex-col gap-2.5 sm:mt-8 sm:flex-row sm:flex-wrap sm:gap-3">
@@ -188,7 +188,7 @@ export default async function HomePage() {
               Featured Brands
             </Link>
           </div>
-          <p className="mt-5 max-w-2xl text-base leading-8 text-bone/80">
+          <p className="mt-5 max-w-2xl text-base leading-[26px] text-bone/80">
             Call Auburn HQ to confirm which high-end firearm and optics brands are on the Washington
             Headquarters floor today. Brand collections and checkout stay on RainierArms.com.
           </p>
@@ -197,7 +197,7 @@ export default async function HomePage() {
               (brand) => (
                 <li
                   key={brand}
-                  className="flex min-h-11 items-center border-b border-hairline font-mono text-[0.72rem] uppercase tracking-[0.14em] text-bone"
+                  className="flex min-h-11 items-center border-b border-hairline font-mono text-[13px] leading-[18px] uppercase tracking-[0.14em] text-bone"
                 >
                   {brand}
                 </li>
@@ -230,7 +230,7 @@ export default async function HomePage() {
           <h2 className="display mt-3 max-w-4xl text-[clamp(2rem,5vw,3.6rem)] lg:text-[clamp(2.6rem,4.6vw,4.25rem)]">
             Serving South King County & the South Sound
           </h2>
-          <p className="mt-5 max-w-2xl text-base leading-8 text-bone/80">
+          <p className="mt-5 max-w-2xl text-base leading-[26px] text-bone/80">
             Enthusiasts drive in from Kent, Federal Way, Tacoma, Puyallup, and across South King
             County for the headquarters showroom, transfers, and onsite gunsmithing.
           </p>
@@ -238,7 +238,7 @@ export default async function HomePage() {
             {DRIVE_TIMES.map((item) => (
               <li
                 key={item}
-                className="border border-hairline bg-graphite px-4 py-4 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-bone"
+                className="border border-hairline bg-graphite px-4 py-4 font-mono text-[13px] leading-[18px] uppercase tracking-[0.14em] text-bone"
               >
                 {item}
               </li>
@@ -248,7 +248,7 @@ export default async function HomePage() {
             {STORE_METRO_CITIES.map((city) => (
               <li
                 key={city}
-                className="flex min-h-11 items-center border-b border-hairline font-mono text-[0.72rem] uppercase tracking-[0.14em] text-bone"
+                className="flex min-h-11 items-center border-b border-hairline font-mono text-[13px] leading-[18px] uppercase tracking-[0.14em] text-bone"
               >
                 {city}
               </li>
@@ -305,7 +305,7 @@ export default async function HomePage() {
             <h2 className="display mt-3 text-[clamp(2rem,4vw,3.4rem)] lg:text-[clamp(2.6rem,4.6vw,4.25rem)]">
               Visit Rainier Arms HQ
             </h2>
-            <p className="mt-4 max-w-xl text-base leading-8 text-bone/80">
+            <p className="mt-4 max-w-xl text-base leading-[26px] text-bone/80">
               2504 Auburn Way N, Auburn, WA 98002. Call {contact.phoneDisplay} or get directions
               before you drive in from Kent, Federal Way, Tacoma, or Puyallup.
             </p>

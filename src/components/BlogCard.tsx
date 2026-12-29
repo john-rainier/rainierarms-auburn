@@ -50,14 +50,14 @@ export function BlogCard({
         <p className="kicker">
           {eyebrow} · {minutes} MIN READ
         </p>
-        <p className="mt-2 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-steel">
+        <p className="mt-2 font-mono text-[13px] leading-[18px] uppercase tracking-[0.14em] text-steel">
           {formatPostDate(date)}
         </p>
         <Heading className="display mt-3 text-[clamp(1.45rem,6.4vw,1.85rem)] leading-[0.95]">
           {title}
         </Heading>
-        <p className="mt-3 text-sm leading-6 text-bone/70">{excerpt}</p>
-        <p className="mt-4 font-mono text-[0.72rem] uppercase tracking-[0.16em] text-bone">
+        <p className="mt-3 text-base leading-[26px] text-bone/70">{excerpt}</p>
+        <p className="mt-4 font-mono text-[13px] leading-[18px] uppercase tracking-[0.16em] text-bone">
           Read Article →
         </p>
       </div>
