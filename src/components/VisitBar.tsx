@@ -1,10 +1,21 @@
 import { getStoreContact } from "@/lib/cms";
 import { DIRECTIONS_URL, STORE_ADDRESS, STORE_HOURS } from "@/lib/site-config";
 
-export async function VisitBar() {
+export async function VisitBar({ compact = false }: { compact?: boolean }) {
   const contact = await getStoreContact();
   const hoursPrimary = contact.hoursOverridden ? contact.hoursDisplay : STORE_HOURS.bar;
   const hoursSunday = contact.hoursOverridden ? null : STORE_HOURS.sunday;
+
+  if (compact) {
+    return (
+      <div className="visit-bar border-y border-hairline bg-charcoal">
+        <p className="container-pad py-3 font-mono text-[13px] uppercase leading-[18px] tracking-[0.08em]">
+          {hoursPrimary}
+          {hoursSunday ? ` · ${hoursSunday}` : ""}
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div className="visit-bar border-y border-hairline bg-charcoal">

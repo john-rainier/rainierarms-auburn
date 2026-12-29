@@ -41,7 +41,7 @@ export const GUNSMITHING_CATEGORY_PREVIEWS: GunsmithCategoryPreview[] = [
     eyebrow: "RIFLE/AR",
     title: "Rifle / AR",
     startingAt: "Starting at $25",
-    detail: "Bolt Head spacing Free · 9 items",
+    detail: "Bolt Headspacing Free · 9 items",
     summary: "Muzzle devices, pinning, and upper or lower service on the Auburn bench.",
     href: "/gunsmithing/pricing/#rifle-ar",
   },
@@ -88,11 +88,11 @@ export const GUNSMITHING_PRICE_GROUPS: GunsmithPriceGroup[] = [
         price: { kind: "range", min: 40, max: 65, display: "$40–$65" },
       },
       {
-        name: "Upper Service (includes GB pinning)",
+        name: "Upper Service (includes gas block pinning)",
         price: { kind: "fixed", amount: 150, display: "$150" },
         addons: [
           {
-            name: "Include Lapping Upper",
+            name: "Add upper lapping",
             price: { kind: "fixed", amount: 25, display: "$25" },
           },
         ],
@@ -116,7 +116,7 @@ export const GUNSMITHING_PRICE_GROUPS: GunsmithPriceGroup[] = [
         price: { kind: "fixed", amount: 75, display: "$75" },
       },
       {
-        name: "Bolt Head spacing",
+        name: "Bolt Headspacing",
         price: { kind: "free", display: "Free" },
       },
       {

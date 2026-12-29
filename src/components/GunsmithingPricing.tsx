@@ -20,8 +20,8 @@ const PREFERRED_PHOTOS: Record<string, CategoryPhoto> = {
     objectPosition: "center center",
   },
   "finishing-engraving": {
-    src: SHOWCASE.holosunDark.src,
-    alt: "Close-up of rifle optics and rail details for finishing work at Rainier Arms Auburn",
+    src: SHOWCASE.twoTonePistol.src,
+    alt: "Two-tone pistol detail for finishing and engraving questions at Rainier Arms Auburn",
     objectPosition: "center 40%",
   },
   other: {

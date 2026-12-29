@@ -8,7 +8,7 @@ type SplitSectionProps = {
   image: string;
   imageAlt: string;
   imageObjectPosition?: string;
-  specs: { label: string; value: string }[];
+  specs?: { label: string; value: string }[];
   reverse?: boolean;
   href?: string;
   cta?: string;
@@ -38,7 +38,7 @@ export function SplitSection({
   return (
     <section className="grid lg:min-h-[70vh] lg:grid-cols-2">
       <div
-        className={`flex min-w-0 flex-col justify-center px-[clamp(1.1rem,4vw,4.5rem)] py-10 lg:py-16 ${panel} ${
+        className={`flex min-w-0 flex-col justify-center px-[clamp(1.1rem,4vw,4.5rem)] py-8 lg:py-16 ${panel} ${
           reverse ? "lg:order-2" : ""
         }`}
       >
@@ -47,9 +47,11 @@ export function SplitSection({
           {title}
         </h2>
         <p className="mt-4 max-w-xl text-base leading-[26px] text-bone/80 lg:mt-5">{body}</p>
-        <div className="mt-6 lg:mt-8">
-          <SpecTable rows={specs} />
-        </div>
+        {specs && specs.length > 0 ? (
+          <div className="mt-6 lg:mt-8">
+            <SpecTable rows={specs} />
+          </div>
+        ) : null}
         {href && cta ? (
           <a className="btn btn-primary mt-6 w-fit lg:mt-8" href={href}>
             {cta}
@@ -57,7 +59,7 @@ export function SplitSection({
         ) : null}
       </div>
       <div
-        className={`relative h-[360px] w-full overflow-hidden lg:h-auto lg:min-h-full ${
+        className={`relative h-[240px] w-full overflow-hidden lg:h-auto lg:min-h-full ${
           reverse ? "lg:order-1" : ""
         }`}
       >

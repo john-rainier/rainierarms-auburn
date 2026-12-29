@@ -61,6 +61,7 @@ export default async function GunsmithingPricingPage() {
             >
               {AUBURN_GUNSMITH_EMAIL}
             </a>
+            .
           </p>
         </div>
       </header>

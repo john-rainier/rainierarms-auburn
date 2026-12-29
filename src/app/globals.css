@@ -1024,6 +1024,51 @@ img:not([data-nimg]) {
   color: var(--bone);
   font-size: 13px;
   line-height: 18px;
+  white-space: nowrap;
+}
+
+.faq-toggle::before {
+  content: "+";
+}
+
+details[open] .faq-toggle::before {
+  content: "−";
+}
+
+@media (max-width: 767px) {
+  .home-blog-row {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-inline: clamp(1.1rem, 4vw, 3.5rem);
+    background: transparent;
+  }
+
+  .home-blog-row > a {
+    flex: 0 0 min(78vw, 18rem);
+    scroll-snap-align: start;
+  }
+
+  .home-blog-row .relative {
+    min-height: 160px;
+  }
+
+  .hero-frame-a {
+    object-position: center 42%;
+  }
+
+  .hero-frame-b {
+    object-position: center 38%;
+  }
+
+  .hero-frame-c {
+    object-position: center 48%;
+  }
+
+  .hero-frame-d {
+    object-position: center 40%;
+  }
 }
 
 .hero-tracker-geo {
@@ -1082,12 +1127,6 @@ img:not([data-nimg]) {
     will-change: auto;
   }
 
-  .hero-frame-a,
-  .hero-frame-b,
-  .hero-frame-c,
-  .hero-frame-d {
-    object-position: center center;
-  }
 
   .hero-tracker {
     right: auto;

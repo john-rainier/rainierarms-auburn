@@ -67,8 +67,8 @@ export default async function ContactPage() {
               Serving Kent, Federal Way, Tacoma & Puyallup
             </h2>
             <p className="mt-4 max-w-xl text-base leading-[26px] text-bone/80">
-              Auburn HQ is the local store for nearby-city visits from Kent, Federal Way,
-              Tacoma, Puyallup, Renton, and South King County. There are no separate city pages.
+              Customers from Kent, Federal Way, Tacoma, Puyallup, Renton, and South King
+              County visit Rainier Arms HQ in Auburn.
             </p>
           </article>
           <article>
@@ -80,7 +80,7 @@ export default async function ContactPage() {
           </article>
           <div className="flex flex-wrap gap-3">
             <a className="btn btn-primary md:hidden" href={`tel:${contact.phoneTel}`}>
-              Call Storefront
+              Call the Store
             </a>
             <span className="hidden md:inline-flex">
               <a

@@ -4,7 +4,6 @@ import { EventsBoard } from "@/components/EventsBoard";
 import { GoogleReviews } from "@/components/GoogleReviews";
 import { HeroSlideshow } from "@/components/HeroSlideshow";
 import { PhotoMosaic } from "@/components/PhotoMosaic";
-import { SpecTable } from "@/components/SpecTable";
 import { SplitSection } from "@/components/SplitSection";
 import { StoreStatusBadge } from "@/components/StoreStatusBadge";
 import { VisitBar } from "@/components/VisitBar";
@@ -24,7 +23,6 @@ import { DEFAULT_HERO_SLIDES } from "@/lib/hero-slides";
 import { SHOWCASE } from "@/lib/showcase";
 import {
   DIRECTIONS_URL,
-  STORE_ADDRESS,
   STORE_METRO_CITIES,
   NFA_FEE_BREAKDOWN,
   TRANSFER_FEE_DEFAULT,
@@ -86,21 +84,21 @@ export default async function HomePage() {
           <span className="hero-accent" aria-hidden="true" />
           <div className="mt-3 flex flex-wrap items-center gap-3 sm:mt-4">
             <StoreStatusBadge />
-            <p className="font-mono text-[13px] leading-[18px] uppercase tracking-[0.14em] text-bone/90">
-              {reviews.rating.toFixed(1)} · {reviews.reviewCount.toLocaleString("en-US")}
-              {reviews.live ? "" : "+"} Google Reviews
-            </p>
           </div>
-          <p className="kicker kicker-hero mt-3 sm:mt-4">{hero.eyebrow}</p>
+          <p className="kicker kicker-hero mt-3 hidden sm:mt-4 sm:block">{hero.eyebrow}</p>
           <h1 className="display mt-2 max-w-3xl text-[clamp(2.05rem,9.4vw,2.55rem)] leading-[0.9] sm:mt-5 sm:text-[clamp(2.8rem,6.4vw,5.6rem)]">
             {hero.headline}
           </h1>
           <p className="mt-3 max-w-xl text-base leading-[26px] text-bone/90 sm:mt-6 sm:text-lg sm:leading-8">
             {hero.subheadline}
           </p>
-          <div className="pointer-events-auto mt-4 flex flex-col gap-2.5 sm:mt-8 sm:flex-row sm:flex-wrap sm:gap-3">
-            <a className="btn btn-primary w-full sm:w-auto md:hidden" href={`tel:${contact.phoneTel}`}>
-              Call Storefront
+          <p className="mt-3 font-mono text-[13px] leading-[18px] uppercase tracking-[0.14em] text-bone/90">
+            {reviews.rating.toFixed(1)} · {reviews.reviewCount.toLocaleString("en-US")}
+            {reviews.live ? "" : "+"} Google Reviews
+          </p>
+          <div className="pointer-events-auto mt-4 grid grid-cols-2 gap-2.5 sm:mt-8 sm:flex sm:flex-row sm:flex-wrap sm:gap-3">
+            <a className="btn btn-primary w-full whitespace-nowrap px-2 sm:w-auto sm:px-5 md:hidden" href={`tel:${contact.phoneTel}`}>
+              Call the Store
             </a>
             <span className="hidden md:inline-flex">
               <a
@@ -110,14 +108,14 @@ export default async function HomePage() {
                 {contact.phoneDisplay}
               </a>
             </span>
-            <a className="btn btn-ghost w-full sm:w-auto" href={DIRECTIONS_URL} target="_blank" rel="noreferrer">
+            <a className="btn btn-primary w-full whitespace-nowrap px-2 sm:w-auto sm:px-5" href={DIRECTIONS_URL} target="_blank" rel="noreferrer">
               Get Directions
             </a>
           </div>
         </div>
       </section>
 
-      <VisitBar />
+      <VisitBar compact />
 
       {featuredEvents.length > 0 ? (
         <EventsBoard events={featuredEvents} kicker="Happening in Auburn" title="Events & specials" />
@@ -132,41 +130,33 @@ export default async function HomePage() {
         imageObjectPosition={showroomPhoto.objectPosition ?? "center center"}
         href="/showroom/"
         cta="Tour the Showroom"
-        specs={[
-          { label: "Founded", value: "Washington, 2005" },
-          { label: "Focus", value: "High-end firearms, optics, and gear" },
-          { label: "Role", value: "Washington Headquarters · Est. 2005" },
-        ]}
       />
+
+      <GoogleReviews />
 
       <SplitSection
         reverse
         tone="charcoal"
         kicker="02  /  Onsite Gunsmithing"
         title="Onsite Gunsmithing"
-        body="Onsite gunsmithing is part of the Auburn headquarters store. Review the published price list, then call before drop-off so the bench can confirm the work and timing."
+        body="Onsite gunsmithing is part of Rainier Arms HQ in Auburn. Review the published price list, then call before drop-off so the bench can confirm the work and timing."
         image={gunsmithingPhoto.src}
         imageAlt={gunsmithingPhoto.alt}
         imageObjectPosition={gunsmithingPhoto.objectPosition}
         href="/gunsmithing/pricing/"
         cta="View gunsmithing prices"
-        specs={[
-          { label: "Onsite", value: "Gunsmithing available at Auburn HQ" },
-          { label: "Pricing", value: "Published list on the pricing page" },
-          { label: "Drop-off", value: "Call before drop-off" },
-        ]}
       />
 
       <SplitSection
         tone="peak"
-        kicker="03  /  Transfers & Pickup"
-        title="Purchased a gun online? Start the transfer at Rainier Arms."
+        kicker="03  /  FFL Transfers"
+        title="FFL Transfers"
         body="Notify the seller you would like the firearm shipped to Rainier Arms. They will request Rainier Arms' Federal Firearms License (FFL). If they do not have it on file, we will provide a copy for you."
         image={fflPhoto.src}
         imageAlt={fflPhoto.alt}
         imageObjectPosition={fflPhoto.objectPosition}
         href="/ffl-transfers/"
-        cta="FFL Transfers"
+        cta="Start an FFL transfer"
         specs={[
           { label: "Transfers", value: "Accepted from other dealers" },
           ...(contact.transferFeeDisplay === TRANSFER_FEE_DEFAULT
@@ -216,47 +206,22 @@ export default async function HomePage() {
         imageAlt={suppressorsPhoto.alt}
         imageObjectPosition={suppressorsPhoto.objectPosition}
         href="/suppressors/"
-        cta="Suppressors & NFA"
-        specs={[
-          { label: "Ask first", value: contact.phoneDisplay },
-          { label: "NFA total", value: NFA_FEE_BREAKDOWN },
-          { label: "Washington", value: "Lawful use depends on federal registration" },
-        ]}
+        cta="Ask about suppressors"
+        specs={[{ label: "NFA total", value: NFA_FEE_BREAKDOWN }]}
       />
 
       <section className="border-y border-hairline bg-peak">
         <div className="container-pad py-14">
-          <p className="kicker">Est. 2005 · Auburn Headquarters</p>
+          <p className="kicker">Auburn, WA</p>
           <h2 className="display mt-3 max-w-4xl text-[clamp(2rem,5vw,3.6rem)] lg:text-[clamp(2.6rem,4.6vw,4.25rem)]">
             Serving South King County & the South Sound
           </h2>
           <p className="mt-5 max-w-2xl text-base leading-[26px] text-bone/80">
-            Enthusiasts drive in from Kent, Federal Way, Tacoma, Puyallup, and across South King
-            County for the headquarters showroom, transfers, and onsite gunsmithing.
+            {DRIVE_TIMES.join(" · ")}
           </p>
-          <ul className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4">
-            {DRIVE_TIMES.map((item) => (
-              <li
-                key={item}
-                className="border border-hairline bg-graphite px-4 py-4 font-mono text-[13px] leading-[18px] uppercase tracking-[0.14em] text-bone"
-              >
-                {item}
-              </li>
-            ))}
-          </ul>
-          <ul className="mt-8 grid grid-cols-2 gap-x-8 border-t border-hairline">
-            {STORE_METRO_CITIES.map((city) => (
-              <li
-                key={city}
-                className="flex min-h-11 items-center border-b border-hairline font-mono text-[13px] leading-[18px] uppercase tracking-[0.14em] text-bone"
-              >
-                {city}
-              </li>
-            ))}
-          </ul>
-          <Link href="/contact/" className="btn btn-ghost mt-8 w-fit">
-            Hours & Directions
-          </Link>
+          <p className="mt-3 max-w-3xl text-base leading-[26px] text-bone/80">
+            {STORE_METRO_CITIES.join(" · ")}
+          </p>
         </div>
       </section>
 
@@ -265,8 +230,6 @@ export default async function HomePage() {
         title="Custom builds, optics, and precision gear"
         images={resolveGallery(photos)}
       />
-
-      <GoogleReviews />
 
       <section className="border-t border-hairline bg-charcoal">
         <div className="container-pad py-12 md:py-16">
@@ -282,7 +245,7 @@ export default async function HomePage() {
             </Link>
           </div>
         </div>
-        <div className="grid gap-px bg-hairline md:grid-cols-3">
+        <div className="home-blog-row grid gap-px bg-hairline md:grid-cols-3">
           {latestPosts.map((post) => (
             <BlogCard
               key={post.slug}
@@ -305,13 +268,9 @@ export default async function HomePage() {
             <h2 className="display mt-3 text-[clamp(2rem,4vw,3.4rem)] lg:text-[clamp(2.6rem,4.6vw,4.25rem)]">
               Visit Rainier Arms HQ
             </h2>
-            <p className="mt-4 max-w-xl text-base leading-[26px] text-bone/80">
-              2504 Auburn Way N, Auburn, WA 98002. Call {contact.phoneDisplay} or get directions
-              before you drive in from Kent, Federal Way, Tacoma, or Puyallup.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <a className="btn btn-primary md:hidden" href={`tel:${contact.phoneTel}`}>
-                Call Storefront
+            <div className="mt-6 grid grid-cols-2 gap-3">
+              <a className="btn btn-primary w-full md:hidden" href={`tel:${contact.phoneTel}`}>
+                Call the Store
               </a>
               <span className="hidden md:inline-flex">
                 <a
@@ -321,19 +280,11 @@ export default async function HomePage() {
                   {contact.phoneDisplay}
                 </a>
               </span>
-              <a className="btn btn-ghost" href={DIRECTIONS_URL} target="_blank" rel="noreferrer">
-                Get Directions
+              <a className="btn btn-ghost w-full" href="/contact/">
+                Hours & Directions
               </a>
             </div>
           </div>
-          <SpecTable
-            rows={[
-              { label: "Address", value: STORE_ADDRESS.full },
-              { label: "Phone", value: contact.phoneDisplay },
-              { label: "Hours", value: contact.hoursDisplay },
-              { label: "Email", value: contact.emailDisplay },
-            ]}
-          />
         </div>
       </section>
     </>
