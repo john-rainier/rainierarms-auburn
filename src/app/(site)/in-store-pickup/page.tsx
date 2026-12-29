@@ -50,7 +50,7 @@ export default async function InStorePickupPage() {
                 target="_blank"
                 rel="noreferrer"
               >
-                Place an order on RainierArms.com
+                Order on RainierArms.com
               </a>
             </>
           ),
