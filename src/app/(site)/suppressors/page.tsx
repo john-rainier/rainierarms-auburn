@@ -3,8 +3,13 @@ import { getFeaturedPhotoMap, getStoreContact, resolvePhoto } from "@/lib/cms";
 import { SUPPRESSOR_FAQS } from "@/lib/faqs";
 import { pageMetadata } from "@/lib/metadata";
 import { SHOWCASE } from "@/lib/showcase";
-import { NFA_CATALOG_URL, NFA_FEE_BREAKDOWN, NFA_FEE_PROSE, TRANSFER_FEES } from "@/lib/site-config";
-
+import {
+  NFA_CATALOG_URL,
+  NFA_FEE_BREAKDOWN,
+  NFA_FEE_PROSE,
+  SUPPRESSORS_CATALOG_URL,
+  TRANSFER_FEES,
+} from "@/lib/site-config";
 
 export const metadata = pageMetadata({
   title: "Suppressors in Auburn, WA | Rainier Arms HQ",
@@ -59,11 +64,31 @@ export default async function SuppressorsPage() {
           heading: "Talk With the Auburn Counter",
           copy: (
             <>
-              <a className="underline underline-offset-4" href={NFA_CATALOG_URL}>
-                Browse NFA products online
-              </a>
-              . Not every listed NFA item can be transferred to a Washington resident. Confirm with
-              the Auburn counter first.
+              <p>
+                <a className="underline underline-offset-4" href={NFA_CATALOG_URL}>
+                  Browse NFA products online
+                </a>
+                . Not every listed NFA item can be transferred to a Washington resident. Confirm with
+                the Auburn counter first.
+              </p>
+              <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <a
+                  className="btn btn-primary w-full sm:w-fit"
+                  href={SUPPRESSORS_CATALOG_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Shop Suppressors
+                </a>
+                <a
+                  className="btn btn-ghost w-full sm:w-fit"
+                  href={NFA_CATALOG_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Browse NFA Catalog
+                </a>
+              </div>
             </>
           ),
         },

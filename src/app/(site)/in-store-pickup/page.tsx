@@ -37,7 +37,23 @@ export default async function InStorePickupPage() {
       sections={[
         {
           heading: "Pick Up a RainierArms.com Order in Auburn",
-          copy: `Place the order on RainierArms.com, then call ${contact.phoneDisplay} to confirm whether that order can be picked up at 2504 Auburn Way N. Eligibility, ID, and hold time should be confirmed by phone.`,
+          copy: (
+            <>
+              <p>
+                Place the order on RainierArms.com, then call {contact.phoneDisplay} to confirm
+                whether that order can be picked up at 2504 Auburn Way N. Eligibility, ID, and hold
+                time should be confirmed by phone.
+              </p>
+              <a
+                className="btn btn-primary mt-5 w-full sm:w-fit"
+                href={ONLINE_STORE_URL}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Place an order on RainierArms.com
+              </a>
+            </>
+          ),
         },
         {
           heading: "What to Bring",
@@ -49,15 +65,7 @@ export default async function InStorePickupPage() {
         },
         {
           heading: "Hours & Directions",
-          copy: (
-            <>
-              Auburn HQ is at 2504 Auburn Way N, Auburn, WA 98002. Hours: {contact.hoursDisplay}.{" "}
-              <a className="underline underline-offset-4" href={ONLINE_STORE_URL}>
-                Place an order on RainierArms.com
-              </a>
-              .
-            </>
-          ),
+          copy: `Auburn HQ is at 2504 Auburn Way N, Auburn, WA 98002. Hours: ${contact.hoursDisplay}.`,
         },
       ]}
       faqs={PICKUP_FAQS}

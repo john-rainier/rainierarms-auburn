@@ -79,9 +79,17 @@ export default async function ContactPage() {
             </p>
           </article>
           <div className="flex flex-wrap gap-3">
-            <a className="btn btn-primary" href={`tel:${contact.phoneTel}`}>
+            <a className="btn btn-primary md:hidden" href={`tel:${contact.phoneTel}`}>
               Call Storefront
             </a>
+            <span className="hidden md:inline-flex">
+              <a
+                className="tap-link min-h-11 items-center text-base text-bone underline-offset-4 hover:underline"
+                href={`tel:${contact.phoneTel}`}
+              >
+                {contact.phoneDisplay}
+              </a>
+            </span>
             <a className="btn btn-ghost" href={`mailto:${contact.emailDisplay}`}>
               Email the store
             </a>
