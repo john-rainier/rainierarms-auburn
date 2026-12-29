@@ -58,12 +58,22 @@ export async function PageHero({
         <p className="mt-4 max-w-2xl text-base leading-[26px] text-bone/85 lg:mt-5">{body}</p>
         <div className="mt-5 flex flex-col gap-2 sm:mt-6 sm:flex-row sm:flex-wrap sm:gap-3">
           <a
-            className="btn btn-primary w-full sm:w-auto"
+            className={`btn btn-primary w-full sm:w-auto${primary.label === "Call Storefront" ? " md:hidden" : ""}`}
             href={primary.href}
             {...(primary.external ? { target: "_blank", rel: "noreferrer" } : {})}
           >
             {primary.label}
           </a>
+          {primary.label === "Call Storefront" ? (
+            <span className="hidden md:inline-flex">
+              <a
+                className="tap-link min-h-11 items-center text-base text-bone underline-offset-4 hover:underline"
+                href={`tel:${contact.phoneTel}`}
+              >
+                {contact.phoneDisplay}
+              </a>
+            </span>
+          ) : null}
           <a
             className="btn btn-ghost w-full sm:w-auto"
             href={secondary.href}

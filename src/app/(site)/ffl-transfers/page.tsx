@@ -112,9 +112,17 @@ export default async function FflTransfersPage() {
               headquarters store for inbound transfers. Directions and hours are on the contact page.
             </p>
           </article>
-          <a className="btn btn-primary" href={`tel:${contact.phoneTel}`}>
+          <a className="btn btn-primary md:hidden" href={`tel:${contact.phoneTel}`}>
             Call Storefront
           </a>
+          <span className="hidden md:inline">
+            <a
+              className="tap-link text-base text-bone underline-offset-4 hover:underline"
+              href={`tel:${contact.phoneTel}`}
+            >
+              {contact.phoneDisplay}
+            </a>
+          </span>
         </div>
         <aside>
           <p className="kicker mb-4">Auburn transfer details</p>
@@ -127,9 +135,17 @@ export default async function FflTransfersPage() {
             ]}
           />
           <div className="mt-6 flex flex-col gap-3">
-            <a className="btn btn-primary w-fit" href={`tel:${contact.phoneTel}`}>
+            <a className="btn btn-primary w-fit md:hidden" href={`tel:${contact.phoneTel}`}>
               Call Storefront
             </a>
+            <span className="hidden md:inline-flex">
+              <a
+                className="tap-link min-h-11 items-center text-base text-bone underline-offset-4 hover:underline"
+                href={`tel:${contact.phoneTel}`}
+              >
+                {contact.phoneDisplay}
+              </a>
+            </span>
             <a className="btn btn-ghost w-fit" href={`mailto:${contact.emailDisplay}`}>
               Email FFL desk
             </a>
