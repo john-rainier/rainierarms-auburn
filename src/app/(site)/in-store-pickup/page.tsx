@@ -45,7 +45,7 @@ export default async function InStorePickupPage() {
                 time should be confirmed by phone.
               </p>
               <a
-                className="btn btn-primary mt-5 w-full sm:w-fit"
+                className="btn btn-primary mt-5 w-full max-[359px]:px-3 max-[359px]:tracking-[0.04em] sm:w-fit"
                 href={ONLINE_STORE_URL}
                 target="_blank"
                 rel="noreferrer"

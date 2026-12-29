@@ -771,6 +771,7 @@ img:not([data-nimg]) {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
+  max-width: 100%;
   margin: 0;
   padding: 0.28rem 0.55rem;
   border: 1px solid var(--hairline);
@@ -779,8 +780,19 @@ img:not([data-nimg]) {
   font-family: var(--font-martian), ui-monospace, monospace;
   font-size: 13px;
   line-height: 18px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+.hero-status [data-status-label] {
+  min-width: 0;
+}
+
+@media (max-width: 359px) {
+  .hero-status {
+    letter-spacing: 0.02em;
+    padding-inline: 0.4rem;
+  }
 }
 
 .hero-status-dot {
