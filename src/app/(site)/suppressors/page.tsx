@@ -53,7 +53,17 @@ export default async function SuppressorsPage() {
         },
         {
           heading: "How to Start an NFA Transfer",
-          copy: `Call ${contact.phoneDisplay} before you buy or ship a suppressor. Staff can explain the current Auburn process and what to bring. ${NFA_FEE_PROSE}`,
+          copy: (
+            <>
+              Call {contact.phoneDisplay} before you buy or ship a suppressor. Staff can explain the
+              current Auburn process and what to bring. {NFA_FEE_PROSE} The Auburn NFA fees, forms,
+              and pickup steps are on the{" "}
+              <a className="underline underline-offset-4" href="/nfa/">
+                Auburn NFA page
+              </a>
+              .
+            </>
+          ),
         },
         {
           heading: "Talk With the Auburn Counter",

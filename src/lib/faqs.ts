@@ -56,6 +56,39 @@ export const FFL_TRANSFER_FAQS: FaqItem[] = [
   },
 ];
 
+export const NFA_FAQS: FaqItem[] = [
+  {
+    question: "What does an NFA transfer cost at Rainier Arms Auburn?",
+    answer:
+      "Auburn NFA transfers are $105 total: $80 NFA transfer fee + $25 SilencerShop Kiosk fee. SilencerShop charges dealers $25 per suppressor application, and the customer pays that kiosk fee. Call (253) 218-2999 before you buy or ship an NFA item.",
+  },
+  {
+    question: "Is the federal NFA tax still $200?",
+    answer:
+      "As of January 1, 2026, the federal making and transfer tax is $0 for suppressors, short-barreled rifles, short-barreled shotguns, and any other weapons. The tax stays $200 for machine guns and destructive devices. ATF published that change in its June 10, 2026 final rule.",
+  },
+  {
+    question: "Do I still fill out ATF Form 4 and Form 4473?",
+    answer:
+      "ATF says that, as of October 9, 2026, it will not enforce the prior-approval and registration requirements for suppressors, short-barreled rifles, short-barreled shotguns, and any other weapons. A dealer transfer still requires ATF Form 4473 and a background check. Voluntary Form 4 registration is still accepted. Washington rules still apply, so call Auburn HQ before you start paperwork.",
+  },
+  {
+    question: "Can I pick up an NFA item the same day?",
+    answer:
+      "Timing depends on the current federal and Washington process. Do not plan on same-day pickup. Call the store before you plan a visit.",
+  },
+  {
+    question: "What should I bring to the Auburn counter?",
+    answer:
+      "Bring a government-issued photo ID and any documents the Auburn counter asks for. Call (253) 218-2999 before you visit so staff can confirm the current checklist.",
+  },
+  {
+    question: "Are suppressors legal to use in Washington?",
+    answer:
+      "Washington law restricts use of a suppressor unless it is legally registered and possessed in accordance with federal law. Ask the store how current federal registration works for your transfer.",
+  },
+];
+
 export const SUPPRESSOR_FAQS: FaqItem[] = [
   {
     question: "Can I buy a suppressor through Rainier Arms in Auburn?",

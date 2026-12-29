@@ -7,6 +7,7 @@ const pages = [
   "/showroom/",
   "/ffl-transfers/",
   "/suppressors/",
+  "/nfa/",
   "/gunsmithing/",
   "/brands/",
   "/in-store-pickup/",

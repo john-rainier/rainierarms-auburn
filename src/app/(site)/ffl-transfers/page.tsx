@@ -91,7 +91,11 @@ export default async function FflTransfersPage() {
               {contact.transferFeeDisplay === TRANSFER_FEE_DEFAULT
                 ? TRANSFER_FEE_PROSE
                 : contact.transferFeeDisplay}{" "}
-              Call before you ship so staff can confirm the current Auburn fee and any storage policy.
+              Call before you ship so staff can confirm the current Auburn fee and any storage policy.{" "}
+              <a className="underline underline-offset-4" href="/nfa/">
+                Auburn NFA transfers
+              </a>{" "}
+              use the published $105 NFA fee.
             </p>
             <div className="mt-6 max-w-xl">
               <SpecTable
