@@ -268,6 +268,28 @@ img:not([data-nimg]) {
   padding-inline: clamp(1.1rem, 4vw, 3.5rem);
 }
 
+@media (max-width: 374px) {
+  .header-bar.container-pad {
+    padding-inline: 0.75rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .header-bar.container-pad {
+    padding-inline: 0.5rem;
+  }
+
+  .header-logo {
+    height: 2rem;
+  }
+}
+
+@media (max-width: 374px) {
+  .header-location {
+    letter-spacing: 0.02em;
+  }
+}
+
 .price-anchor {
   scroll-margin-top: calc(var(--header-h, 4rem) + 0.35rem);
   scroll-margin-bottom: 4.5rem;

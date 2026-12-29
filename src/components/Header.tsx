@@ -71,25 +71,25 @@ export function Header({
   return (
     <header ref={headerRef} className="sticky top-0 z-50">
       <div className="border-b border-hairline bg-[#141618]/95 backdrop-blur-md">
-        <div className="container-pad flex h-20 max-h-20 items-center justify-between gap-3">
-          <Link href="/" className="flex min-h-11 min-w-0 items-center gap-2 sm:gap-3" onClick={() => setOpen(false)}>
+        <div className="header-bar container-pad flex h-20 max-h-20 items-center justify-between gap-3 max-sm:gap-2 max-[374px]:gap-1.5">
+          <Link href="/" className="flex min-h-11 min-w-0 items-center gap-2 max-sm:gap-1.5 sm:gap-3" onClick={() => setOpen(false)}>
             <Image
               src="/brand/rainier-arms-seattle-logo-white.png"
               alt="Rainier Arms Seattle"
               width={862}
               height={648}
-              sizes="(max-width: 639px) 56px, 64px"
+              sizes="(max-width: 639px) 48px, 64px"
               priority
               loading="eager"
               fetchPriority="high"
-              className="h-11 w-auto shrink-0 object-contain sm:h-12"
+              className="header-logo h-11 w-auto shrink-0 object-contain max-sm:h-9 sm:h-12"
             />
             <span className="min-w-0 leading-tight">
-              <span className="block whitespace-nowrap font-display text-sm font-extrabold uppercase tracking-[0.16em] text-bone sm:text-base">
+              <span className="block whitespace-nowrap font-display text-sm font-extrabold uppercase tracking-[0.16em] text-bone max-sm:text-[12px] max-sm:tracking-[0.06em] sm:text-base">
                 Rainier Arms
               </span>
-              <span className="mt-0.5 block whitespace-nowrap font-mono text-[12px] leading-4 uppercase tracking-[0.16em] text-bone/80">
-                Auburn, WA · HQ
+              <span className="mt-0.5 block whitespace-nowrap header-location font-mono text-[12px] leading-4 uppercase tracking-[0.16em] text-bone/80 max-sm:tracking-[0.04em]">
+                Auburn, WA<span className="max-[359px]:hidden"> · HQ</span>
               </span>
             </span>
           </Link>
@@ -107,9 +107,9 @@ export function Header({
               {phoneDisplay}
             </a>
           </nav>
-          <div className="flex items-center gap-2 min-[1280px]:hidden">
+          <div className="flex items-center gap-2 max-sm:gap-1.5 max-[374px]:gap-1 min-[1280px]:hidden">
             <a
-              className="btn btn-primary min-h-11 min-w-11 px-3"
+              className="btn btn-primary min-h-11 min-w-11 px-3 max-sm:px-2.5"
               href={`tel:${phoneTel}`}
               aria-label={`Call ${phoneDisplay}`}
             >
@@ -117,7 +117,7 @@ export function Header({
             </a>
             <button
               type="button"
-              className="btn btn-ghost min-h-12 min-w-12"
+              className="btn btn-ghost min-h-12 min-w-12 max-sm:px-3"
               aria-expanded={open}
               aria-controls="mobile-nav"
               aria-label={open ? "Close menu" : "Open menu"}
@@ -133,25 +133,25 @@ export function Header({
           id="mobile-nav"
           className="fixed inset-0 z-40 flex flex-col bg-[#141618] min-[1280px]:hidden"
         >
-          <div className="container-pad flex h-20 items-center justify-between border-b border-hairline">
-            <Link href="/" className="flex min-h-11 min-w-0 items-center gap-2" onClick={() => setOpen(false)}>
+          <div className="header-bar container-pad flex h-20 items-center justify-between gap-3 border-b border-hairline max-sm:gap-2 max-[374px]:gap-1.5">
+            <Link href="/" className="flex min-h-11 min-w-0 items-center gap-2 max-sm:gap-1.5" onClick={() => setOpen(false)}>
               <Image
                 src="/brand/rainier-arms-seattle-logo-white.png"
                 alt="Rainier Arms Seattle"
                 width={862}
                 height={648}
-                sizes="56px"
+                sizes="48px"
                 priority
                 loading="eager"
                 fetchPriority="high"
-                className="h-11 w-auto shrink-0 object-contain"
+                className="header-logo h-11 w-auto shrink-0 object-contain max-sm:h-9"
               />
               <span className="min-w-0 leading-tight">
-                <span className="block whitespace-nowrap font-display text-sm font-extrabold uppercase tracking-[0.16em] text-bone">
+                <span className="block whitespace-nowrap font-display text-sm font-extrabold uppercase tracking-[0.16em] text-bone max-sm:text-[12px] max-sm:tracking-[0.06em]">
                   Rainier Arms
                 </span>
-                <span className="mt-0.5 block whitespace-nowrap font-mono text-[12px] leading-4 uppercase tracking-[0.16em] text-bone/80">
-                  Auburn, WA · HQ
+                <span className="mt-0.5 block whitespace-nowrap header-location font-mono text-[12px] leading-4 uppercase tracking-[0.16em] text-bone/80 max-sm:tracking-[0.04em]">
+                  Auburn, WA<span className="max-[359px]:hidden"> · HQ</span>
                 </span>
               </span>
             </Link>
