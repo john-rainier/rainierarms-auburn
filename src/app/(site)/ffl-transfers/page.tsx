@@ -71,7 +71,7 @@ export default async function FflTransfersPage() {
             <h2 className="display text-[clamp(1.8rem,3vw,2.8rem)]">
               Washington Background Check & Waiting Period
             </h2>
-            <p className="mt-4 max-w-2xl text-base leading-8 text-bone/80">
+            <p className="mt-4 max-w-2xl text-base leading-[26px] text-bone/80">
               Washington generally requires background-check clearance and ten business days from
               the date the dealer requested the background check before a dealer may deliver a
               firearm. Current safety-training proof may also apply. Requirements can change. Do not
@@ -80,14 +80,14 @@ export default async function FflTransfersPage() {
           </article>
           <article>
             <h2 className="display text-[clamp(1.8rem,3vw,2.8rem)]">What to Bring</h2>
-            <p className="mt-4 max-w-2xl text-base leading-8 text-bone/80">
+            <p className="mt-4 max-w-2xl text-base leading-[26px] text-bone/80">
               Bring a government-issued photo ID and any documents the Auburn counter asks for.
               Call {contact.phoneDisplay} before you visit so staff can confirm the current checklist.
             </p>
           </article>
           <article id="fees" className="scroll-mt-24">
             <h2 className="display text-[clamp(1.8rem,3vw,2.8rem)]">Transfer Fees & Storage</h2>
-            <p className="mt-4 max-w-2xl text-base leading-8 text-bone/80">
+            <p className="mt-4 max-w-2xl text-base leading-[26px] text-bone/80">
               {contact.transferFeeDisplay === TRANSFER_FEE_DEFAULT
                 ? TRANSFER_FEE_PROSE
                 : contact.transferFeeDisplay}{" "}
@@ -107,7 +107,7 @@ export default async function FflTransfersPage() {
             <h2 className="display text-[clamp(1.8rem,3vw,2.8rem)]">
               Serving Kent, Federal Way & South King County
             </h2>
-            <p className="mt-4 max-w-2xl text-base leading-8 text-bone/80">
+            <p className="mt-4 max-w-2xl text-base leading-[26px] text-bone/80">
               Customers from Kent, Federal Way, and nearby South King County cities use the Auburn
               headquarters store for inbound transfers. Directions and hours are on the contact page.
             </p>

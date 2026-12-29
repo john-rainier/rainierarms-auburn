@@ -72,20 +72,23 @@ export function Header({
     <header ref={headerRef} className="sticky top-0 z-50">
       <div className="border-b border-hairline bg-[#141618]/95 backdrop-blur-md">
         <div className="container-pad flex h-20 max-h-20 items-center justify-between gap-3">
-          <Link href="/" className="flex min-h-11 min-w-0 items-center gap-3" onClick={() => setOpen(false)}>
-            <span className="flex min-w-0 flex-col justify-center gap-0.5">
-              <Image
-                src="/brand/rainier-arms-seattle-logo-white.png"
-                alt="Rainier Arms Seattle"
-                width={862}
-                height={648}
-                sizes="(max-width: 639px) 72px, 80px"
-                priority
-                loading="eager"
-                fetchPriority="high"
-                className="h-[3.25rem] w-auto self-center object-contain sm:h-14"
-              />
-              <span className="whitespace-nowrap font-mono text-[9px] uppercase tracking-[0.16em] text-bone/80 sm:text-[10px]">
+          <Link href="/" className="flex min-h-11 min-w-0 items-center gap-2 sm:gap-3" onClick={() => setOpen(false)}>
+            <Image
+              src="/brand/rainier-arms-seattle-logo-white.png"
+              alt="Rainier Arms Seattle"
+              width={862}
+              height={648}
+              sizes="(max-width: 639px) 56px, 64px"
+              priority
+              loading="eager"
+              fetchPriority="high"
+              className="h-11 w-auto shrink-0 object-contain sm:h-12"
+            />
+            <span className="min-w-0 leading-tight">
+              <span className="block whitespace-nowrap font-display text-sm font-extrabold uppercase tracking-[0.16em] text-bone sm:text-base">
+                Rainier Arms
+              </span>
+              <span className="mt-0.5 block whitespace-nowrap font-mono text-[12px] leading-4 uppercase tracking-[0.16em] text-bone/80">
                 Auburn, WA · HQ
               </span>
             </span>
@@ -131,20 +134,23 @@ export function Header({
           className="fixed inset-0 z-40 flex flex-col bg-[#141618] min-[1280px]:hidden"
         >
           <div className="container-pad flex h-20 items-center justify-between border-b border-hairline">
-            <Link href="/" className="flex min-h-11 items-center gap-3" onClick={() => setOpen(false)}>
-              <span className="flex min-w-0 flex-col justify-center gap-0.5">
-                <Image
-                  src="/brand/rainier-arms-seattle-logo-white.png"
-                  alt="Rainier Arms Seattle"
-                  width={862}
-                  height={648}
-                  sizes="72px"
-                  priority
-                  loading="eager"
-                  fetchPriority="high"
-                  className="h-[3.25rem] w-auto self-center object-contain"
-                />
-                <span className="whitespace-nowrap font-mono text-[9px] uppercase tracking-[0.16em] text-bone/80">
+            <Link href="/" className="flex min-h-11 min-w-0 items-center gap-2" onClick={() => setOpen(false)}>
+              <Image
+                src="/brand/rainier-arms-seattle-logo-white.png"
+                alt="Rainier Arms Seattle"
+                width={862}
+                height={648}
+                sizes="56px"
+                priority
+                loading="eager"
+                fetchPriority="high"
+                className="h-11 w-auto shrink-0 object-contain"
+              />
+              <span className="min-w-0 leading-tight">
+                <span className="block whitespace-nowrap font-display text-sm font-extrabold uppercase tracking-[0.16em] text-bone">
+                  Rainier Arms
+                </span>
+                <span className="mt-0.5 block whitespace-nowrap font-mono text-[12px] leading-4 uppercase tracking-[0.16em] text-bone/80">
                   Auburn, WA · HQ
                 </span>
               </span>
@@ -178,7 +184,7 @@ export function Header({
             </Link>
           </nav>
           <div className="container-pad border-t border-hairline py-3">
-            <p className="mb-2 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-steel">
+            <p className="mb-2 font-mono text-[13px] leading-[18px] uppercase tracking-[0.14em] text-steel">
               {hoursDisplay}
             </p>
             <a className="btn btn-primary w-full" href={`tel:${phoneTel}`} onClick={() => setOpen(false)}>

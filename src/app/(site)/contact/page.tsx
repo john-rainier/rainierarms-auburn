@@ -57,7 +57,7 @@ export default async function ContactPage() {
         <div className="max-w-3xl space-y-10">
           <article>
             <h2 className="display text-[clamp(1.8rem,3vw,2.8rem)]">Directions & Parking</h2>
-            <p className="mt-4 max-w-xl text-base leading-8 text-bone/80">
+            <p className="mt-4 max-w-xl text-base leading-[26px] text-bone/80">
               Use Google Maps directions to 2504 Auburn Way N, Auburn, WA 98002. Call the store if
               you need to confirm parking or an accessible entrance before you visit.
             </p>
@@ -66,14 +66,14 @@ export default async function ContactPage() {
             <h2 className="display text-[clamp(1.8rem,3vw,2.8rem)]">
               Serving Kent, Federal Way, Tacoma & Puyallup
             </h2>
-            <p className="mt-4 max-w-xl text-base leading-8 text-bone/80">
+            <p className="mt-4 max-w-xl text-base leading-[26px] text-bone/80">
               Auburn HQ is the local store for nearby-city visits from Kent, Federal Way,
               Tacoma, Puyallup, Renton, and South King County. There are no separate city pages.
             </p>
           </article>
           <article>
             <h2 className="display text-[clamp(1.8rem,3vw,2.8rem)]">Plan Your Visit</h2>
-            <p className="mt-4 max-w-xl text-base leading-8 text-bone/80">
+            <p className="mt-4 max-w-xl text-base leading-[26px] text-bone/80">
               Call {contact.phoneDisplay} before a transfer, gunsmithing drop-off, or pickup so
               staff can confirm what to bring.
             </p>

@@ -57,14 +57,14 @@ export default async function AboutPage() {
         <div className="space-y-10">
           <article>
             <h2 className="display text-[clamp(1.8rem,3vw,2.8rem)]">The Headquarters Showroom Today</h2>
-            <p className="mt-4 max-w-2xl text-base leading-8 text-bone/80">
+            <p className="mt-4 max-w-2xl text-base leading-[26px] text-bone/80">
               Today the Auburn store is Rainier Arms HQ · Auburn, WA, with onsite gunsmithing and
               FFL transfers. There is no shooting range at the Auburn store.
             </p>
           </article>
           <article>
             <h2 className="display text-[clamp(1.8rem,3vw,2.8rem)]">Rainier Arms Stores</h2>
-            <p className="mt-4 max-w-2xl text-base leading-8 text-bone/80">
+            <p className="mt-4 max-w-2xl text-base leading-[26px] text-bone/80">
               Shop the national catalog at RainierArms.com. Sibling locations include the Oklahoma
               City Flagship and the Wichita Firearms Academy.
             </p>

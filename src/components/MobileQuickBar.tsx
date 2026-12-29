@@ -27,13 +27,13 @@ export function MobileQuickBar({
     <div className="mobile-quick-bar fixed inset-x-0 bottom-0 z-40 border-t border-hairline bg-[#141618]/95 backdrop-blur-md md:hidden">
       <div className="grid grid-cols-3">
         <a
-          className="flex min-h-12 items-center justify-center font-mono text-[0.68rem] uppercase tracking-[0.14em] text-bone"
+          className="flex min-h-12 items-center justify-center font-mono text-[13px] leading-[18px] uppercase tracking-[0.14em] text-bone"
           href={`tel:${phoneTel}`}
         >
           Call
         </a>
         <a
-          className="flex min-h-12 items-center justify-center border-x border-hairline font-mono text-[0.68rem] uppercase tracking-[0.14em] text-bone"
+          className="flex min-h-12 items-center justify-center border-x border-hairline font-mono text-[13px] leading-[18px] uppercase tracking-[0.14em] text-bone"
           href={DIRECTIONS_URL}
           target="_blank"
           rel="noreferrer"
@@ -41,7 +41,7 @@ export function MobileQuickBar({
           Directions
         </a>
         <a
-          className="flex min-h-12 items-center justify-center px-2 text-center font-mono text-[0.62rem] uppercase tracking-[0.1em] text-bone"
+          className="flex min-h-12 items-center justify-center px-2 text-center font-mono text-[13px] leading-[18px] uppercase tracking-[0.1em] text-bone"
           href="/contact/"
         >
           Hours

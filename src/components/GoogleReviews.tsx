@@ -21,13 +21,13 @@ export async function GoogleReviews() {
               </p>
               <div>
                 <StarRating rating={data.rating} label={ratingLabel} />
-                <p className="mt-2 font-mono text-sm text-steel">
+                <p className="mt-2 font-mono text-[13px] leading-[18px] text-steel">
                   {data.reviewCount.toLocaleString("en-US")}
                   {data.live ? "" : "+"} Google Reviews
                 </p>
               </div>
             </div>
-            <p className="mt-4 max-w-xl text-sm leading-6 text-bone/75">
+            <p className="mt-4 max-w-xl text-base leading-[26px] text-bone/75">
               Recent Google reviews from customers who visited Rainier Arms Auburn HQ.
             </p>
           </div>

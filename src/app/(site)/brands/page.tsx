@@ -72,7 +72,7 @@ export default async function BrandsPage() {
       <section className="container-pad grid gap-12 py-16 lg:grid-cols-2">
         <div>
           <h2 className="display text-[clamp(1.8rem,3vw,2.8rem)]">Shop Brand Collections Online</h2>
-          <p className="mt-4 max-w-2xl text-base leading-8 text-bone/80">
+          <p className="mt-4 max-w-2xl text-base leading-[26px] text-bone/80">
             Brand collections and checkout stay on the national store.
           </p>
           <a className="btn btn-primary mt-6" href={ONLINE_STORE_URL}>

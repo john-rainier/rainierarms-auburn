@@ -61,7 +61,7 @@ export function GunsmithingPriceList() {
               <div className="absolute inset-0 bg-gradient-to-t from-graphite via-graphite/72 to-graphite/25" />
               <span className="absolute inset-x-0 top-0 h-[2px] bg-crimson" aria-hidden="true" />
               <div className="absolute inset-x-0 bottom-0 container-pad pb-5">
-                <p className="font-mono text-[0.68rem] tracking-[0.16em] text-bone uppercase">
+                <p className="font-mono text-[13px] leading-[18px] tracking-[0.16em] text-bone uppercase">
                   {group.number} / {group.title}
                 </p>
                 <h2 className="display mt-2 text-[clamp(1.7rem,4vw,2.8rem)]">{group.title}</h2>

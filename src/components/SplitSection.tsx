@@ -46,7 +46,7 @@ export function SplitSection({
         <h2 className="display mt-3 text-[clamp(1.85rem,8vw,3.6rem)] lg:mt-4 lg:text-[clamp(2.4rem,4.6vw,4.25rem)]">
           {title}
         </h2>
-        <p className="mt-4 max-w-xl text-base leading-7 text-bone/80 lg:mt-5">{body}</p>
+        <p className="mt-4 max-w-xl text-base leading-[26px] text-bone/80 lg:mt-5">{body}</p>
         <div className="mt-6 lg:mt-8">
           <SpecTable rows={specs} />
         </div>

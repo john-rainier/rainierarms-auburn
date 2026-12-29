@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { HeroScope } from "@/components/HeroScope";
 import { DEFAULT_HERO_SLIDES } from "@/lib/hero-slides";
 
 const SLIDE_MS = 5500;
@@ -10,7 +11,6 @@ const POINTER_HOLD_MS = 90;
 const FOLLOW_IN_MS = 420;
 const FOLLOW_OUT_MS = 520;
 const MAX_PLANE_STEP_PX = 0.9;
-const TURRET_DETENT_DEG = 18;
 
 export type HeroSlide = {
   src: string;
@@ -75,11 +75,11 @@ export function HeroSlideshow({ slides = DEFAULT_HERO_SLIDES }: { slides?: reado
   const SLIDES = slides;
   const rootRef = useRef<HTMLDivElement>(null);
   const bgPlaneRef = useRef<HTMLDivElement>(null);
-  const opticPlaneRef = useRef<HTMLDivElement>(null);
+  const scopePlaneRef = useRef<HTMLDivElement>(null);
   const pointerRef = useRef({ x: 0, y: 0, active: false, lastMove: 0 });
   const planesRef = useRef({
     bg: { x: 0, y: 0 } satisfies Plane,
-    optic: { x: 0, y: 0 } satisfies Plane,
+    scope: { x: 0, y: 0 } satisfies Plane,
   });
   const rafRef = useRef<number>(0);
   const reducedRef = useRef(false);
@@ -90,7 +90,6 @@ export function HeroSlideshow({ slides = DEFAULT_HERO_SLIDES }: { slides?: reado
   const [index, setIndex] = useState(0);
   const [outgoing, setOutgoing] = useState<number | null>(null);
   const [paused, setPaused] = useState(false);
-  const [lockTick, setLockTick] = useState(0);
   const reducedMotion = useSyncExternalStore(
     subscribeReducedMotion,
     getReducedMotionSnapshot,
@@ -103,7 +102,6 @@ export function HeroSlideshow({ slides = DEFAULT_HERO_SLIDES }: { slides?: reado
       if (resolved === index) return;
       setOutgoing(index);
       setIndex(resolved);
-      setLockTick((tick) => tick + 1);
     },
     [index, SLIDES.length],
   );
@@ -128,7 +126,6 @@ export function HeroSlideshow({ slides = DEFAULT_HERO_SLIDES }: { slides?: reado
     const timer = window.setTimeout(() => {
       setOutgoing(index);
       setIndex((current) => (current + 1) % SLIDES.length);
-      setLockTick((tick) => tick + 1);
     }, SLIDE_MS);
     return () => window.clearTimeout(timer);
   }, [reducedMotion, paused, index, SLIDES.length]);
@@ -180,9 +177,9 @@ export function HeroSlideshow({ slides = DEFAULT_HERO_SLIDES }: { slides?: reado
       motionCleared = true;
       followBlend = 0;
       planesRef.current.bg = { x: 0, y: 0 };
-      planesRef.current.optic = { x: 0, y: 0 };
+      planesRef.current.scope = { x: 0, y: 0 };
       if (bgPlaneRef.current) bgPlaneRef.current.style.transform = "";
-      if (opticPlaneRef.current) opticPlaneRef.current.style.transform = "";
+      if (scopePlaneRef.current) scopePlaneRef.current.style.transform = "";
     };
 
     const tick = (now: number) => {
@@ -207,21 +204,21 @@ export function HeroSlideshow({ slides = DEFAULT_HERO_SLIDES }: { slides?: reado
       const hold = pausedRef.current && followBlend === 0;
       const driftBgX = -driftX * 8;
       const driftBgY = -driftY * 8;
-      const driftOpticX = driftX * 18;
-      const driftOpticY = driftY * 18;
+      const driftScopeX = driftX * 18;
+      const driftScopeY = driftY * 18;
       const targetBgX = hold ? planesRef.current.bg.x : driftBgX + (-pointer.x * 8 - driftBgX) * follow;
       const targetBgY = hold ? planesRef.current.bg.y : driftBgY + (-pointer.y * 8 - driftBgY) * follow;
-      const targetOpticX = hold ? planesRef.current.optic.x : driftOpticX + (pointer.x * 18 - driftOpticX) * follow;
-      const targetOpticY = hold ? planesRef.current.optic.y : driftOpticY + (pointer.y * 18 - driftOpticY) * follow;
+      const targetScopeX = hold ? planesRef.current.scope.x : driftScopeX + (pointer.x * 18 - driftScopeX) * follow;
+      const targetScopeY = hold ? planesRef.current.scope.y : driftScopeY + (pointer.y * 18 - driftScopeY) * follow;
       // Ramp follow in from the current drift, then ease back out without resetting.
       const tau = 170 - 50 * follow;
       const ease = 1 - Math.exp(-dt / tau);
 
       const planes = planesRef.current;
       stepPlane(planes.bg, targetBgX, targetBgY, ease, MAX_PLANE_STEP_PX);
-      stepPlane(planes.optic, targetOpticX, targetOpticY, ease, MAX_PLANE_STEP_PX);
+      stepPlane(planes.scope, targetScopeX, targetScopeY, ease, MAX_PLANE_STEP_PX);
       writePlaneTransform(bgPlaneRef.current, planes.bg);
-      writePlaneTransform(opticPlaneRef.current, planes.optic);
+      writePlaneTransform(scopePlaneRef.current, planes.scope);
     };
 
     const onPointerLeave = () => {
@@ -244,15 +241,12 @@ export function HeroSlideshow({ slides = DEFAULT_HERO_SLIDES }: { slides?: reado
 
   const slide = SLIDES[index];
   const progressActive = !reducedMotion && !paused;
-  const turretDeg = reducedMotion ? 0 : lockTick * TURRET_DETENT_DEG;
   return (
     <div
       ref={rootRef}
       className="hero-slideshow absolute inset-0"
       data-paused={paused ? "true" : "false"}
       data-reduced={reducedMotion ? "true" : "false"}
-      data-locking={lockTick > 0 ? "true" : "false"}
-      style={{ ["--hero-turret" as string]: `${turretDeg}deg` }}
     >
       <div ref={bgPlaneRef} className="hero-plane hero-plane-bg">
         {SLIDES.map((item, slideIndex) => {
@@ -293,41 +287,14 @@ export function HeroSlideshow({ slides = DEFAULT_HERO_SLIDES }: { slides?: reado
       <div className="hero-lens-sheen pointer-events-none absolute inset-0" />
 
       <div
-        ref={opticPlaneRef}
-        className={`hero-plane hero-plane-optic pointer-events-none absolute ${lockTick > 0 && !reducedMotion ? "is-locking" : ""}`}
+        ref={scopePlaneRef}
+        className="hero-plane hero-plane-scope pointer-events-none absolute z-10"
         aria-hidden="true"
       >
-        <svg className="hero-optic-svg" viewBox="0 0 220 220" fill="none">
-          <circle className="hero-optic-halo-back" cx="110" cy="110" r="96" />
-          <circle className="hero-optic-halo" cx="110" cy="110" r="96" />
-          <g className="hero-optic-bezel">
-            <circle className="hero-optic-bezel-ring" cx="110" cy="110" r="86" />
-            <circle className="hero-optic-bezel-knurl" cx="110" cy="110" r="86" />
-            <path d="M110 16v12M110 192v12M16 110h12M192 110h12" />
-            <path d="M46 46l9 9M165 46l-9 9M46 174l9-9M165 174l-9-9" />
-          </g>
-          <g className="hero-optic-reticle-arc">
-            <path d="M110 38a72 72 0 0 1 62 36" />
-            <path d="M172 146a72 72 0 0 1-62 36" />
-            <path d="M48 146a72 72 0 0 1 0-72" />
-          </g>
-          <circle className="hero-optic-inner" cx="110" cy="110" r="46" />
-          <circle className="hero-optic-reticle" cx="110" cy="110" r="18" />
-          <path className="hero-optic-cross" d="M110 86v12M110 122v12M86 110h12M122 110h12" />
-          <circle className="hero-optic-dot-glow" cx="110" cy="110" r="7.5" />
-          <circle className="hero-optic-dot" cx="110" cy="110" r="3.6" />
-        </svg>
-      </div>
-
-      <div className="hero-brackets pointer-events-none absolute inset-0 z-10" aria-hidden="true">
-        <span className="hero-bracket hero-bracket-tl" />
-        <span className="hero-bracket hero-bracket-tr" />
-        <span className="hero-bracket hero-bracket-bl" />
-        <span className="hero-bracket hero-bracket-br" />
+        <HeroScope />
       </div>
 
       <div className="hero-tracker">
-        <p className="hero-tracker-geo">47.33° N · 122.22° W // AUBURN HQ</p>
         <p className="hero-tracker-label">{slide.label}</p>
         <div className="hero-progress" aria-hidden="true">
           {SLIDES.map((item, slideIndex) => {
