@@ -124,6 +124,7 @@ export const TRANSFER_FEE_SPEC_ROWS = [
 
 export const ONLINE_STORE_URL = "https://www.rainierarms.com/";
 export const NFA_CATALOG_URL = "https://www.rainierarms.com/complete-firearms-class-iii/nfa/";
+export const SUPPRESSORS_CATALOG_URL = "https://www.rainierarms.com/suppressors/";
 export const AMMO_CATALOG_URL = "https://www.rainierarms.com/";
 
 export const NAV_LINKS = [

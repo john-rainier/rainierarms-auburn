@@ -302,9 +302,17 @@ export default async function HomePage() {
               before you drive in from Kent, Federal Way, Tacoma, or Puyallup.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <a className="btn btn-primary" href={`tel:${contact.phoneTel}`}>
+              <a className="btn btn-primary md:hidden" href={`tel:${contact.phoneTel}`}>
                 Call Storefront
               </a>
+              <span className="hidden md:inline-flex">
+                <a
+                  className="tap-link min-h-11 items-center text-base text-bone underline-offset-4 hover:underline"
+                  href={`tel:${contact.phoneTel}`}
+                >
+                  {contact.phoneDisplay}
+                </a>
+              </span>
               <a className="btn btn-ghost" href={DIRECTIONS_URL} target="_blank" rel="noreferrer">
                 Get Directions
               </a>
