@@ -11,7 +11,7 @@ import { DIRECTIONS_URL, STORE_ADDRESS } from "@/lib/site-config";
 export const metadata = pageMetadata({
   title: "Auburn Gun Store Hours & Directions | Rainier Arms",
   description:
-    "Get directions to Rainier Arms at 2504 Auburn Way N, Auburn, WA 98002. Call (253) 218-2999. Serving Kent, Federal Way, Tacoma, and South King County.",
+    "Get directions to Rainier Arms at 2504 Auburn Way N, Auburn, WA 98002. Call (253) 263-7287. Serving Kent, Federal Way, Tacoma, and South King County.",
   path: "/contact/",
   absoluteTitle: true,
 });

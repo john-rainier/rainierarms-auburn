@@ -9,8 +9,8 @@ export const STORE_EMAIL = "sales@rainierarms.com";
 /** Auburn gunsmithing contact. Change this one line to switch the bench inbox. */
 export const AUBURN_GUNSMITH_EMAIL = "james@rainierarms.com";
 
-export const STORE_PHONE_DISPLAY = "(253) 218-2999";
-export const STORE_PHONE_TEL = "+12532182999";
+export const STORE_PHONE_DISPLAY = "(253) 263-7287";
+export const STORE_PHONE_TEL = "+12532637287";
 
 export const STORE_ADDRESS = {
   street: "2504 Auburn Way N",
