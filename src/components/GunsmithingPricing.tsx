@@ -61,6 +61,10 @@ const FALLBACK_PHOTOS: CategoryPhoto[] = [
 
 function pickPhoto(categoryId: string, used: Set<string>): CategoryPhoto {
   const preferred = PREFERRED_PHOTOS[categoryId];
+  if (categoryId === "finishing-engraving" && preferred) {
+    used.add(preferred.src);
+    return preferred;
+  }
   if (preferred && !used.has(preferred.src)) {
     used.add(preferred.src);
     return preferred;

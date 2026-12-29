@@ -18,9 +18,9 @@ const GROUP_PHOTOS = {
     objectPosition: "center 42%",
   },
   "finishing-engraving": {
-    src: SHOWCASE.suppressorLeather.src,
-    alt: "Custom pistol with a finished slide and threaded barrel on dark leather",
-    objectPosition: "center center",
+    src: SHOWCASE.twoTonePistol.src,
+    alt: "Two-tone pistol detail for finishing and engraving questions at Rainier Arms Auburn",
+    objectPosition: "center 40%",
   },
   other: {
     src: SHOWCASE.precisionSnow.src,

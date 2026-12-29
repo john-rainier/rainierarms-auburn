@@ -59,7 +59,7 @@ export function SplitSection({
         ) : null}
       </div>
       <div
-        className={`relative h-[240px] w-full overflow-hidden lg:h-auto lg:min-h-full ${
+        className={`relative h-[196px] w-full overflow-hidden lg:h-auto lg:min-h-full ${
           reverse ? "lg:order-1" : ""
         }`}
       >

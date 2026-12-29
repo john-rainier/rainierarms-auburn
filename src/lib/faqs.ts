@@ -53,7 +53,7 @@ export const FFL_TRANSFER_FAQS: FaqItem[] = [
   {
     question: "How much is an FFL transfer in Auburn?",
     answer:
-      "Long gun transfers are $35. Pistol / handgun transfers are $75. NFA item transfers, including suppressors, are $105 total: $80 NFA transfer fee + $25 SilencerShop Kiosk fee.",
+      "Long gun transfers are $35. Pistol / handgun transfers are $75. NFA item transfers, including suppressors, are $105 total: $80 NFA transfer fee + $25 SilencerShop Kiosk fee. See the Auburn FFL transfers page.",
   },
 ];
 

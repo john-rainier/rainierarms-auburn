@@ -16,12 +16,18 @@ export const metadata = pageMetadata({
   absoluteTitle: true,
 });
 
+const VISITING_FAQS = STORE_FAQS.filter(
+  (item) =>
+    item.question !== "How much is an FFL transfer in Auburn?" &&
+    item.question !== "Can I pick up a RainierArms.com order in Auburn?",
+);
+
 const FAQ_PAGE_ITEMS = [
-  ...STORE_FAQS,
-  ...FFL_TRANSFER_FAQS.filter((item) => item.question !== "How much is an FFL transfer in Auburn?"),
+  ...VISITING_FAQS,
+  ...FFL_TRANSFER_FAQS,
   ...SUPPRESSOR_FAQS,
-  ...GUNSMITHING_FAQS.filter((item) => item.question !== "Should I call before bringing a firearm in?"),
-  ...PICKUP_FAQS.filter((item) => item.question !== "Can I pick up a RainierArms.com order in Auburn?"),
+  ...GUNSMITHING_FAQS,
+  ...PICKUP_FAQS,
 ];
 
 export default async function FaqPage() {
@@ -51,7 +57,7 @@ export default async function FaqPage() {
       <section className="container-pad space-y-12 py-16">
         <div>
           <h2 className="display mb-6 text-[clamp(1.8rem,3vw,2.8rem)]">Visiting the Store</h2>
-          <FaqList items={STORE_FAQS} />
+          <FaqList items={VISITING_FAQS} />
         </div>
         <div>
           <h2 className="display mb-6 text-[clamp(1.8rem,3vw,2.8rem)]">Buying a Firearm in Washington</h2>

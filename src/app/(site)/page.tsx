@@ -78,9 +78,9 @@ export default async function HomePage() {
 
   return (
     <>
-      <section className="relative isolate min-h-[calc(100svh-4.25rem)] w-full overflow-hidden">
+      <section className="home-hero relative isolate min-h-[calc(100svh-4.25rem)] w-full overflow-hidden">
         <HeroSlideshow slides={heroSlides} />
-        <div className="pointer-events-none relative z-10 flex min-h-[calc(100svh-4.25rem)] flex-col justify-end container-pad pb-16 pt-20 lg:pb-16 lg:pt-24">
+        <div className="home-hero-inner pointer-events-none relative z-10 flex min-h-[calc(100svh-4.25rem)] flex-col justify-end container-pad pb-16 pt-20 lg:pb-16 lg:pt-24">
           <span className="hero-accent" aria-hidden="true" />
           <div className="mt-3 flex flex-wrap items-center gap-3 sm:mt-4">
             <StoreStatusBadge />
@@ -96,8 +96,8 @@ export default async function HomePage() {
             {reviews.rating.toFixed(1)} · {reviews.reviewCount.toLocaleString("en-US")}
             {reviews.live ? "" : "+"} Google Reviews
           </p>
-          <div className="pointer-events-auto mt-4 grid grid-cols-2 gap-2.5 sm:mt-8 sm:flex sm:flex-row sm:flex-wrap sm:gap-3">
-            <a className="btn btn-primary w-full whitespace-nowrap px-2 sm:w-auto sm:px-5 md:hidden" href={`tel:${contact.phoneTel}`}>
+          <div className="btn-pair pointer-events-auto mt-4 sm:mt-8">
+            <a className="btn btn-primary md:hidden" href={`tel:${contact.phoneTel}`}>
               Call the Store
             </a>
             <span className="hidden md:inline-flex">
@@ -108,7 +108,7 @@ export default async function HomePage() {
                 {contact.phoneDisplay}
               </a>
             </span>
-            <a className="btn btn-primary w-full whitespace-nowrap px-2 sm:w-auto sm:px-5" href={DIRECTIONS_URL} target="_blank" rel="noreferrer">
+            <a className="btn btn-primary" href={DIRECTIONS_URL} target="_blank" rel="noreferrer">
               Get Directions
             </a>
           </div>
@@ -151,7 +151,7 @@ export default async function HomePage() {
         tone="peak"
         kicker="03  /  FFL Transfers"
         title="FFL Transfers"
-        body="Notify the seller you would like the firearm shipped to Rainier Arms. They will request Rainier Arms' Federal Firearms License (FFL). If they do not have it on file, we will provide a copy for you."
+        body="Call Auburn HQ, then have the seller ship the firearm to Rainier Arms. The store can send its FFL if the seller does not have it on file."
         image={fflPhoto.src}
         imageAlt={fflPhoto.alt}
         imageObjectPosition={fflPhoto.objectPosition}
@@ -166,7 +166,7 @@ export default async function HomePage() {
       />
 
       <section className="border-y border-hairline bg-charcoal">
-        <div className="container-pad py-14">
+        <div className="container-pad py-10 md:py-14">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
               <p className="kicker">04  /  Featured Brands</p>
@@ -211,7 +211,7 @@ export default async function HomePage() {
       />
 
       <section className="border-y border-hairline bg-peak">
-        <div className="container-pad py-14">
+        <div className="container-pad py-10 md:py-14">
           <p className="kicker">Auburn, WA</p>
           <h2 className="display mt-3 max-w-4xl text-[clamp(2rem,5vw,3.6rem)] lg:text-[clamp(2.6rem,4.6vw,4.25rem)]">
             Serving South King County & the South Sound
@@ -232,7 +232,7 @@ export default async function HomePage() {
       />
 
       <section className="border-t border-hairline bg-charcoal">
-        <div className="container-pad py-12 md:py-16">
+        <div className="container-pad py-8 md:py-16">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
               <p className="kicker">Blog</p>
@@ -262,14 +262,14 @@ export default async function HomePage() {
       </section>
 
       <section className="border-t border-hairline bg-graphite">
-        <div className="container-pad grid gap-10 py-16 lg:grid-cols-2">
+        <div className="container-pad grid gap-10 py-10 lg:grid-cols-2">
           <div>
             <p className="kicker">Visit</p>
             <h2 className="display mt-3 text-[clamp(2rem,4vw,3.4rem)] lg:text-[clamp(2.6rem,4.6vw,4.25rem)]">
               Visit Rainier Arms HQ
             </h2>
-            <div className="mt-6 grid grid-cols-2 gap-3">
-              <a className="btn btn-primary w-full md:hidden" href={`tel:${contact.phoneTel}`}>
+            <div className="btn-pair mt-6">
+              <a className="btn btn-primary md:hidden" href={`tel:${contact.phoneTel}`}>
                 Call the Store
               </a>
               <span className="hidden md:inline-flex">
@@ -280,7 +280,7 @@ export default async function HomePage() {
                   {contact.phoneDisplay}
                 </a>
               </span>
-              <a className="btn btn-ghost w-full" href="/contact/">
+              <a className="btn btn-ghost" href="/contact/">
                 Hours & Directions
               </a>
             </div>

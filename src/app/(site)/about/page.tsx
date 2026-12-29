@@ -42,9 +42,9 @@ export default async function AboutPage() {
         kicker="Heritage"
         title="Founded in Washington"
         body="Rainier Arms, since 2005, is headquartered in Auburn. The company later added the Wichita Firearms Academy and the Oklahoma City Flagship."
-        image={SHOWCASE.showroomWide.src}
-        imageAlt={SHOWCASE.showroomWide.alt}
-        imageObjectPosition="center center"
+        image={SHOWCASE.gunsmithingCustom.src}
+        imageAlt="Custom 2011 pistol with an optic and weapon light on the gunsmith bench at Rainier Arms Auburn"
+        imageObjectPosition="center 42%"
         href="/contact/"
         cta="Visit the Store"
         specs={[

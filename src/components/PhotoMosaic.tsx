@@ -12,7 +12,7 @@ export function PhotoMosaic({
 }) {
   return (
     <section className="bg-graphite">
-      <div className="container-pad scroll-mt-24 py-12">
+      <div className="container-pad scroll-mt-24 py-8 md:py-12">
         <p className="kicker">{kicker}</p>
         <h2 className="display mt-3 text-[clamp(2rem,4vw,3.6rem)] lg:text-[clamp(2.6rem,4.6vw,4.25rem)]">
           {title}

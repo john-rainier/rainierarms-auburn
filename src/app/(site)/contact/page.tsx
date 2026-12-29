@@ -6,7 +6,7 @@ import { getFeaturedPhotoMap, getStoreContact, resolvePhoto } from "@/lib/cms";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbListSchema } from "@/lib/schema";
 import { SHOWCASE } from "@/lib/showcase";
-import { DIRECTIONS_URL, STORE_ADDRESS } from "@/lib/site-config";
+import { STORE_ADDRESS } from "@/lib/site-config";
 
 export const metadata = pageMetadata({
   title: "Auburn Gun Store Hours & Directions | Rainier Arms",
@@ -36,7 +36,7 @@ export default async function ContactPage() {
         imageAlt={hero.alt}
         imageObjectPosition={hero.objectPosition}
       />
-      <VisitBar />
+      <VisitBar showDirections={false} />
       <SplitSection
         kicker="Find the Store"
         title="Address & Phone"
@@ -44,8 +44,8 @@ export default async function ContactPage() {
         image={SHOWCASE.showroomWide.src}
         imageAlt={SHOWCASE.showroomWide.alt}
         imageObjectPosition="center center"
-        href={DIRECTIONS_URL}
-        cta="Get Directions"
+        href="/showroom/"
+        cta="Tour the Showroom"
         specs={[
           { label: "Address", value: STORE_ADDRESS.full },
           { label: "Phone", value: contact.phoneDisplay },
@@ -92,9 +92,6 @@ export default async function ContactPage() {
             </span>
             <a className="btn btn-ghost" href={`mailto:${contact.emailDisplay}`}>
               Email the store
-            </a>
-            <a className="btn btn-ghost" href={DIRECTIONS_URL} target="_blank" rel="noreferrer">
-              Get Directions
             </a>
           </div>
         </div>

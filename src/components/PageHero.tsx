@@ -59,9 +59,9 @@ export async function PageHero({
           {title}
         </h1>
         <p className="mt-4 max-w-2xl text-base leading-[26px] text-bone/85 lg:mt-5">{body}</p>
-        <div className="mt-5 grid grid-cols-2 gap-2 sm:mt-6 sm:flex sm:flex-row sm:flex-wrap sm:gap-3">
+        <div className="btn-pair mt-5 sm:mt-6">
           <a
-            className={`btn btn-primary w-full whitespace-nowrap px-2 sm:w-auto sm:px-5${phoneOnly ? " md:hidden" : ""}`}
+            className={`btn btn-primary${phoneOnly ? " md:hidden" : ""}`}
             href={primary.href}
             {...(primary.external ? { target: "_blank", rel: "noreferrer" } : {})}
           >
@@ -78,7 +78,7 @@ export async function PageHero({
             </span>
           ) : null}
           <a
-            className="btn btn-ghost w-full whitespace-nowrap px-2 sm:w-auto sm:px-5"
+            className="btn btn-ghost"
             href={secondary.href}
             {...(secondary.external ? { target: "_blank", rel: "noreferrer" } : {})}
           >

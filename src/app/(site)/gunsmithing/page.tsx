@@ -22,8 +22,8 @@ export default async function GunsmithingPage() {
     alt: "Custom 2011 pistol with optic, weapon light, and trigger on a gunsmith bench at Rainier Arms Auburn",
   });
   const bench = resolvePhoto(photos, "gunsmithing-1", {
-    ...SHOWCASE.twoTonePistol,
-    alt: "Two-tone pistol detail prepared for handgun service at Rainier Arms Auburn",
+    ...SHOWCASE.pistolLight,
+    alt: "Pistol with a weapon light staged for handgun service at Rainier Arms Auburn",
   });
   const finished = resolvePhoto(photos, "gunsmithing-2", {
     ...SHOWCASE.blackPistol,

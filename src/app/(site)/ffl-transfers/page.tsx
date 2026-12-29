@@ -53,11 +53,20 @@ export default async function FflTransfersPage() {
       <SplitSection
         kicker="The Process"
         title="Purchased a gun online? Start the transfer at Rainier Arms."
-        body="Call the store first. Then notify the seller to ship the firearm to Rainier Arms. They will request the store FFL, and the counter can send a copy if the seller does not have it on file."
+        body="Call the store first, then follow the Auburn transfer steps below."
         image={processPhoto.src}
         imageAlt={processPhoto.alt}
         imageObjectPosition={processPhoto.objectPosition ?? "center center"}
       />
+      <section className="container-pad py-12">
+        <h2 className="display text-[clamp(1.8rem,3vw,2.8rem)]">How to start an FFL transfer</h2>
+        <ol className="mt-6 max-w-2xl list-decimal space-y-3 pl-5 text-base leading-[26px] text-bone/80">
+          <li>Call {contact.phoneDisplay} before the firearm ships to Auburn.</li>
+          <li>Notify the seller to ship the firearm to Rainier Arms. They will request the store FFL, and the counter can send a copy if the seller does not have it on file.</li>
+          <li>Bring a government-issued photo ID and any documents the Auburn counter asks for.</li>
+          <li>Complete the Washington background check and waiting period before pickup. Do not plan on same-day pickup.</li>
+        </ol>
+      </section>
       <section className="container-pad grid gap-12 py-16 lg:grid-cols-[1.1fr_0.9fr]">
         <div className="space-y-10">
           <article>
