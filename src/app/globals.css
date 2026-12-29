@@ -546,7 +546,36 @@ img:not([data-nimg]) {
   .footer-nav a,
   .footer-visit a {
     min-height: 38px;
-    min-width: 32px;
+    min-width: 44px;
+  }
+
+  @media (max-width: 359px) {
+    .footer-hours {
+      font-size: 13px;
+      line-height: 18px;
+    }
+  }
+
+  .footer-legal {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 0.5rem;
+  }
+
+  .footer-legal-actions {
+    display: contents;
+  }
+
+  .footer-social {
+    order: 2;
+  }
+
+  .footer-legal .tap-link {
+    order: 3;
+    flex-basis: 100%;
   }
 
   .footer-visit p {
@@ -561,7 +590,7 @@ img:not([data-nimg]) {
   .footer-legal .tap-link {
     display: inline-flex;
     min-height: 36px;
-    min-width: 32px;
+    min-width: 44px;
     padding-block: 4px;
     margin-block: -4px;
     box-sizing: content-box;
