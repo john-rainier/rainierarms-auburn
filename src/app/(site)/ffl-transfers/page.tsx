@@ -54,8 +54,8 @@ export default async function FflTransfersPage() {
       <VisitBar />
       <SplitSection
         kicker="The Process"
-        title="How a Transfer Works at Auburn HQ"
-        body="Call first with the make, model, and sending dealer. Have the seller ship to Rainier Arms, 2504 Auburn Way N, Auburn, WA 98002. If the seller does not have the license on file, the store can send a copy."
+        title="Purchased a gun online? Start the transfer at Rainier Arms."
+        body="Notify the seller you would like the firearm shipped to Rainier Arms. They will request Rainier Arms' Federal Firearms License (FFL). If they do not have it on file, we will provide a copy for you."
         image={processPhoto.src}
         imageAlt={processPhoto.alt}
         imageObjectPosition={processPhoto.objectPosition ?? "center center"}

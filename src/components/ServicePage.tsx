@@ -38,6 +38,8 @@ export async function ServicePage({
   faqs,
   splits = [],
   gallery,
+  afterSplits,
+  extraJsonLd,
   path,
   breadcrumbName,
   faqHeading = "FAQ",
@@ -55,6 +57,8 @@ export async function ServicePage({
   faqs: FaqItem[];
   splits?: ServiceSplit[];
   gallery?: { kicker: string; title: string; images: ShowcaseImage[] };
+  afterSplits?: ReactNode;
+  extraJsonLd?: Record<string, unknown> | Record<string, unknown>[];
   path: string;
   breadcrumbName: string;
   faqHeading?: string;
@@ -70,6 +74,7 @@ export async function ServicePage({
             { name: "Auburn HQ", path: "/" },
             { name: breadcrumbName, path },
           ]),
+          ...(extraJsonLd ? (Array.isArray(extraJsonLd) ? extraJsonLd : [extraJsonLd]) : []),
         ]}
       />
       <PageHero
@@ -87,6 +92,7 @@ export async function ServicePage({
         <SplitSection key={split.title} {...split} reverse={index % 2 === 1} />
       ))}
       {gallery ? <PhotoMosaic {...gallery} /> : null}
+      {afterSplits}
       <section className="container-pad grid gap-12 py-16 lg:grid-cols-[1.1fr_0.9fr]">
         <div className="space-y-10">
           {sections.map((section) => (

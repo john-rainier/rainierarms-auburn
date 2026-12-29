@@ -71,15 +71,19 @@ export function Header({
   return (
     <header ref={headerRef} className="sticky top-0 z-50">
       <div className="border-b border-hairline bg-[#141618]/95 backdrop-blur-md">
-        <div className="container-pad flex h-16 max-h-16 items-center justify-between gap-3">
+        <div className="container-pad flex h-20 max-h-20 items-center justify-between gap-3">
           <Link href="/" className="flex min-h-11 min-w-0 items-center gap-3" onClick={() => setOpen(false)}>
             <span className="flex min-w-0 flex-col justify-center gap-0.5">
               <Image
-                src="/brand/rainier-arms-long-logo-white.svg"
-                alt="Rainier Arms"
-                width={168}
-                height={22}
-                className="h-5 w-auto max-w-[148px] object-contain sm:h-6 sm:max-w-[188px]"
+                src="/brand/rainier-arms-seattle-logo-white.png"
+                alt="Rainier Arms Seattle"
+                width={862}
+                height={648}
+                sizes="(max-width: 639px) 72px, 80px"
+                priority
+                loading="eager"
+                fetchPriority="high"
+                className="h-[3.25rem] w-auto self-center object-contain sm:h-14"
               />
               <span className="whitespace-nowrap font-mono text-[9px] uppercase tracking-[0.16em] text-bone/80 sm:text-[10px]">
                 Auburn, WA · HQ
@@ -126,15 +130,19 @@ export function Header({
           id="mobile-nav"
           className="fixed inset-0 z-40 flex flex-col bg-[#141618] min-[1280px]:hidden"
         >
-          <div className="container-pad flex h-16 items-center justify-between border-b border-hairline">
+          <div className="container-pad flex h-20 items-center justify-between border-b border-hairline">
             <Link href="/" className="flex min-h-11 items-center gap-3" onClick={() => setOpen(false)}>
               <span className="flex min-w-0 flex-col justify-center gap-0.5">
                 <Image
-                  src="/brand/rainier-arms-long-logo-white.svg"
-                  alt="Rainier Arms"
-                  width={168}
-                  height={22}
-                  className="h-5 w-auto max-w-[148px] object-contain"
+                  src="/brand/rainier-arms-seattle-logo-white.png"
+                  alt="Rainier Arms Seattle"
+                  width={862}
+                  height={648}
+                  sizes="72px"
+                  priority
+                  loading="eager"
+                  fetchPriority="high"
+                  className="h-[3.25rem] w-auto self-center object-contain"
                 />
                 <span className="whitespace-nowrap font-mono text-[9px] uppercase tracking-[0.16em] text-bone/80">
                   Auburn, WA · HQ

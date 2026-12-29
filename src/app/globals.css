@@ -39,6 +39,17 @@ html {
   background: var(--graphite);
 }
 
+html:has(#pricing),
+html:has(.gunsmith-pricing-page) {
+  scroll-padding-top: 0;
+}
+
+@media (max-width: 767px) {
+  html {
+    scroll-padding-bottom: 4rem;
+  }
+}
+
 body {
   margin: 0;
   overflow-x: clip;
@@ -57,6 +68,11 @@ body {
 a {
   color: inherit;
   text-decoration: none;
+}
+
+a.underline {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 img:not([data-nimg]) {
@@ -256,6 +272,132 @@ img:not([data-nimg]) {
   padding-inline: clamp(1.1rem, 4vw, 3.5rem);
 }
 
+.price-anchor {
+  scroll-margin-top: calc(var(--header-h, 4rem) + 0.35rem);
+  scroll-margin-bottom: 4.5rem;
+}
+
+@media (min-width: 768px) {
+  .price-anchor {
+    scroll-margin-bottom: 0;
+  }
+}
+
+.price-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  overflow-x: visible;
+  padding-bottom: 0;
+}
+
+.price-jump-pill {
+  display: inline-flex;
+  flex: 1 1 calc(50% - 0.2rem);
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  font-family: var(--font-martian), ui-monospace, monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bone);
+  text-align: center;
+  white-space: normal;
+}
+
+@media (min-width: 768px) {
+  .price-jump {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    padding-bottom: 0.35rem;
+  }
+
+  .price-jump-pill {
+    flex: 0 0 auto;
+    padding: 0.55rem 0.9rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+  }
+}
+
+.price-jump-pill:hover,
+.price-jump-pill:focus-visible,
+.price-jump-pill.is-active {
+  border-color: var(--crimson);
+  color: white;
+  outline: none;
+}
+
+.price-jump-pill.is-active {
+  background: var(--crimson);
+}
+
+.price-table {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .price-table {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.price-item {
+  min-width: 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.price-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.75rem 1rem;
+  min-width: 0;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.price-row p:first-child {
+  min-width: 0;
+  font-size: 0.98rem;
+  line-height: 1.4;
+  color: var(--bone);
+  overflow-wrap: break-word;
+}
+
+.price-row p:last-child {
+  margin: 0;
+  font-family: var(--font-martian), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.92rem;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  text-align: right;
+  color: var(--display);
+}
+
+.price-row.is-addon {
+  padding-left: 1rem;
+}
+
+.price-row.is-addon p {
+  color: var(--steel);
+}
+
 @media (min-width: 768px) {
   .md-container-pad {
     padding-inline: clamp(1.1rem, 4vw, 3.5rem);
@@ -435,12 +577,6 @@ img:not([data-nimg]) {
 }
 
 .hero-slideshow {
-  --hero-bg-x: 0px;
-  --hero-bg-y: 0px;
-  --hero-hud-x: 0px;
-  --hero-hud-y: 0px;
-  --hero-optic-x: 0px;
-  --hero-optic-y: 0px;
   isolation: isolate;
 }
 
@@ -448,16 +584,12 @@ img:not([data-nimg]) {
   position: absolute;
   inset: 0;
   transform: translate3d(0, 0, 0);
-  will-change: transform;
+  backface-visibility: hidden;
 }
 
 .hero-plane-bg {
   inset: -18px;
-  transform: translate3d(var(--hero-bg-x), var(--hero-bg-y), 0);
-}
-
-.hero-plane-hud {
-  transform: translate3d(var(--hero-hud-x), var(--hero-hud-y), 0);
+  will-change: transform;
 }
 
 .hero-plane-optic {
@@ -467,7 +599,7 @@ img:not([data-nimg]) {
   bottom: auto;
   width: min(22vw, 196px);
   height: min(22vw, 196px);
-  transform: translate3d(var(--hero-optic-x), var(--hero-optic-y), 0);
+  will-change: transform;
 }
 
 .hero-slide {
@@ -484,7 +616,24 @@ img:not([data-nimg]) {
 .hero-kenburns {
   position: absolute;
   inset: 0;
-  transform: scale(1.08);
+  transform: translate3d(0, 0, 0) scale(1.08);
+  transform-origin: center center;
+  backface-visibility: hidden;
+}
+
+.hero-slide.is-active .hero-kenburns,
+.hero-slide.is-outgoing .hero-kenburns {
+  will-change: transform;
+}
+
+.blog-hero-image {
+  object-position: var(--blog-hero-pos-mobile, center center);
+}
+
+@media (min-width: 768px) {
+  .blog-hero-image {
+    object-position: var(--blog-hero-pos-desktop, center center);
+  }
 }
 
 .hero-frame-a {
@@ -508,7 +657,7 @@ img:not([data-nimg]) {
 .hero-kenburns-c,
 .hero-kenburns-d {
   animation-duration: 7.2s;
-  animation-timing-function: ease-out;
+  animation-timing-function: linear;
   animation-fill-mode: forwards;
 }
 
@@ -530,37 +679,37 @@ img:not([data-nimg]) {
 
 @keyframes hero-kenburns-a {
   from {
-    transform: scale(1.08) translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0) scale(1.08);
   }
   to {
-    transform: scale(1.16) translate3d(-1.8%, 1.1%, 0);
+    transform: translate3d(-1.8%, 1.1%, 0) scale(1.16);
   }
 }
 
 @keyframes hero-kenburns-b {
   from {
-    transform: scale(1.1) translate3d(-1%, 0.4%, 0);
+    transform: translate3d(-1%, 0.4%, 0) scale(1.1);
   }
   to {
-    transform: scale(1.17) translate3d(1.4%, -0.8%, 0);
+    transform: translate3d(1.4%, -0.8%, 0) scale(1.17);
   }
 }
 
 @keyframes hero-kenburns-c {
   from {
-    transform: scale(1.09) translate3d(1.2%, 0, 0);
+    transform: translate3d(1.2%, 0, 0) scale(1.09);
   }
   to {
-    transform: scale(1.16) translate3d(-1.1%, 1.3%, 0);
+    transform: translate3d(-1.1%, 1.3%, 0) scale(1.16);
   }
 }
 
 @keyframes hero-kenburns-d {
   from {
-    transform: scale(1.08) translate3d(0.6%, -0.6%, 0);
+    transform: translate3d(0.6%, -0.6%, 0) scale(1.08);
   }
   to {
-    transform: scale(1.15) translate3d(-1.6%, 0.9%, 0);
+    transform: translate3d(-1.6%, 0.9%, 0) scale(1.15);
   }
 }
 
@@ -572,7 +721,6 @@ img:not([data-nimg]) {
 .hero-lens-sheen {
   background:
     linear-gradient(118deg, rgba(236, 232, 223, 0.07) 0%, transparent 28%, transparent 62%, rgba(139, 145, 152, 0.05) 100%);
-  mix-blend-mode: screen;
   opacity: 0.7;
 }
 
@@ -636,7 +784,6 @@ img:not([data-nimg]) {
   width: 100%;
   height: 100%;
   overflow: visible;
-  filter: drop-shadow(0 1px 1.5px rgba(28, 31, 34, 0.55));
 }
 
 .hero-optic-halo-back {
@@ -651,8 +798,10 @@ img:not([data-nimg]) {
 
 .hero-optic-bezel,
 .hero-optic-reticle-arc {
+  transform-box: view-box;
   transform-origin: 110px 110px;
   transition: transform 420ms cubic-bezier(0.2, 0.85, 0.2, 1);
+  backface-visibility: hidden;
 }
 
 .hero-optic-bezel {
@@ -686,16 +835,24 @@ img:not([data-nimg]) {
   stroke-width: 1;
 }
 
+.hero-optic-dot-glow {
+  fill: rgba(219, 0, 31, 0.28);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
 .hero-optic-dot {
   fill: #db001f;
-  filter: drop-shadow(0 0 8px rgba(219, 0, 31, 0.85));
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
 .hero-plane-optic.is-locking .hero-optic-bezel {
   animation: hero-optic-detent 420ms cubic-bezier(0.18, 0.9, 0.22, 1);
 }
 
-.hero-plane-optic.is-locking .hero-optic-dot {
+.hero-plane-optic.is-locking .hero-optic-dot,
+.hero-plane-optic.is-locking .hero-optic-dot-glow {
   animation: hero-dot-lock 400ms ease;
 }
 
@@ -714,12 +871,12 @@ img:not([data-nimg]) {
 @keyframes hero-dot-lock {
   0%,
   100% {
-    filter: drop-shadow(0 0 8px rgba(219, 0, 31, 0.85));
     opacity: 1;
+    transform: scale(1);
   }
   45% {
-    filter: drop-shadow(0 0 16px rgba(219, 0, 31, 1));
-    opacity: 1;
+    opacity: 0.78;
+    transform: scale(1.35);
   }
 }
 
@@ -787,7 +944,8 @@ img:not([data-nimg]) {
   animation: hero-progress 5.5s linear forwards;
 }
 
-.hero-slideshow[data-paused="true"] .hero-progress-fill.is-running {
+.hero-slideshow[data-paused="true"] .hero-progress-fill.is-running,
+.hero-slideshow[data-paused="true"] .hero-kenburns {
   animation-play-state: paused;
 }
 
@@ -956,6 +1114,13 @@ img:not([data-nimg]) {
   .hero-kenburns-d {
     animation: none;
     transform: none;
+    will-change: auto;
+  }
+
+  .hero-plane-bg,
+  .hero-plane-optic {
+    transform: none;
+    will-change: auto;
   }
 
   .hero-frame-a,
@@ -1007,6 +1172,7 @@ img:not([data-nimg]) {
   .hero-kenburns-d,
   .hero-plane-optic.is-locking .hero-optic-bezel,
   .hero-plane-optic.is-locking .hero-optic-dot,
+  .hero-plane-optic.is-locking .hero-optic-dot-glow,
   .hero-dot-progress.is-running::after,
   .hero-progress-fill.is-running {
     animation: none;
@@ -1019,12 +1185,17 @@ img:not([data-nimg]) {
   }
 
   .hero-kenburns {
-    transform: scale(1.04);
+    transform: translate3d(0, 0, 0) scale(1.04);
   }
 
   .hero-plane-bg,
-  .hero-plane-hud,
   .hero-plane-optic {
     transform: none;
+    will-change: auto;
+  }
+
+  .hero-slide.is-active .hero-kenburns,
+  .hero-slide.is-outgoing .hero-kenburns {
+    will-change: auto;
   }
 }

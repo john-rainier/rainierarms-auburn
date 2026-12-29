@@ -1,4 +1,10 @@
 import {
+  GUNSMITHING_PRICE_CATALOG_ID,
+  GUNSMITHING_PRICE_GROUPS,
+  type GunsmithPrice,
+  type GunsmithPriceRow,
+} from "@/lib/gunsmithing-prices";
+import {
   MAPS_URL,
   SITE_NAME,
   SITE_URL,
@@ -103,10 +109,100 @@ export function blogPostingSchema(post: BlogPost) {
       url: SITE_URL,
       logo: {
         "@type": "ImageObject",
-        url: `${SITE_URL}/brand/rainier-arms-long-logo-white.svg`,
+        url: `${SITE_URL}/brand/rainier-arms-seattle-logo-black.png`,
       },
     },
     mainEntityOfPage: `${SITE_URL}/blog/${post.slug}/`,
+  };
+}
+
+function offerFromPrice(name: string, price: GunsmithPrice) {
+  const itemOffered = {
+    "@type": "Service",
+    name,
+  };
+
+  if (price.kind === "range") {
+    return {
+      "@type": "Offer",
+      itemOffered,
+      priceCurrency: "USD",
+      priceSpecification: {
+        "@type": "PriceSpecification",
+        minPrice: price.min,
+        maxPrice: price.max,
+        priceCurrency: "USD",
+      },
+    };
+  }
+
+  if (price.kind === "hourly") {
+    return {
+      "@type": "Offer",
+      itemOffered,
+      priceCurrency: "USD",
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price: price.amount,
+        priceCurrency: "USD",
+        unitText: "hour",
+      },
+    };
+  }
+
+  return {
+    "@type": "Offer",
+    itemOffered,
+    price: price.kind === "free" ? 0 : price.amount,
+    priceCurrency: "USD",
+  };
+}
+
+function offersFromRow(row: GunsmithPriceRow) {
+  return [
+    offerFromPrice(row.name, row.price),
+    ...(row.addons ?? []).map((addon) => offerFromPrice(addon.name, addon.price)),
+  ];
+}
+
+export function gunsmithingServiceSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "Gunsmithing",
+    serviceType: "Gunsmithing",
+    url: absoluteUrl("/gunsmithing/"),
+    provider: {
+      "@id": `${SITE_URL}/#store`,
+    },
+    areaServed: "Auburn, WA",
+    hasOfferCatalog: {
+      "@id": GUNSMITHING_PRICE_CATALOG_ID,
+    },
+  };
+}
+
+export function gunsmithingPriceCatalogSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "Gunsmithing",
+    serviceType: "Gunsmithing",
+    url: absoluteUrl("/gunsmithing/pricing/"),
+    provider: {
+      "@id": `${SITE_URL}/#store`,
+    },
+    areaServed: "Auburn, WA",
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      "@id": GUNSMITHING_PRICE_CATALOG_ID,
+      name: "Gunsmithing Price List",
+      itemListElement: GUNSMITHING_PRICE_GROUPS.map((group) => ({
+        "@type": "OfferCatalog",
+        name: group.title,
+        itemListElement: group.rows.flatMap(offersFromRow),
+      })),
+    },
   };
 }
 

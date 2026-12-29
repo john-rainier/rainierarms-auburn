@@ -12,6 +12,10 @@ export type BlogPost = {
   excerpt: string;
   contentHtml: string;
   featuredImage: string;
+  featuredImagePosition?: {
+    mobile: string;
+    desktop: string;
+  };
   categories: BlogCategory[];
   tags: BlogCategory[];
 };
@@ -26,6 +30,7 @@ const posts: BlogPost[] = [
     excerpt:
       "A practical Auburn guide to buying a firearm in Washington: ID, current safety-training proof, the background check, and the ten-business-day wait.",
     featuredImage: "/images/dmg-2026/dmg-2026-precision-rifle-bipod-snow-grass.jpg",
+    featuredImagePosition: { mobile: "center center", desktop: "center center" },
     categories: [{ name: "WA Compliance", slug: "buying-guides" }],
     tags: [{ name: "Washington", slug: "washington" }],
     contentHtml: `
@@ -51,6 +56,7 @@ const posts: BlogPost[] = [
     excerpt:
       "How to start an FFL transfer at Rainier Arms Auburn, what to confirm before a firearm ships, and the current long gun, pistol, and NFA transfer fees.",
     featuredImage: "/images/dmg-2026/dmg-2026-shooter-profile-aiming-rifle.jpg",
+    featuredImagePosition: { mobile: "4% 36%", desktop: "6% 40%" },
     categories: [{ name: "FFL Transfers", slug: "buying-guides" }],
     tags: [{ name: "FFL", slug: "ffl" }],
     contentHtml: `
@@ -75,6 +81,7 @@ const posts: BlogPost[] = [
     excerpt:
       "What to ask the Rainier Arms Auburn counter about suppressors: Washington use rules, federal registration, and why you should call before you visit.",
     featuredImage: "/images/dmg-2026/dmg-2026-suppressed-precision-rifle-bipod-field.jpg",
+    featuredImagePosition: { mobile: "center 46%", desktop: "center center" },
     categories: [{ name: "Suppressors", slug: "buying-guides" }],
     tags: [{ name: "Suppressors", slug: "suppressors" }],
     contentHtml: `
@@ -97,6 +104,7 @@ const posts: BlogPost[] = [
     excerpt:
       "Buy ammunition in person at Rainier Arms Auburn HQ. Call ahead for current shelf stock, or browse the national catalog online.",
     featuredImage: "/images/dmg-2026/dmg-2026-black-pistol-red-dot-studio.jpg",
+    featuredImagePosition: { mobile: "center 42%", desktop: "center center" },
     categories: [{ name: "Ammunition", slug: "buying-guides" }],
     tags: [{ name: "Ammunition", slug: "ammunition" }],
     contentHtml: `
@@ -117,12 +125,13 @@ const posts: BlogPost[] = [
     excerpt:
       "Directions, hours, and what to expect when you visit Rainier Arms Auburn HQ from Kent, Federal Way, Tacoma, Puyallup, and nearby South King cities.",
     featuredImage: "/images/showroom/auburn-showroom-wide.jpg",
+    featuredImagePosition: { mobile: "center center", desktop: "38% center" },
     categories: [{ name: "Visit Auburn", slug: "store-updates" }],
     tags: [{ name: "Visit", slug: "visit" }],
     contentHtml: `
 <p>Rainier Arms HQ is at 2504 Auburn Way N, Auburn, WA 98002. Customers drive in from Kent, Federal Way, Tacoma, Puyallup, Renton, and nearby South King County cities for the showroom, FFL transfers, and onsite gunsmithing.</p>
 <h2>Hours and phone</h2>
-<p>Call <a href="tel:+12532182999">(253) 218-2999</a>. Posted hours are Monday–Saturday, 10:00 AM–6:00 PM PT. Saturday closes at 6:00 PM. The store is closed Sunday. Check the <a href="/contact/">contact page</a> before you leave.</p>
+<p>Call <a href="tel:+12532182999">(253) 218-2999</a>. Posted hours are Mon–Sat 10:00 AM – 6:00 PM. Sunday closed. Check the <a href="/contact/">contact page</a> before you leave.</p>
 <h2>What the store is</h2>
 <p>Auburn is the Washington Headquarters · Est. 2005 and The Premier Enthusiast Store. It is not a shooting range. Come in to see firearms, optics, and gear that are lawful to sell in Washington, and ask staff about transfers or gunsmithing.</p>
 <h2>Plan the visit</h2>
