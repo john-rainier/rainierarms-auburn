@@ -23,51 +23,50 @@ const SEO = {
   description:
     "Authorized Staccato dealer in Auburn, WA, serving the greater Seattle area. Compare 2011 pistols and visit our showroom.",
   h1: "Staccato 2011 pistols in Auburn, WA",
-  heroLine: "Looking for a Staccato dealer near Seattle?",
+  heroLine: "Authorized Staccato 2011 dealer serving the greater Seattle area.",
   heroCta: "Compare models",
   breadcrumbHome: "Auburn HQ",
-  breadcrumbPage: "Staccato",
+  breadcrumbPage: "Staccato 2011 pistols in Auburn, WA",
   intro:
-    "Rainier Arms is an authorized Staccato dealer in Washington. Our headquarters at 2504 Auburn Way N is where Seattle-area and South King County buyers can compare high-end pistols and discuss their options with staff. Rainier Arms started in Washington in 2005.",
-  lineupHeading: "Compare Staccato CS, C, C2, P, XC and XL",
-  lineupIntro: "Start here to see how the six models differ in size and weight.",
+    "Rainier Arms is an authorized Staccato 2011 dealer in Auburn, WA, serving the greater Seattle area. Visit our headquarters at 2504 Auburn Way N to handle and compare Staccato pistols in our showroom. Staccato pistols are in stock: call (253) 263-7287 to confirm a model. Special orders are available. Rainier Arms has been in Washington since 2005.",
+  lineupHeading: "Compare Staccato 2011 pistols in Auburn",
+  lineupIntro: "Compare the C, C2, P, XC and XL, or open the Staccato HD lineup below.",
   lineupKicker: "Tap to compare",
   caliberNote: "All models 9mm",
+  hdHeading: "Staccato HD models",
+  hdSummary: "See HD C3.6, C4X, P4, P4X and P4.5 specs",
+  hdIntro: "The Staccato HD line adds a redesigned optic mounting system called HOST.",
   specsSummary: "Specs and details",
   specsFootnote:
-    "Source: Staccato, checked December 30, 2026. Weights are without an optic or magazine, except the P (†), which Staccato lists for its steel frame. Staccato announced that it would discontinue the CS starting November 21, 2025. Call the Auburn store to confirm the exact configuration of any pistol.",
+    "Source: Staccato, checked December 30, 2026. Weights are without an optic or magazine, except the P (†), which Staccato lists for its steel frame. Call the Auburn store to confirm the exact configuration of any pistol.",
+  hdFootnote: "Source: Staccato, checked December 30, 2026. HD weights are listed without a magazine.",
   specsNote:
-    "All six models list 9x19 mm. Every figure above was checked directly on each model's staccato2011.com product page on December 30, 2026. Length and height are the first and third numbers in Staccato's listed dimensions. This page does not list magazine capacities or firearm prices.",
+    "All ten models list 9x19 mm. Every figure above was checked directly on each model's staccato2011.com product page on December 30, 2026. Length and height are the first and third numbers in Staccato's listed dimensions. These five HD models are the standard HD pistol lineup shown in Staccato's site menu and handgun catalog. Staccato also links separate California/Massachusetts versions and a Jack Carr edition of the HD P4X; those variants are not separate rows here. This page does not list magazine capacities or firearm prices.",
   differSummary: "How these Staccato models differ",
   opticsHeading: "Optics-ready and DPO models",
   opticsBody:
-    "Staccato offers optics-ready versions of all six models. Staccato sells mounting kits for pistols with the Dawson Precision Optic (DPO) system; the current XC and XL pages describe the Staccato Tactical Optic system. If you already own a red dot, ask our staff to check that it fits. Our Auburn gunsmithing bench also handles handgun sight installs and slide work.",
+    "Staccato offers optics-ready versions and sells mounting kits for pistols with the Dawson Precision Optic (DPO) system. The current XC and XL pages describe the Staccato Tactical Optic system. Our Auburn gunsmith mounts red dots on Staccato pistols. See gunsmithing at Rainier Arms Auburn, and call (253) 263-7287 before dropping off your pistol.",
   ammoHeading: "9mm ammunition",
   ammoBody:
-    "Staccato lists these six models in 9x19 mm. You can buy ammunition in person at the Auburn store; see ammunition at Auburn HQ and call ahead if you need a specific caliber. If you are asking about a different chambering, email sales@rainierarms.com before visiting.",
-  visitHeading: "Visiting Rainier Arms from Seattle and South King County",
+    "You can buy 9mm ammunition in person at the Auburn store; see ammunition at Auburn HQ and call ahead if you need a specific caliber. If you are asking about a different chambering, email sales@rainierarms.com before visiting.",
+  visitHeading: "Visiting Rainier Arms Auburn from the greater Seattle area",
   visitBody1:
-    "If you're driving down from Seattle, or coming from Kent, Renton, Federal Way, Des Moines or Covington, we're glad to help you compare models. Customers also visit from Tacoma and Puyallup. The store is right off SR-167. In the Auburn showroom, you can browse firearms, optics and gear and ask staff what is available for sale in Washington.",
+    "If you're driving down from Seattle, or coming from Kent, Renton, Federal Way, Des Moines or Covington, we're glad to help. Customers also visit from Tacoma and Puyallup. The store is right off SR-167. Handle Staccato models and compare how they feel in the Auburn showroom, and ask staff what is available for sale in Washington.",
   visitBody2:
     "If you bought a Staccato elsewhere, our Auburn FFL transfers desk accepts transfers from other dealers. For orders placed online, see in-store pickup. Before any purchase, read about buying a firearm in Washington.",
-  faqSummary: "Staccato questions from Seattle and Auburn shooters",
-  ctaTitle: "Talk with us about Staccato",
+  faqSummary: "Staccato questions from Auburn and greater Seattle customers",
+  ctaTitle: "Talk with us about Staccato in Auburn",
   ctaVisit: "Plan your visit",
   faqs: [
     {
-      question: "Where can Seattle shoppers find an authorized Staccato dealer?",
+      question: "Where can I find an authorized Staccato 2011 dealer in Auburn, WA?",
       answer:
-        "Rainier Arms is an authorized Staccato dealer in Washington. The store is at 2504 Auburn Way N, Auburn, WA 98002, south of Seattle. Rainier Arms has been in Washington since 2005, and Auburn is the company's headquarters.",
+        "Rainier Arms is an authorized Staccato 2011 dealer at 2504 Auburn Way N, Auburn, WA 98002. The store serves the greater Seattle area. Rainier Arms has been in Washington since 2005, and Auburn is the company's headquarters.",
     },
     {
-      question: "Which Staccato models are available at the Auburn store today?",
+      question: "Does Rainier Arms Auburn have Staccato pistols in stock?",
       answer:
-        "Call (253) 263-7287 or email sales@rainierarms.com before you come in. The models on this page are a size comparison, and staff can tell you which pistols are in the Auburn showroom and what they cost.",
-    },
-    {
-      question: "Which of these Staccato models is the smallest?",
-      answer:
-        "The Staccato CS is the smallest and lightest of the six compared here. It has a 3.5-inch barrel, is 7.1 inches long and 5.4 inches high, and weighs 23 oz without an optic or magazine. Staccato announced that it would discontinue the CS starting November 21, 2025.",
+        "Yes, Staccato pistols are in stock at Rainier Arms Auburn. Call (253) 263-7287 to confirm the model you want. Special orders are also available.",
     },
     {
       question: "What is the difference between the Staccato C and C2?",
@@ -75,14 +74,19 @@ const SEO = {
         "The C has a 4.0-inch bull barrel and weighs 26 oz. It is offered with a compact grip (5.4 inches high) or a full-size grip (5.8 inches high). The C2 has a 3.9-inch bull barrel, is 5.5 inches high, and weighs 25 oz. Both weights are without an optic or magazine.",
     },
     {
-      question: "What does DPO mean when shopping for a Staccato?",
+      question: "Which models are part of the Staccato HD lineup?",
       answer:
-        "DPO stands for Dawson Precision Optic, a system that lets a red-dot sight mount to the slide with a matching plate. Staccato's XC and XL product pages describe the Staccato Tactical Optic system. Check the exact pistol and optic before buying a mounting plate.",
+        "Staccato lists five standard HD models: the HD C3.6, HD C4X, HD P4, HD P4X and HD P4.5. The HD C4X and HD P4X have compensated barrels. HD pistols use Staccato's HOST optic mounting system, and Dawson Precision Optic (DPO) mounting kits do not fit HD pistols.",
     },
     {
-      question: "Can I shoot a Staccato before buying one at Rainier Arms Auburn?",
+      question: "Can Rainier Arms Auburn mount a red dot on a Staccato?",
       answer:
-        "There is no shooting range at the Auburn store. It is a retail showroom, where you can compare firearms and talk with staff, with gunsmithing on site. Call (253) 263-7287 ahead of time to ask whether the Staccato model you want is on the floor.",
+        "Yes. Our Auburn gunsmith mounts red dots on Staccato pistols. Call (253) 263-7287 before dropping off your pistol, and see the Auburn gunsmithing page for more about our shop.",
+    },
+    {
+      question: "Can I handle Staccato pistols at the Auburn showroom?",
+      answer:
+        "Yes. You can handle and compare Staccato models in our Auburn showroom. Call (253) 263-7287 before your visit to confirm the model you want to see.",
     },
     {
       question: "Can I take a new Staccato home the same day in Washington?",
@@ -123,19 +127,6 @@ const HERO_PHOTO = {
 } as const;
 
 const SPECS = [
-  {
-    model: "Staccato CS",
-    short: "CS",
-    label: "Smallest and lightest",
-    detail:
-      "Staccato introduced it as the smallest and lightest addition to its pistol family. Aluminum frame.",
-    barrel: '3.5" bull barrel',
-    barrelShort: '3.5"',
-    overallLength: '7.1"',
-    height: '5.4"',
-    weight: "23 oz",
-    sourceUrl: "https://staccato2011.com/products/staccato-cs",
-  },
   {
     model: "Staccato C",
     short: "C",
@@ -188,13 +179,67 @@ const SPECS = [
     model: "Staccato XL",
     short: "XL",
     label: "Longest barrel",
-    detail: "The longest barrel of these six. Steel frame; Staccato built it with competition shooters in mind.",
+    detail:
+      "The longest barrel of the ten models compared here. Steel frame; Staccato built it with competition in mind.",
     barrel: '5.4" bull barrel',
     barrelShort: '5.4"',
     overallLength: '9.1"',
     height: '5.9"',
     weight: "38 oz",
     sourceUrl: "https://staccato2011.com/products/staccato-xl",
+  },
+] as const;
+
+const HD_SPECS = [
+  {
+    model: "Staccato HD C3.6",
+    short: "HD C3.6",
+    barrel: '3.6" bull barrel',
+    barrelShort: '3.6"',
+    overallLength: '7.1"',
+    height: '4.8"',
+    weight: "24 oz",
+    sourceUrl: "https://staccato2011.com/products/staccato-hd-c3-6",
+  },
+  {
+    model: "Staccato HD C4X",
+    short: "HD C4X",
+    barrel: '4.0" compensated barrel',
+    barrelShort: '4.0"',
+    overallLength: '7.6"',
+    height: '4.84"',
+    weight: "24.5 oz",
+    sourceUrl: "https://staccato2011.com/products/staccato-hd-c4x",
+  },
+  {
+    model: "Staccato HD P4",
+    short: "HD P4",
+    barrel: '4.0" bull barrel',
+    barrelShort: '4.0"',
+    overallLength: '7.6"',
+    height: '5.6"',
+    weight: "32 oz",
+    sourceUrl: "https://staccato2011.com/products/staccato-hd-p4",
+  },
+  {
+    model: "Staccato HD P4X",
+    short: "HD P4X",
+    barrel: '4.0" compensated barrel',
+    barrelShort: '4.0"',
+    overallLength: '7.6"',
+    height: '5.5"',
+    weight: "32.5 oz",
+    sourceUrl: "https://staccato2011.com/products/staccato-hd-p4x",
+  },
+  {
+    model: "Staccato HD P4.5",
+    short: "HD P4.5",
+    barrel: '4.5" sight block barrel',
+    barrelShort: '4.5"',
+    overallLength: '8.1"',
+    height: '5.6"',
+    weight: "34 oz",
+    sourceUrl: "https://staccato2011.com/products/staccato-hd-p4-5",
   },
 ] as const;
 
@@ -214,6 +259,76 @@ export const metadata: Metadata = pageMetadata({
   path: PATH,
   absoluteTitle: true,
 });
+
+function SpecBlock({
+  rows,
+  caption,
+}: {
+  rows: readonly {
+    model: string;
+    short: string;
+    barrel: string;
+    barrelShort: string;
+    overallLength: string;
+    height: string;
+    weight: string;
+  }[];
+  caption: string;
+}) {
+  return (
+    <>
+      <div className={s.desktopTable}>
+        <table className={s.specTable}>
+          <caption className={s.srOnly}>{caption}</caption>
+          <thead>
+            <tr>
+              <th scope="col">Model</th>
+              <th scope="col">Barrel</th>
+              <th scope="col">Length</th>
+              <th scope="col">Height</th>
+              <th scope="col">Weight</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr key={row.model}>
+                <th scope="row">{row.short}</th>
+                <td>{row.barrel}</td>
+                <td>{row.overallLength}</td>
+                <td>{row.height}</td>
+                <td>{row.weight}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div className={s.phoneSpecs}>
+        {rows.map((row) => (
+          <details key={row.model} className={s.phoneSpec}>
+            <summary>
+              {row.short} · {row.barrelShort} barrel · {row.weight}
+              <span aria-hidden="true" className={s.plus} />
+            </summary>
+            <dl>
+              <div>
+                <dt>Barrel</dt>
+                <dd>{row.barrel}</dd>
+              </div>
+              <div>
+                <dt>Length</dt>
+                <dd>{row.overallLength}</dd>
+              </div>
+              <div>
+                <dt>Height</dt>
+                <dd>{row.height}</dd>
+              </div>
+            </dl>
+          </details>
+        ))}
+      </div>
+    </>
+  );
+}
 
 export default async function StaccatoPage() {
   const contact = await getStoreContact();
@@ -289,6 +404,38 @@ export default async function StaccatoPage() {
               weight: row.weight,
             }))}
           />
+
+          <div className={s.hdBlock}>
+            <h3 className={s.hdHeading}>{SEO.hdHeading}</h3>
+            <details className={s.accordion}>
+              <summary>
+                {SEO.hdSummary} <span aria-hidden="true" className={s.plus} />
+              </summary>
+              <div className={s.detailBody}>
+                <p>{SEO.hdIntro}</p>
+                <SpecBlock
+                  rows={HD_SPECS}
+                  caption="Staccato HD C3.6, C4X, P4, P4X, and P4.5 barrel, length, height, and weight"
+                />
+                <p className={s.note}>{SEO.hdFootnote}</p>
+                <p className={s.sourceRow}>
+                  {HD_SPECS.map((row, index) => (
+                    <span key={row.sourceUrl}>
+                      {index > 0 ? " · " : null}
+                      <a
+                        href={row.sourceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${row.model} specifications on staccato2011.com`}
+                      >
+                        {row.short}
+                      </a>
+                    </span>
+                  ))}
+                </p>
+              </div>
+            </details>
+          </div>
         </div>
       </section>
 
@@ -301,61 +448,18 @@ export default async function StaccatoPage() {
               </summary>
               <div className={s.detailBody}>
                 <p>
-                  <strong>Looking for a Staccato dealer near Seattle?</strong> {SEO.intro}
+                  Rainier Arms is an authorized Staccato 2011 dealer in Auburn, WA, serving the
+                  greater Seattle area. Visit our headquarters at 2504 Auburn Way N to handle and
+                  compare Staccato pistols in our showroom. Staccato pistols are in stock: call{" "}
+                  <a href={`tel:${contact.phoneTel}`}>{contact.phoneDisplay}</a> to confirm a model.
+                  Special orders are available. Rainier Arms has been in Washington since 2005.
                 </p>
 
                 <h3>Factory comparison</h3>
-                <div className={s.desktopTable}>
-                  <table className={s.specTable}>
-                    <caption className={s.srOnly}>
-                      Staccato CS, C, C2, P, XC, and XL barrel, length, height, and weight
-                    </caption>
-                    <thead>
-                      <tr>
-                        <th scope="col">Model</th>
-                        <th scope="col">Barrel</th>
-                        <th scope="col">Length</th>
-                        <th scope="col">Height</th>
-                        <th scope="col">Weight</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {SPECS.map((row) => (
-                        <tr key={row.model}>
-                          <th scope="row">{row.short}</th>
-                          <td>{row.barrel}</td>
-                          <td>{row.overallLength}</td>
-                          <td>{row.height}</td>
-                          <td>{row.weight}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-                <div className={s.phoneSpecs}>
-                  {SPECS.map((row) => (
-                    <details key={row.model} className={s.phoneSpec}>
-                      <summary>
-                        {row.short} · {row.barrelShort} barrel · {row.weight}
-                        <span aria-hidden="true" className={s.plus} />
-                      </summary>
-                      <dl>
-                        <div>
-                          <dt>Barrel</dt>
-                          <dd>{row.barrel}</dd>
-                        </div>
-                        <div>
-                          <dt>Length</dt>
-                          <dd>{row.overallLength}</dd>
-                        </div>
-                        <div>
-                          <dt>Height</dt>
-                          <dd>{row.height}</dd>
-                        </div>
-                      </dl>
-                    </details>
-                  ))}
-                </div>
+                <SpecBlock
+                  rows={SPECS}
+                  caption="Staccato C, C2, P, XC, and XL barrel, length, height, and weight"
+                />
                 <p className={s.note}>{SEO.specsFootnote}</p>
                 <p className={s.note}>{SEO.specsNote}</p>
                 <p className={s.sourceRow}>
@@ -373,6 +477,12 @@ export default async function StaccatoPage() {
                     </span>
                   ))}
                 </p>
+                <p className={s.note}>
+                  HD manufacturer specs:{" "}
+                  <a href="https://staccato2011.com/shop/handguns" target="_blank" rel="noopener noreferrer">
+                    handgun catalog
+                  </a>
+                </p>
 
                 <h3>{SEO.differSummary}</h3>
                 <dl className={s.modelDetails}>
@@ -386,30 +496,29 @@ export default async function StaccatoPage() {
 
                 <h3>{SEO.opticsHeading}</h3>
                 <p>
-                  Staccato offers optics-ready versions of all six models. Staccato sells mounting
-                  kits for pistols with the Dawson Precision Optic (DPO) system; the current XC and
-                  XL pages describe the Staccato Tactical Optic system. If you already own a red
-                  dot, ask our staff to check that it fits. Our{" "}
-                  <Link href="/gunsmithing/">Auburn gunsmithing bench</Link> also handles handgun
-                  sight installs and slide work.
+                  Staccato offers optics-ready versions and sells mounting kits for pistols with the
+                  Dawson Precision Optic (DPO) system. The current XC and XL pages describe the
+                  Staccato Tactical Optic system. Our Auburn gunsmith mounts red dots on Staccato
+                  pistols. See <Link href="/gunsmithing/">gunsmithing at Rainier Arms Auburn</Link>,
+                  and call <a href={`tel:${contact.phoneTel}`}>{contact.phoneDisplay}</a> before
+                  dropping off your pistol.
                 </p>
 
                 <h3>{SEO.ammoHeading}</h3>
                 <p>
-                  Staccato lists these six models in 9x19 mm. You can buy ammunition in person at
-                  the Auburn store; see <Link href="/ammunition/">ammunition at Auburn HQ</Link> and
-                  call ahead if you need a specific caliber. If you are asking about a different
-                  chambering, email <a href={`mailto:${STORE_EMAIL}`}>{STORE_EMAIL}</a> before
-                  visiting.
+                  You can buy 9mm ammunition in person at the Auburn store; see{" "}
+                  <Link href="/ammunition/">ammunition at Auburn HQ</Link> and call ahead if you
+                  need a specific caliber. If you are asking about a different chambering, email{" "}
+                  <a href={`mailto:${STORE_EMAIL}`}>{STORE_EMAIL}</a> before visiting.
                 </p>
 
                 <h3>{SEO.visitHeading}</h3>
                 <p>
                   If you&apos;re driving down from Seattle, or coming from Kent, Renton, Federal
-                  Way, Des Moines or Covington, we&apos;re glad to help you compare models.
-                  Customers also visit from Tacoma and Puyallup. The store is right off SR-167. In
-                  the <Link href="/showroom/">Auburn showroom</Link>, you can browse firearms,
-                  optics and gear and ask staff what is available for sale in Washington.
+                  Way, Des Moines or Covington, we&apos;re glad to help. Customers also visit from
+                  Tacoma and Puyallup. The store is right off SR-167. Handle Staccato models and
+                  compare how they feel in the <Link href="/showroom/">Auburn showroom</Link>, and
+                  ask staff what is available for sale in Washington.
                 </p>
                 <p>
                   If you bought a Staccato elsewhere, our{" "}

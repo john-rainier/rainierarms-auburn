@@ -25,7 +25,7 @@ export function StaccatoLineup({
   kicker: string;
   caliberNote: string;
 }) {
-  const [selected, setSelected] = useState<[number, number]>([0, 3]);
+  const [selected, setSelected] = useState<[number, number]>([0, 2]);
 
   function toggle(index: number) {
     setSelected((current) => {

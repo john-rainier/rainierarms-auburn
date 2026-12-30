@@ -5,6 +5,7 @@ import s from "./staccato.module.css";
 
 const PAGE_LINKS = [
   { phrase: "guide to buying a firearm in Washington", href: "/blog/buying-a-firearm-in-washington-auburn/" },
+  { phrase: "Auburn gunsmithing page", href: "/gunsmithing/" },
   { phrase: "Auburn FFL transfers page", href: "/ffl-transfers/" },
   { phrase: "in-store pickup page", href: "/in-store-pickup/" },
   { phrase: "contact page", href: "/contact/" },
