@@ -114,16 +114,11 @@ const SEO = {
 
 /* =============================================================================
    PHOTO CONSTANT
-   Set src to an unused, sharp, real Staccato photo when one is approved.
-   Leave src empty to keep the dark typographic hero. Do not use a stand-in.
-   Current candidates:
-   - public/images/editorial/brands-staccato-hd-p4-pair-studio.jpg is not in this repo
-   - public/images/editorial/hero-1-staccato-2011-suppressed-moody.jpg is already
-     used on the homepage, showroom, brands, and blog
+   Hero photo approved for this preview. Unused elsewhere on the Auburn site.
    ============================================================================= */
 const HERO_PHOTO = {
-  src: "",
-  alt: "",
+  src: "/images/editorial/staccato-2011-pair-dark.jpg",
+  alt: "Staccato 2011 pistols at Rainier Arms in Auburn, WA",
 } as const;
 
 const SPECS = [
@@ -257,6 +252,7 @@ export const metadata: Metadata = pageMetadata({
   title: SEO.title,
   description: SEO.description,
   path: PATH,
+  image: HERO_PHOTO.src,
   absoluteTitle: true,
 });
 
@@ -363,8 +359,7 @@ export default async function StaccatoPage() {
               src={HERO_PHOTO.src}
               alt={HERO_PHOTO.alt}
               fill
-              preload
-              fetchPriority="high"
+              priority
               sizes="(min-width: 1024px) 70vw, 100vw"
               className={s.heroImage}
             />

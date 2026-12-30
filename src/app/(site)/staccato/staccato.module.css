@@ -76,7 +76,7 @@
 
 .heroImage {
   object-fit: cover;
-  object-position: center;
+  object-position: center 58%;
 }
 
 .heroBottom {
