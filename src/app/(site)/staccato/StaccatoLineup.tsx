@@ -40,7 +40,10 @@ export function StaccatoLineup({
     <div className={s.lineupGrid}>
       <div>
         <div className={s.sectionHead}>
-          <h2 className={s.h2}>{heading}</h2>
+          <div>
+            <p className={s.lineupLabel}>The lineup</p>
+            <h2 className={s.lineupH2}>{heading}</h2>
+          </div>
           <p className={s.kicker}>{kicker}</p>
         </div>
         <p className={s.lineupIntro}>{intro}</p>

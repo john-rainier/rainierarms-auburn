@@ -27,6 +27,7 @@ const SEO = {
   heroCta: "Compare models",
   breadcrumbHome: "Auburn HQ",
   breadcrumbPage: "Staccato 2011 pistols in Auburn, WA",
+  eyebrow: "Auburn HQ",
   intro:
     "Rainier Arms is an authorized Staccato 2011 dealer in Auburn, WA, serving the greater Seattle area. Visit our headquarters at 2504 Auburn Way N to handle and compare Staccato pistols in our showroom. Staccato pistols are in stock: call (253) 263-7287 to confirm a model. Special orders are available. Rainier Arms has been in Washington since 2005.",
   lineupHeading: "Compare Staccato 2011 pistols in Auburn",
@@ -55,7 +56,8 @@ const SEO = {
   visitBody2:
     "If you bought a Staccato elsewhere, our Auburn FFL transfers desk accepts transfers from other dealers. For orders placed online, see in-store pickup. Before any purchase, read about buying a firearm in Washington.",
   faqSummary: "Staccato questions from Auburn and greater Seattle customers",
-  ctaTitle: "Talk with us about Staccato in Auburn",
+  ctaTitle: "See one in Auburn",
+  ctaCall: "Call the store",
   ctaVisit: "Plan your visit",
   faqs: [
     {
@@ -345,11 +347,7 @@ export default async function StaccatoPage() {
         ]}
       />
 
-      <nav className={s.crumb} aria-label="Breadcrumb">
-        <Link href="/">{SEO.breadcrumbHome}</Link>
-        <span aria-hidden="true"> / </span>
-        <span>{SEO.breadcrumbPage}</span>
-      </nav>
+      <p className={s.crumb}>{SEO.eyebrow}</p>
 
       {hasPhoto ? (
         <header className={s.hero}>
@@ -547,7 +545,12 @@ export default async function StaccatoPage() {
               <h2 id="faq" className={s.faqHeading}>
                 {SEO.faqSummary}
               </h2>
-              <StaccatoFaq items={SEO.faqs} />
+              <details className={s.accordion}>
+                <summary>
+                  Open questions <span aria-hidden="true" className={s.plus} />
+                </summary>
+                <StaccatoFaq items={SEO.faqs} />
+              </details>
             </div>
           </div>
         </div>
@@ -559,8 +562,12 @@ export default async function StaccatoPage() {
             {SEO.ctaTitle}
           </h2>
           <div className={s.ctaActions}>
-            <a className={s.primary} href={`tel:${contact.phoneTel}`}>
-              Call {contact.phoneDisplay}
+            <a
+              className={s.primary}
+              href={`tel:${contact.phoneTel}`}
+              aria-label={`Call the store at ${contact.phoneDisplay}`}
+            >
+              {SEO.ctaCall}
             </a>
             <Link className={s.secondary} href="/contact/">
               {SEO.ctaVisit}
