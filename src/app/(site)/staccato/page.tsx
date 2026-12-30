@@ -548,12 +548,10 @@ export default async function StaccatoPage() {
               </div>
             </details>
 
-            <details className={s.accordion}>
-              <summary>
-                {SEO.faqSummary} <span aria-hidden="true" className={s.plus} />
-              </summary>
+            <div className={s.faqBlock}>
+              <h2 className={s.faqHeading}>{SEO.faqSummary}</h2>
               <StaccatoFaq items={SEO.faqs} />
-            </details>
+            </div>
           </div>
         </div>
       </section>

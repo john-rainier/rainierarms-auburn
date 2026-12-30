@@ -579,6 +579,21 @@ details[open] > summary .plus::after {
   line-height: 22px;
 }
 
+.faqBlock {
+  padding: 18px 0 8px;
+}
+
+.faqHeading {
+  margin: 0 0 8px;
+  font-family: var(--font-archivo), "Archivo", sans-serif;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #ece8df;
+}
+
 .faq {
   border-top: 1px solid rgba(197, 201, 206, 0.22);
 }

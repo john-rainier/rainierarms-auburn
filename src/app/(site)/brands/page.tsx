@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { getFeaturedPhotoMap, getStoreContact, resolvePhoto } from "@/lib/cms";
@@ -57,6 +58,11 @@ export default async function BrandsPage() {
         </ul>
         <p className="mt-6 max-w-2xl text-base leading-[26px] text-bone/80">
           Stock changes daily. Call to check.
+        </p>
+        <p className="mt-3 max-w-2xl text-base leading-[26px] text-bone/80">
+          <Link className="underline underline-offset-4 hover:text-white" href="/staccato/">
+            Staccato 2011 pistols in Auburn
+          </Link>
         </p>
       </section>
     </>

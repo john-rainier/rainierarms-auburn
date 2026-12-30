@@ -1,10 +1,11 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 import { SpecTable } from "@/components/SpecTable";
 
 type SplitSectionProps = {
   kicker: string;
   title: string;
-  body: string;
+  body: ReactNode;
   image: string;
   imageAlt: string;
   imageObjectPosition?: string;
