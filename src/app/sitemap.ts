@@ -9,6 +9,7 @@ const pages = [
   "/suppressors/",
   "/gunsmithing/",
   "/brands/",
+  "/staccato/",
   "/in-store-pickup/",
   "/ammunition/",
   "/contact/",

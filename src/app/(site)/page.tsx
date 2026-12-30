@@ -182,6 +182,13 @@ export default async function HomePage() {
             Call Auburn HQ to confirm which high-end firearm and optics brands are on the Washington
             Headquarters floor today. Brand collections and checkout stay on RainierArms.com.
           </p>
+          <p className="mt-3 max-w-2xl text-base leading-[26px] text-bone/80">
+            Shopping for a 2011? Visit our{" "}
+            <Link className="underline underline-offset-4 hover:text-white" href="/staccato/">
+              Staccato 2011 dealer in Auburn, WA
+            </Link>
+            .
+          </p>
           <ul className="mt-8 grid grid-cols-2 gap-x-8 border-t border-hairline md:grid-cols-4">
             {["Staccato", "Nighthawk", "Nightforce", "Aimpoint", "HUXWRX", "SilencerCo", "Trijicon", "Daniel Defense"].map(
               (brand) => (

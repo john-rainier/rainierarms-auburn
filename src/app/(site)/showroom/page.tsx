@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { FaqList } from "@/components/FaqList";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
@@ -52,7 +53,16 @@ export default async function ShowroomPage() {
       <SplitSection
         kicker="01  /  In Person"
         title="Firearms You Can See in Person"
-        body="The Auburn headquarters store is built for comparison. Handle Washington-compliant firearms, check fit, and talk with staff before you buy."
+        body={
+          <>
+            The Auburn headquarters store is built for comparison. Handle Washington-compliant
+            firearms, check fit, and talk with staff before you buy. You can also{" "}
+            <Link className="underline underline-offset-4 hover:text-white" href="/staccato/">
+              compare Staccato 2011 pistols in Auburn
+            </Link>
+            .
+          </>
+        }
         image={firearms.src}
         imageAlt={firearms.alt}
         imageObjectPosition={firearms.objectPosition}
