@@ -104,7 +104,7 @@ export function HeroScope() {
           <path d="M948 972 H972 V948" vectorEffect="non-scaling-stroke" />
         </g>
       </svg>
-      <p className="hero-scope-geo">47.33° N · 122.22° W // AUBURN HQ</p>
+      <p className="hero-scope-geo">47.33° N · 122.22° W</p>
     </>
   );
 }

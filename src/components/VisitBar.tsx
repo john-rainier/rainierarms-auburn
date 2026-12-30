@@ -1,10 +1,27 @@
 import { getStoreContact } from "@/lib/cms";
 import { DIRECTIONS_URL, STORE_ADDRESS, STORE_HOURS } from "@/lib/site-config";
 
-export async function VisitBar() {
+export async function VisitBar({
+  compact = false,
+  showDirections = true,
+}: {
+  compact?: boolean;
+  showDirections?: boolean;
+}) {
   const contact = await getStoreContact();
   const hoursPrimary = contact.hoursOverridden ? contact.hoursDisplay : STORE_HOURS.bar;
   const hoursSunday = contact.hoursOverridden ? null : STORE_HOURS.sunday;
+
+  if (compact) {
+    return (
+      <div className="visit-bar border-y border-hairline bg-charcoal">
+        <p className="container-pad py-3 font-mono text-[13px] uppercase leading-[18px] tracking-[0.08em]">
+          {hoursPrimary}
+          {hoursSunday ? ` · ${hoursSunday}` : ""}
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div className="visit-bar border-y border-hairline bg-charcoal">
@@ -26,11 +43,13 @@ export async function VisitBar() {
             {hoursSunday ? <span className="block">{hoursSunday}</span> : null}
           </p>
         </div>
-        <div className="col-span-2 flex items-end md:col-span-1">
-          <a className="btn btn-primary w-full md:w-auto" href={DIRECTIONS_URL} target="_blank" rel="noreferrer">
-            Get Directions
-          </a>
-        </div>
+        {showDirections ? (
+          <div className="col-span-2 flex items-end md:col-span-1">
+            <a className="btn btn-primary w-full md:w-auto" href={DIRECTIONS_URL} target="_blank" rel="noreferrer">
+              Get Directions
+            </a>
+          </div>
+        ) : null}
       </div>
     </div>
   );

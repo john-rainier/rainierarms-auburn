@@ -78,7 +78,7 @@ export function ApplyForm() {
         </label>
         <label className="block">
           <span className="kicker">Phone</span>
-          <input required name="phone" className="mt-2 w-full border border-hairline bg-charcoal px-4 py-3 text-bone outline-none focus:border-bone" />
+          <input required type="tel" name="phone" inputMode="tel" autoComplete="tel" className="mt-2 w-full border border-hairline bg-charcoal px-4 py-3 text-bone outline-none focus:border-bone" />
         </label>
       </div>
       <fieldset>
@@ -131,8 +131,8 @@ export function ApplyForm() {
             className="sr-only"
             onChange={(event) => takeFile(event.target.files?.[0] ?? null)}
           />
-          <span className="font-display text-2xl">Drop a PDF, DOC, or DOCX</span>
-          <span className="mt-2 text-base leading-[26px] text-steel">Up to 10 MB {file ? `· ${file.name}` : ""}</span>
+          <span className="font-display text-2xl">Choose a file</span>
+          <span className="mt-2 text-base leading-[26px] text-steel">PDF, DOC, or DOCX, up to 10 MB {file ? `· ${file.name}` : ""}</span>
         </label>
       </div>
       <button className="btn btn-primary" type="submit" disabled={status === "sending"}>

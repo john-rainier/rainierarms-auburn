@@ -1,7 +1,6 @@
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { SpecTable } from "@/components/SpecTable";
-import { VisitBar } from "@/components/VisitBar";
 import { getFeaturedPhotoMap, getStoreContact, resolvePhoto } from "@/lib/cms";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbListSchema } from "@/lib/schema";
@@ -18,7 +17,7 @@ export const metadata = pageMetadata({
 
 export default async function AmmunitionPage() {
   const [contact, photos] = await Promise.all([getStoreContact(), getFeaturedPhotoMap()]);
-  const hero = resolvePhoto(photos, "ammo-hero", SHOWCASE.storefront);
+  const hero = resolvePhoto(photos, "ammo-hero", SHOWCASE.showroomWide);
 
   return (
     <>
@@ -35,8 +34,8 @@ export default async function AmmunitionPage() {
         image={hero.src}
         imageAlt={hero.alt}
         imageObjectPosition={hero.objectPosition}
+        compact
       />
-      <VisitBar />
       <section className="container-pad grid gap-12 py-16 lg:grid-cols-2">
         <div className="space-y-10">
           <article>
@@ -59,7 +58,7 @@ export default async function AmmunitionPage() {
               Browse ammunition on the national catalog. Checkout stays on RainierArms.com.
             </p>
             <a className="btn btn-primary mt-6" href={AMMO_CATALOG_URL}>
-              Shop Online at RainierArms.com
+              Shop Online
             </a>
           </article>
         </div>

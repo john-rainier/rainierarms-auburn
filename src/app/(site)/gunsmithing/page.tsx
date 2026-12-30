@@ -22,8 +22,8 @@ export default async function GunsmithingPage() {
     alt: "Custom 2011 pistol with optic, weapon light, and trigger on a gunsmith bench at Rainier Arms Auburn",
   });
   const bench = resolvePhoto(photos, "gunsmithing-1", {
-    ...SHOWCASE.twoTonePistol,
-    alt: "Two-tone pistol detail prepared for handgun service at Rainier Arms Auburn",
+    ...SHOWCASE.pistolLight,
+    alt: "Pistol with a weapon light staged for handgun service at Rainier Arms Auburn",
   });
   const finished = resolvePhoto(photos, "gunsmithing-2", {
     ...SHOWCASE.blackPistol,
@@ -56,7 +56,7 @@ export default async function GunsmithingPage() {
       sections={[
         {
           heading: "Gunsmithing at Auburn HQ",
-          copy: "Headquarters keeps an onsite bench for enthusiast rifles and pistols. Use the published list for regular jobs, then talk with the bench about fit and timing. Paid services start at $25, and bolt head spacing is free. If a service is not listed, email the bench before drop-off.",
+          copy: "The Auburn bench handles onsite gunsmithing for enthusiast rifles and pistols. Use the published list for regular jobs, then talk with the bench about fit and timing. Paid services start at $25, and bolt headspacing is free. If a service is not listed, call the store before drop-off.",
         },
         {
           heading: "How to Drop Off a Firearm",

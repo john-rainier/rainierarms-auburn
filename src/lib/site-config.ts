@@ -63,7 +63,8 @@ export function formatStoreRatingLabel(
   reviewCount: number,
   live: boolean,
 ): string {
-  const countLabel = live ? `${reviewCount}` : `${reviewCount}+`;
+  const formatted = reviewCount.toLocaleString("en-US");
+  const countLabel = live ? formatted : `${formatted}+`;
   return `${rating.toFixed(1)} / 5 Stars (${countLabel} Google Reviews)`;
 }
 
@@ -125,7 +126,7 @@ export const TRANSFER_FEE_SPEC_ROWS = [
 export const ONLINE_STORE_URL = "https://www.rainierarms.com/";
 export const NFA_CATALOG_URL = "https://www.rainierarms.com/complete-firearms-class-iii/nfa/";
 export const SUPPRESSORS_CATALOG_URL = "https://www.rainierarms.com/suppressors/";
-export const AMMO_CATALOG_URL = "https://www.rainierarms.com/";
+export const AMMO_CATALOG_URL = "https://www.rainierarms.com/ammunition/";
 
 export const NAV_LINKS = [
   { href: "/showroom/", label: "Showroom" },

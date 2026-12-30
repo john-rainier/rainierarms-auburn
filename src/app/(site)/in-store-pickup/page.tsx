@@ -15,7 +15,7 @@ export const metadata = pageMetadata({
 
 export default async function InStorePickupPage() {
   const [contact, photos] = await Promise.all([getStoreContact(), getFeaturedPhotoMap()]);
-  const hero = resolvePhoto(photos, "pickup-hero", SHOWCASE.buildingFront);
+  const hero = resolvePhoto(photos, "pickup-hero", SHOWCASE.showroomWide);
 
   return (
     <ServicePage
@@ -28,6 +28,8 @@ export default async function InStorePickupPage() {
       path="/in-store-pickup/"
       breadcrumbName="In-Store Pickup"
       faqHeading="Pickup FAQ"
+      compactHero
+      showVisitBar={false}
       specs={[
         { label: "Ask first", value: contact.phoneDisplay },
         { label: "Checkout", value: "Place the order on RainierArms.com" },

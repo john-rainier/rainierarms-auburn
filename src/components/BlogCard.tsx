@@ -56,7 +56,7 @@ export function BlogCard({
         <Heading className="display mt-3 text-[clamp(1.45rem,6.4vw,1.85rem)] leading-[0.95]">
           {title}
         </Heading>
-        <p className="mt-3 text-base leading-[26px] text-bone/70">{excerpt}</p>
+        <p className="blog-card-excerpt mt-3 text-base leading-[26px] text-bone/70">{excerpt}</p>
         <p className="mt-4 font-mono text-[13px] leading-[18px] uppercase tracking-[0.16em] text-bone">
           Read Article →
         </p>
