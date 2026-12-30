@@ -5,7 +5,7 @@ Washington Headquarters website for [auburn.rainierarms.com](https://auburn.rain
 ## Store facts
 
 - Address: 2504 Auburn Way N, Auburn, WA 98002
-- Phone: (253) 218-2999
+- Phone: (253) 263-7287
 - Hours default: Mon–Sat 10:00 AM – 6:00 PM, Sunday closed
 - Email: set in `src/lib/site-config.ts` (`STORE_EMAIL`)
 - FFL transfer fees: long gun $35, pistol / handgun $75, NFA item $105 total ($80 NFA transfer fee + $25 SilencerShop Kiosk fee). SilencerShop charges dealers $25 per suppressor application, and the customer pays that kiosk fee.

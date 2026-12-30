@@ -31,7 +31,7 @@ export const auburnSiteSettings = defineType({
       group: "store",
       description:
         "Shown in the header, homepage Call button, footer, Contact page, and Visit bar.",
-      placeholder: "(253) 218-2999",
+      placeholder: "(253) 263-7287",
       initialValue: LIVE_STORE_SETTINGS.phoneOverride,
     }),
     defineField({
