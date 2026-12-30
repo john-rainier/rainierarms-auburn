@@ -7,6 +7,7 @@ import { PortableBody } from "@/components/PortableBody";
 import { getMergedPostBySlug, getMergedRelatedPosts, getSanityPostSlugs, metadataWithSeo } from "@/lib/cms";
 import { formatPostDate, getAllPosts } from "@/lib/posts";
 import { blogPostingSchema, breadcrumbListSchema } from "@/lib/schema";
+import { STORE_PHONE_DISPLAY, STORE_PHONE_TEL } from "@/lib/site-config";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -122,8 +123,8 @@ export default async function BlogPostPage({ params }: Props) {
               <p className="mt-4 max-w-xl text-base leading-[26px] text-bone/80">
                 Rainier Arms Auburn at 2504 Auburn Way N handles the showroom, gunsmithing, FFL
                 transfers, and local pickup questions. Call{" "}
-                <a className="tap-link underline underline-offset-4" href="tel:+12532182999">
-                  (253) 218-2999
+                <a className="tap-link underline underline-offset-4" href={`tel:${STORE_PHONE_TEL}`}>
+                  {STORE_PHONE_DISPLAY}
                 </a>
                 .
               </p>

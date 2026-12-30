@@ -2,7 +2,7 @@ import { STORE_PHONE_DISPLAY, STORE_PHONE_TEL } from "@/lib/site-config";
 
 function isPhoneValue(value: string) {
   const digits = value.replace(/\D/g, "");
-  return digits === "2532182999" || value.trim() === STORE_PHONE_DISPLAY;
+  return digits === "2532637287" || value.trim() === STORE_PHONE_DISPLAY;
 }
 
 function isEmailValue(value: string) {
