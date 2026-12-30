@@ -544,7 +544,9 @@ export default async function StaccatoPage() {
             </details>
 
             <div className={s.faqBlock}>
-              <h2 className={s.faqHeading}>{SEO.faqSummary}</h2>
+              <h2 id="faq" className={s.faqHeading}>
+                {SEO.faqSummary}
+              </h2>
               <StaccatoFaq items={SEO.faqs} />
             </div>
           </div>

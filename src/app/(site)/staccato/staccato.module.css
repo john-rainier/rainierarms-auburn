@@ -79,6 +79,12 @@
   object-position: center 58%;
 }
 
+@media (min-width: 1024px) {
+  .heroImage {
+    object-position: 62% 55%;
+  }
+}
+
 .heroBottom {
   position: relative;
   z-index: 2;
@@ -790,7 +796,8 @@ details[open] > summary .plus::after {
     grid-column: 1;
     grid-row: 1;
     padding: 0 24px 0 max(40px, calc((100vw - 1248px) / 2 + 40px));
-    font-size: clamp(54px, 4.65vw, 72px);
+    font-size: clamp(48px, 4.1vw, 64px);
+    max-width: 560px;
   }
 
   .heroType .h1 {
@@ -818,8 +825,8 @@ details[open] > summary .plus::after {
     right: 0;
     top: 50%;
     transform: translateY(-50%);
-    width: 64%;
-    max-width: 1050px;
+    width: 58%;
+    max-width: 980px;
     max-height: none;
     aspect-ratio: 3 / 2;
     margin: 0;
