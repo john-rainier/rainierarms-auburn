@@ -547,7 +547,7 @@ export default async function StaccatoPage() {
               </h2>
               <details className={s.accordion}>
                 <summary>
-                  Open questions <span aria-hidden="true" className={s.plus} />
+                  See all questions <span aria-hidden="true" className={s.plus} />
                 </summary>
                 <StaccatoFaq items={SEO.faqs} />
               </details>
