@@ -842,11 +842,11 @@ details[open] > summary .plus::after {
   }
 
   .cards {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .cards button:last-child:nth-child(odd) {
-    grid-column: auto;
+    grid-column: 1 / -1;
   }
 
   .card {
@@ -855,7 +855,7 @@ details[open] > summary .plus::after {
   }
 
   .cardName {
-    font-size: 42px;
+    font-size: 54px;
   }
 
   .cardLabel {
