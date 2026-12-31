@@ -41,7 +41,7 @@ export default async function ShowroomPage() {
       <PageHero
         kicker="Headquarters Showroom · Auburn, WA"
         title="The Auburn Headquarters Showroom"
-        body="Walk the Auburn showroom for high-end firearms, optics, and gear. Staff can explain what is lawful to sell in Washington."
+        body="Walk the Auburn showroom for high-end firearms, optics, and gear. Staff can explain what is lawful to sell in Washington. Shooters from Seattle and the greater Seattle area come to this Auburn headquarters floor to handle firearms and optics in person."
         image={hero.src}
         imageAlt={hero.alt}
         imageObjectPosition={hero.objectPosition ?? "center center"}

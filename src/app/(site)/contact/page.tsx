@@ -68,7 +68,8 @@ export default async function ContactPage() {
             </h2>
             <p className="mt-4 max-w-xl text-base leading-[26px] text-bone/80">
               Customers from Kent, Federal Way, Tacoma, Puyallup, Renton, and South King
-              County visit Rainier Arms HQ in Auburn.
+              County visit Rainier Arms HQ in Auburn. The Auburn store also serves visitors from
+              Seattle and the greater Seattle area.
             </p>
           </article>
           <article>

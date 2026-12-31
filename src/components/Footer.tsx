@@ -85,7 +85,7 @@ export async function Footer() {
           <div className="col-span-2 min-w-0 lg:col-span-1">
             <Image
               src="/brand/rainier-arms-seattle-logo-white.png"
-              alt="Rainier Arms Seattle"
+              alt="Rainier Arms Auburn"
               width={862}
               height={648}
               className="h-[72px] w-auto self-start object-contain"

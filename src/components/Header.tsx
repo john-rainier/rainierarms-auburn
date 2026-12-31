@@ -75,7 +75,7 @@ export function Header({
           <Link href="/" className="flex min-h-11 min-w-0 items-center gap-2 max-sm:gap-1.5 sm:gap-3" onClick={() => setOpen(false)}>
             <Image
               src="/brand/rainier-arms-seattle-logo-white.png"
-              alt="Rainier Arms Seattle"
+              alt="Rainier Arms Auburn"
               width={862}
               height={648}
               sizes="(max-width: 639px) 48px, 64px"
@@ -137,7 +137,7 @@ export function Header({
             <Link href="/" className="flex min-h-11 min-w-0 items-center gap-2 max-sm:gap-1.5" onClick={() => setOpen(false)}>
               <Image
                 src="/brand/rainier-arms-seattle-logo-white.png"
-                alt="Rainier Arms Seattle"
+                alt="Rainier Arms Auburn"
                 width={862}
                 height={648}
                 sizes="48px"

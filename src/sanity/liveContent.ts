@@ -11,10 +11,19 @@ export const SETTINGS_ID = "auburnSiteSettings";
 
 export const DEFAULT_HERO_COPY = {
   eyebrow: "RAINIER ARMS HQ · AUBURN, WA · EST. 2005",
-  headline: "The Premier Enthusiast Store",
+  headline: "Gun Store in Auburn, WA",
+  tagline: "The Premier Enthusiast Store",
   subheadline:
-    "Washington Headquarters for serious enthusiasts. High-end firearms, optics, custom builds, and onsite gunsmithing at 2504 Auburn Way N.",
+    "Washington Headquarters for serious enthusiasts. High-end firearms, optics, custom builds, and onsite gunsmithing at 2504 Auburn Way N. Our Auburn showroom serves shooters from Seattle and the greater Seattle area, an easy drive down I-5 or SR-167.",
 } as const;
+
+/** Previous homepage H1 still treated as the default so a stored copy does not hide the new headline. */
+export const HERO_HEADLINE_LEGACY_DEFAULTS = ["The Premier Enthusiast Store"] as const;
+
+/** Previous homepage intro still treated as the default so a stored copy picks up the Seattle serving sentence. */
+export const HERO_SUBHEADLINE_LEGACY_DEFAULTS = [
+  "Washington Headquarters for serious enthusiasts. High-end firearms, optics, custom builds, and onsite gunsmithing at 2504 Auburn Way N.",
+] as const;
 
 export const LIVE_STORE_SETTINGS = {
   announcementEnabled: false,

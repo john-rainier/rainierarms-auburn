@@ -20,6 +20,7 @@ import {
 } from "@/lib/cms";
 import { getGoogleReviews } from "@/lib/google-reviews";
 import { DEFAULT_HERO_SLIDES } from "@/lib/hero-slides";
+import { DEFAULT_HERO_COPY } from "@/sanity/liveContent";
 import { SHOWCASE } from "@/lib/showcase";
 import {
   DIRECTIONS_URL,
@@ -89,7 +90,10 @@ export default async function HomePage() {
           <h1 className="display mt-2 max-w-3xl text-[clamp(2.05rem,9.4vw,2.55rem)] leading-[0.9] sm:mt-5 sm:text-[clamp(2.8rem,6.4vw,5.6rem)]">
             {hero.headline}
           </h1>
-          <p className="mt-3 max-w-xl text-base leading-[26px] text-bone/90 sm:mt-6 sm:text-lg sm:leading-8">
+          <p className="mt-2 max-w-xl text-sm leading-6 text-bone/90 sm:mt-3 sm:text-base sm:leading-7">
+            {DEFAULT_HERO_COPY.tagline}
+          </p>
+          <p className="mt-3 max-w-xl text-base leading-[26px] text-bone/90 sm:mt-4 sm:text-lg sm:leading-8">
             {hero.subheadline}
           </p>
           <p className="mt-3 font-mono text-[13px] leading-[18px] uppercase tracking-[0.14em] text-bone/90">
