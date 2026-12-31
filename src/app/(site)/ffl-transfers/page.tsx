@@ -42,7 +42,7 @@ export default async function FflTransfersPage() {
       <PageHero
         kicker="FFL Transfers · Auburn, WA"
         title="FFL Transfers in Auburn, WA"
-        body="Bought a firearm online or from another dealer? Call the store before it ships, then start the Washington dealer process at the counter."
+        body="Bought a firearm online or from another dealer? Call the store before it ships, then start the Washington dealer process at the counter. Buyers in Seattle and the greater Seattle area can start an Auburn transfer by calling the store before the firearm ships."
         image={hero.src}
         imageAlt={hero.alt}
         imageObjectPosition={hero.objectPosition}

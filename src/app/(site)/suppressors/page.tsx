@@ -23,7 +23,7 @@ export default async function SuppressorsPage() {
     <ServicePage
       kicker="Suppressors & NFA · Auburn, WA"
       title="Suppressors & NFA in Auburn, WA"
-      body="Call the store before you visit. Washington rules on suppressor use depend on federal registration."
+      body="Call the store before you visit. Washington rules on suppressor use depend on federal registration. The Auburn counter also helps suppressor customers traveling from Seattle and the greater Seattle area."
       image={hero.src}
       imageAlt={hero.alt}
       imageObjectPosition={hero.objectPosition}

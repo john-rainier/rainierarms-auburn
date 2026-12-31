@@ -56,7 +56,7 @@ export default async function GunsmithingPage() {
       sections={[
         {
           heading: "Gunsmithing at Auburn HQ",
-          copy: "The Auburn bench handles onsite gunsmithing for enthusiast rifles and pistols. Use the published list for regular jobs, then talk with the bench about fit and timing. Paid services start at $25, and bolt headspacing is free. If a service is not listed, call the store before drop-off.",
+          copy: "The Auburn bench handles onsite gunsmithing for enthusiast rifles and pistols. Use the published list for regular jobs, then talk with the bench about fit and timing. Paid services start at $25, and bolt headspacing is free. If a service is not listed, call the store before drop-off. Customers from Seattle and the greater Seattle area drop off rifles and pistols at this Auburn headquarters bench.",
         },
         {
           heading: "How to Drop Off a Firearm",
