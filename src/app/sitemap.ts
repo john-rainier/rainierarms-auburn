@@ -10,6 +10,7 @@ const pages = [
   "/gunsmithing/",
   "/brands/",
   "/staccato/",
+  "/silencerco/",
   "/in-store-pickup/",
   "/ammunition/",
   "/contact/",

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { FaqList } from "@/components/FaqList";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
@@ -90,7 +91,11 @@ export default async function FflTransfersPage() {
           <article id="fees" className="scroll-mt-24">
             <h2 className="display text-[clamp(1.8rem,3vw,2.8rem)]">Transfer Fees & Storage</h2>
             <p className="mt-4 max-w-2xl text-base leading-[26px] text-bone/80">
-              Call before you ship so staff can confirm the current Auburn fee. Storage terms are confirmed by phone.
+              Call before you ship so staff can confirm the current Auburn fee. Storage terms are confirmed by phone.{" "}
+              <Link className="underline underline-offset-4 hover:text-white" href="/silencerco/">
+                Buying a SilencerCo suppressor in Auburn
+              </Link>
+              .
             </p>
             <div className="mt-6 max-w-xl">
               <SpecTable
