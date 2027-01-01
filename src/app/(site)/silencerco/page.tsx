@@ -22,7 +22,7 @@ const SEO = {
   title: "SilencerCo Dealer in Auburn, WA | Rainier Arms",
   description:
     "Authorized SilencerCo dealer in Auburn, WA, serving the greater Seattle area. See our SilencerCo suppressors, fees and buying steps. Call (253) 263-7287.",
-  h1: "SilencerCo suppressors in Auburn, WA",
+  h1: "SilencerCo suppressors in Auburn,\u00A0WA",
   heroLine: "Authorized SilencerCo dealer serving Seattle and the greater Seattle area.",
   heroCta: "See SilencerCo models",
   breadcrumbHome: "Auburn HQ",
@@ -177,7 +177,7 @@ export default async function SilencerCoPage() {
       </p>
 
       <header className={s.hero}>
-        <h1 className={s.h1}>{SEO.h1}</h1>
+        <h1 className={[s.h1, local.h1].join(" ")}>{SEO.h1}</h1>
         <div className={[s.heroPhoto, local.heroPhoto].join(" ")}>
           <Image
             src={HERO_PHOTO.src}
