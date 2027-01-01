@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { FaqList } from "@/components/FaqList";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
@@ -24,7 +25,7 @@ export default async function ShowroomPage() {
   const hero = resolvePhoto(photos, "showroom-hero", SHOWCASE.showroomWide);
   const firearms = resolvePhoto(photos, "showroom-1", SHOWCASE.staccatoMoody);
   const optics = resolvePhoto(photos, "showroom-2", SHOWCASE.holosunDark);
-  const selection = resolvePhoto(photos, "showroom-3", SHOWCASE.storefront);
+  const selection = resolvePhoto(photos, "showroom-3", SHOWCASE.scopedRifleGray);
 
   return (
     <>
@@ -40,7 +41,7 @@ export default async function ShowroomPage() {
       <PageHero
         kicker="Headquarters Showroom · Auburn, WA"
         title="The Auburn Headquarters Showroom"
-        body="Walk the headquarters floor for high-end firearms, optics, and enthusiast gear. Our staff is educational and provides guidance tailored to each customer, ensuring compliance with Washington state laws."
+        body="Walk the Auburn showroom for high-end firearms, optics, and gear. Staff can explain what is lawful to sell in Washington. Shooters from Seattle and the greater Seattle area come to this Auburn headquarters floor to handle firearms and optics in person."
         image={hero.src}
         imageAlt={hero.alt}
         imageObjectPosition={hero.objectPosition ?? "center center"}
@@ -52,7 +53,16 @@ export default async function ShowroomPage() {
       <SplitSection
         kicker="01  /  In Person"
         title="Firearms You Can See in Person"
-        body="The Auburn headquarters store is built for comparison. Handle Washington-compliant firearms, check fit, and talk with staff before you buy."
+        body={
+          <>
+            The Auburn headquarters store is built for comparison. Handle Washington-compliant
+            firearms, check fit, and talk with staff before you buy. You can also{" "}
+            <Link className="underline underline-offset-4 hover:text-white" href="/staccato/">
+              compare Staccato 2011 pistols in Auburn
+            </Link>
+            .
+          </>
+        }
         image={firearms.src}
         imageAlt={firearms.alt}
         imageObjectPosition={firearms.objectPosition}
@@ -80,7 +90,7 @@ export default async function ShowroomPage() {
       <SplitSection
         kicker="03  /  Washington Selection"
         title="Washington-Compliant Selection"
-        body="Experience hands-on the top industry-leading manufacturers that meet Washington State compliance."
+        body="Handle firearms and optics that meet Washington compliance, and ask staff what is on the floor today."
         image={selection.src}
         imageAlt={selection.alt}
         imageObjectPosition={selection.objectPosition}
@@ -97,12 +107,11 @@ export default async function ShowroomPage() {
       <section className="container-pad grid gap-12 py-16 lg:grid-cols-2">
         <article>
           <h2 className="display text-[clamp(1.8rem,3vw,2.8rem)]">Shop Online, Visit the Store</h2>
-          <p className="mt-4 max-w-2xl text-base leading-8 text-bone/80">
-            National catalog shopping and checkout stay on RainierArms.com. Use the Auburn showroom
-            when you want to see product in person.
+          <p className="mt-4 max-w-2xl text-base leading-[26px] text-bone/80">
+            Shop the full catalog at RainierArms.com. Use the Auburn showroom when you want to see product in person.
           </p>
           <a className="btn btn-primary mt-6" href={ONLINE_STORE_URL}>
-            Shop Online at RainierArms.com
+            Shop Online
           </a>
         </article>
       </section>

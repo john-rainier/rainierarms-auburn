@@ -9,8 +9,8 @@ export const STORE_EMAIL = "sales@rainierarms.com";
 /** Auburn gunsmithing contact. Change this one line to switch the bench inbox. */
 export const AUBURN_GUNSMITH_EMAIL = "james@rainierarms.com";
 
-export const STORE_PHONE_DISPLAY = "(253) 218-2999";
-export const STORE_PHONE_TEL = "+12532182999";
+export const STORE_PHONE_DISPLAY = "(253) 263-7287";
+export const STORE_PHONE_TEL = "+12532637287";
 
 export const STORE_ADDRESS = {
   street: "2504 Auburn Way N",
@@ -63,7 +63,8 @@ export function formatStoreRatingLabel(
   reviewCount: number,
   live: boolean,
 ): string {
-  const countLabel = live ? `${reviewCount}` : `${reviewCount}+`;
+  const formatted = reviewCount.toLocaleString("en-US");
+  const countLabel = live ? formatted : `${formatted}+`;
   return `${rating.toFixed(1)} / 5 Stars (${countLabel} Google Reviews)`;
 }
 
@@ -124,7 +125,8 @@ export const TRANSFER_FEE_SPEC_ROWS = [
 
 export const ONLINE_STORE_URL = "https://www.rainierarms.com/";
 export const NFA_CATALOG_URL = "https://www.rainierarms.com/complete-firearms-class-iii/nfa/";
-export const AMMO_CATALOG_URL = "https://www.rainierarms.com/";
+export const SUPPRESSORS_CATALOG_URL = "https://www.rainierarms.com/suppressors/";
+export const AMMO_CATALOG_URL = "https://www.rainierarms.com/ammunition/";
 
 export const NAV_LINKS = [
   { href: "/showroom/", label: "Showroom" },

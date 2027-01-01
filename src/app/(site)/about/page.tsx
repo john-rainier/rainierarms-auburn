@@ -19,7 +19,7 @@ export const metadata = pageMetadata({
 
 export default async function AboutPage() {
   const [contact, photos] = await Promise.all([getStoreContact(), getFeaturedPhotoMap()]);
-  const hero = resolvePhoto(photos, "about-hero", SHOWCASE.storefront);
+  const hero = resolvePhoto(photos, "about-hero", SHOWCASE.showroomWide);
 
   return (
     <>
@@ -32,7 +32,7 @@ export default async function AboutPage() {
       <PageHero
         kicker="About · Auburn, WA"
         title="Rainier Arms HQ, Auburn Since 2005"
-        body="Rainier Arms was founded in Washington in 2005. Auburn is the Washington Headquarters · Est. 2005 and The Premier Enthusiast Store."
+        body="Rainier Arms started in Washington in 2005. The Auburn headquarters is home to the showroom, gunsmithing bench, and transfer desk."
         image={hero.src}
         imageAlt={hero.alt}
         imageObjectPosition={hero.objectPosition}
@@ -41,14 +41,13 @@ export default async function AboutPage() {
       <SplitSection
         kicker="Heritage"
         title="Founded in Washington"
-        body="Founded in Washington in 2005, Auburn is our third Washington storefront and remains Rainier Arms headquarters—years before we expanded to Wichita in 2018–2019 and Oklahoma City in 2021. Oklahoma City is the Flagship store."
-        image={SHOWCASE.showroomWide.src}
-        imageAlt={SHOWCASE.showroomWide.alt}
-        imageObjectPosition="center center"
+        body="Rainier Arms, since 2005, is headquartered in Auburn. The company later added the Wichita Firearms Academy and the Oklahoma City Flagship."
+        image={SHOWCASE.gunsmithingCustom.src}
+        imageAlt="Custom 2011 pistol with an optic and weapon light on the gunsmith bench at Rainier Arms Auburn"
+        imageObjectPosition="center 42%"
         href="/contact/"
         cta="Visit the Store"
         specs={[
-          { label: "Founded", value: "Washington, 2005" },
           { label: "Home", value: "Auburn, Washington" },
           { label: "Hours", value: contact.hoursDisplay },
         ]}
@@ -57,15 +56,15 @@ export default async function AboutPage() {
         <div className="space-y-10">
           <article>
             <h2 className="display text-[clamp(1.8rem,3vw,2.8rem)]">The Headquarters Showroom Today</h2>
-            <p className="mt-4 max-w-2xl text-base leading-8 text-bone/80">
-              Today the Auburn store is Rainier Arms HQ · Auburn, WA, with onsite gunsmithing and
-              FFL transfers. There is no shooting range at the Auburn store.
+            <p className="mt-4 max-w-2xl text-base leading-[26px] text-bone/80">
+              Today Rainier Arms HQ in Auburn offers the showroom, onsite gunsmithing, and
+              FFL transfers. There is no shooting range at the store.
             </p>
           </article>
           <article>
             <h2 className="display text-[clamp(1.8rem,3vw,2.8rem)]">Rainier Arms Stores</h2>
-            <p className="mt-4 max-w-2xl text-base leading-8 text-bone/80">
-              Shop the national catalog at RainierArms.com. Sibling locations include the Oklahoma
+            <p className="mt-4 max-w-2xl text-base leading-[26px] text-bone/80">
+              Shop the full catalog at RainierArms.com. Our other stores are the Oklahoma
               City Flagship and the Wichita Firearms Academy.
             </p>
             <div className="mt-6 flex flex-col gap-3">
@@ -83,7 +82,6 @@ export default async function AboutPage() {
         </div>
         <SpecTable
           rows={[
-            { label: "Founded", value: "2005" },
             { label: "Address", value: "2504 Auburn Way N, Auburn, WA 98002" },
             { label: "Phone", value: contact.phoneDisplay },
             { label: "Hours", value: contact.hoursDisplay },

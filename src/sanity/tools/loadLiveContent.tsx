@@ -244,7 +244,7 @@ function LoadLiveContentTool() {
         <section style={{ marginTop: 36 }}>
           <h2 style={{ fontSize: 20, marginBottom: 8 }}>What this loads</h2>
           <ul style={{ margin: 0, paddingLeft: 20, lineHeight: 1.7 }}>
-            <li>Auburn Site Settings: current hours, (253) 218-2999, store email, transfer-fee text, and homepage headline text.</li>
+            <li>Auburn Site Settings: current hours, (253) 263-7287, store email, transfer-fee text, and homepage headline text.</li>
             <li>
               {LIVE_FEATURED_PHOTOS.length} current live photos, each labeled with the exact website spot.
             </li>

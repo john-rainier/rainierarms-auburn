@@ -34,11 +34,11 @@ const posts: BlogPost[] = [
     categories: [{ name: "WA Compliance", slug: "buying-guides" }],
     tags: [{ name: "Washington", slug: "washington" }],
     contentHtml: `
-<p>Buying a firearm at Rainier Arms Auburn HQ follows Washington dealer rules. Requirements can change, so call <a href="tel:+12532182999">(253) 218-2999</a> before you visit if you want the current counter checklist.</p>
+<p>Buying a firearm at Rainier Arms Auburn HQ follows Washington dealer rules. Requirements can change, so call <a href="tel:+12532637287">(253) 263-7287</a> before you visit if you want the current counter checklist.</p>
 <h2>What to bring</h2>
 <p>Bring a government-issued photo ID. Washington currently requires proof of a recognized firearm safety training program within the last five years, or proof of an exemption, before a dealer may deliver a firearm. Ask the Auburn counter which documents they accept for your purchase.</p>
 <h2>Background check and waiting period</h2>
-<p>A Washington dealer may not deliver a firearm until required background checks are known and ten business days have elapsed from the date the dealer requested the background check, unless a chapter 9.41 exception applies. Do not plan on same-day pickup for a new firearm purchase.</p>
+<p>A Washington dealer may not deliver a firearm until required background checks are known and ten business days have elapsed from the date the dealer requested the background check, unless an exemption applies. Do not plan on same-day pickup for a new firearm purchase.</p>
 <h2>Age</h2>
 <p>A person under 21 may not purchase a pistol in Washington. Ask staff if you have a question about a specific firearm type.</p>
 <h2>A later permit change</h2>
@@ -62,13 +62,13 @@ const posts: BlogPost[] = [
     contentHtml: `
 <p>Rainier Arms accepts transfers from other dealers. If you bought a firearm online or from another shop, call Auburn HQ before it ships.</p>
 <h2>Start with a phone call</h2>
-<p>Call <a href="tel:+12532182999">(253) 218-2999</a> with the make, model, and sending dealer. Staff can confirm the Auburn store can accept the transfer and tell you what to bring.</p>
+<p>Call <a href="tel:+12532637287">(253) 263-7287</a> with the make, model, and sending dealer. Staff can confirm the Auburn store can accept the transfer and tell you what to bring.</p>
 <h2>Ship to Auburn HQ</h2>
 <p>Have the seller ship to Rainier Arms, 2504 Auburn Way N, Auburn, WA 98002. If the seller does not already have the license on file, the store can send a copy.</p>
 <h2>Washington pickup rules still apply</h2>
 <p>A transfer is not a same-day pickup. Washington generally requires background-check clearance and ten business days from the date the dealer requested the background check before a dealer may deliver a firearm. Current safety-training proof may also apply.</p>
-<h2>Fee</h2>
-<p>Long gun transfers are $35. Pistol / handgun transfers are $75. NFA item transfers, including suppressors, are $105 total: $80 NFA transfer fee + $25 SilencerShop Kiosk fee. SilencerShop charges dealers $25 per suppressor application, and the customer pays that kiosk fee. Call (253) 218-2999 before the firearm ships.</p>
+<h2>Fees</h2>
+<p>Long gun transfers are $35. Pistol / handgun transfers are $75. NFA item transfers, including suppressors, are $105 total: $80 NFA transfer fee + $25 SilencerShop Kiosk fee. SilencerShop charges dealers $25 per suppressor application, and the customer pays that kiosk fee. Call (253) 263-7287 before the firearm ships.</p>
 <p>Full process details live on the <a href="/ffl-transfers/">Auburn FFL transfers</a> page.</p>
 `.trim(),
   },
@@ -85,10 +85,10 @@ const posts: BlogPost[] = [
     categories: [{ name: "Suppressors", slug: "buying-guides" }],
     tags: [{ name: "Suppressors", slug: "suppressors" }],
     contentHtml: `
-<p>Suppressor questions at Auburn HQ start with current federal and Washington rules. Call <a href="tel:+12532182999">(253) 218-2999</a> before you visit so staff can explain the process that applies to your transfer. Auburn NFA transfers are $105 total: $80 NFA transfer fee + $25 SilencerShop Kiosk fee. SilencerShop charges dealers $25 per suppressor application, and the customer pays that kiosk fee.</p>
+<p>Suppressor questions at Auburn HQ start with current federal and Washington rules. Call <a href="tel:+12532637287">(253) 263-7287</a> before you visit so staff can explain the process that applies to your transfer. Auburn NFA transfers are $105 total: $80 NFA transfer fee + $25 SilencerShop Kiosk fee. SilencerShop charges dealers $25 per suppressor application, and the customer pays that kiosk fee.</p>
 <h2>Lawful use in Washington</h2>
 <p>Washington restricts use of a suppressor unless it is legally registered and possessed in accordance with federal law. Ask the store how current federal registration works for your situation. Do not assume a suppressor may be used in Washington without that registration.</p>
-<h2>No same-day promise</h2>
+<h2>Pickup timing</h2>
 <p>Timing depends on the current federal and Washington process. Call the store before you plan a pickup.</p>
 <h2>Browse, then call</h2>
 <p>You can <a href="https://www.rainierarms.com/complete-firearms-class-iii/nfa/">browse NFA products online</a> on RainierArms.com. Not every listed NFA item can be transferred to a Washington resident. Confirm with the Auburn counter first.</p>
@@ -108,11 +108,11 @@ const posts: BlogPost[] = [
     categories: [{ name: "Ammunition", slug: "buying-guides" }],
     tags: [{ name: "Ammunition", slug: "ammunition" }],
     contentHtml: `
-<p>Ammunition at Rainier Arms Auburn is an in-store visit. Stock changes, so call <a href="tel:+12532182999">(253) 218-2999</a> if you need a specific caliber before you drive over.</p>
+<p>Ammunition at Rainier Arms Auburn is an in-store visit. Stock changes, so call <a href="tel:+12532637287">(253) 263-7287</a> if you need a specific caliber before you drive over.</p>
 <h2>Ask what is on the shelf</h2>
-<p>Staff can tell you what is available at 2504 Auburn Way N. Call ahead if you need a specific caliber.</p>
+<p>Staff can tell you what is available at 2504 Auburn Way N.</p>
 <h2>Shop online if you prefer</h2>
-<p>Browse ammunition on <a href="https://www.rainierarms.com/">RainierArms.com</a>. Checkout stays on the national store. Local pickup, when offered, is explained on the <a href="/in-store-pickup/">in-store pickup</a> page.</p>
+<p>Browse <a href="https://www.rainierarms.com/ammunition/">ammunition on RainierArms.com</a>. Local pickup, when offered, is explained on the <a href="/in-store-pickup/">in-store pickup</a> page.</p>
 <p>See <a href="/ammunition/">Ammunition at Auburn HQ</a> for the store page.</p>
 `.trim(),
   },
@@ -131,9 +131,9 @@ const posts: BlogPost[] = [
     contentHtml: `
 <p>Rainier Arms HQ is at 2504 Auburn Way N, Auburn, WA 98002. Customers drive in from Kent, Federal Way, Tacoma, Puyallup, Renton, and nearby South King County cities for the showroom, FFL transfers, and onsite gunsmithing.</p>
 <h2>Hours and phone</h2>
-<p>Call <a href="tel:+12532182999">(253) 218-2999</a>. Posted hours are Mon–Sat 10:00 AM – 6:00 PM. Sunday closed. Check the <a href="/contact/">contact page</a> before you leave.</p>
+<p>Call <a href="tel:+12532637287">(253) 263-7287</a>. Posted hours are Mon–Sat 10:00 AM – 6:00 PM. Sunday closed. Check the <a href="/contact/">contact page</a> before you leave.</p>
 <h2>What the store is</h2>
-<p>Auburn is the Washington Headquarters · Est. 2005 and The Premier Enthusiast Store. It is not a shooting range. Come in to see firearms, optics, and gear that are lawful to sell in Washington, and ask staff about transfers or gunsmithing.</p>
+<p>Rainier Arms HQ in Auburn is a retail showroom, not a shooting range. Come in to see firearms, optics, and gear that are lawful to sell in Washington, and ask staff about transfers or gunsmithing.</p>
 <h2>Plan the visit</h2>
 <p>Use <a href="https://www.google.com/maps/dir/?api=1&destination=2504+Auburn+Way+N,+Auburn,+WA+98002">Google Maps directions</a> to 2504 Auburn Way N. Parking details should be confirmed with the store if you need a specific accommodation.</p>
 `.trim(),
@@ -185,5 +185,5 @@ export function postCategoryEyebrow(post: Pick<BlogPost, "categories" | "tags" |
 export function estimateReadMinutes(htmlOrText: string): number {
   const text = htmlOrText.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
   const words = text ? text.split(" ").length : 0;
-  return Math.max(3, Math.round(words / 180) || 3);
+  return Math.max(1, Math.round(words / 200) || 1);
 }

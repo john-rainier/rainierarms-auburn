@@ -18,7 +18,7 @@ type ServiceSplit = {
   body: string;
   image: string;
   imageAlt: string;
-  specs: { label: string; value: string }[];
+  specs?: { label: string; value: string }[];
   href?: string;
   cta?: string;
   tone?: "graphite" | "charcoal";
@@ -43,6 +43,8 @@ export async function ServicePage({
   path,
   breadcrumbName,
   faqHeading = "FAQ",
+  showVisitBar = true,
+  compactHero = false,
 }: {
   kicker: string;
   title: string;
@@ -62,6 +64,8 @@ export async function ServicePage({
   path: string;
   breadcrumbName: string;
   faqHeading?: string;
+  showVisitBar?: boolean;
+  compactHero?: boolean;
 }) {
   const contact = await getStoreContact();
 
@@ -86,8 +90,9 @@ export async function ServicePage({
         imageObjectPosition={imageObjectPosition}
         primaryCta={primaryCta}
         secondaryCta={secondaryCta}
+        compact={compactHero}
       />
-      <VisitBar />
+      {showVisitBar ? <VisitBar /> : null}
       {splits.map((split, index) => (
         <SplitSection key={split.title} {...split} reverse={index % 2 === 1} />
       ))}
@@ -98,12 +103,17 @@ export async function ServicePage({
           {sections.map((section) => (
             <article key={section.heading}>
               <h2 className="display text-[clamp(1.8rem,3vw,2.8rem)]">{section.heading}</h2>
-              <p className="mt-4 max-w-2xl text-base leading-8 text-bone/80">{section.copy}</p>
+              <div className="mt-4 max-w-2xl text-base leading-[26px] text-bone/80">{section.copy}</div>
             </article>
           ))}
-          <a className="btn btn-primary" href={`tel:${contact.phoneTel}`}>
-            Call Storefront
+          <a className="btn btn-primary md:hidden" href={`tel:${contact.phoneTel}`}>
+            Call the Store
           </a>
+          <span className="hidden md:inline">
+            <a className="tap-link text-base text-bone underline-offset-4 hover:underline" href={`tel:${contact.phoneTel}`}>
+              {contact.phoneDisplay}
+            </a>
+          </span>
         </div>
         <aside>
           <p className="kicker mb-4">Auburn details</p>

@@ -15,7 +15,7 @@ export async function AnnouncementBanner() {
   return (
     <div className="border-b border-crimson/40 bg-charcoal">
       <div className="container-pad flex flex-col gap-3 py-3 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-sm leading-6 text-bone">{announcement.message}</p>
+        <p className="text-base leading-[26px] text-bone">{announcement.message}</p>
         {href && label ? (
           isExternal(href) ? (
             <a className="btn btn-primary w-fit shrink-0" href={href} target="_blank" rel="noreferrer">

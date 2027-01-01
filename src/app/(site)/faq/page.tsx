@@ -2,9 +2,8 @@ import Link from "next/link";
 import { FaqList } from "@/components/FaqList";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
-import { VisitBar } from "@/components/VisitBar";
 import { getFeaturedPhotoMap, resolvePhoto } from "@/lib/cms";
-import { STORE_FAQS } from "@/lib/faqs";
+import { FFL_TRANSFER_FAQS, GUNSMITHING_FAQS, PICKUP_FAQS, STORE_FAQS, SUPPRESSOR_FAQS } from "@/lib/faqs";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbListSchema, faqSchema } from "@/lib/schema";
 import { SHOWCASE } from "@/lib/showcase";
@@ -17,15 +16,29 @@ export const metadata = pageMetadata({
   absoluteTitle: true,
 });
 
+const VISITING_FAQS = STORE_FAQS.filter(
+  (item) =>
+    item.question !== "How much is an FFL transfer in Auburn?" &&
+    item.question !== "Can I pick up a RainierArms.com order in Auburn?",
+);
+
+const FAQ_PAGE_ITEMS = [
+  ...VISITING_FAQS,
+  ...FFL_TRANSFER_FAQS,
+  ...SUPPRESSOR_FAQS,
+  ...GUNSMITHING_FAQS,
+  ...PICKUP_FAQS,
+];
+
 export default async function FaqPage() {
   const photos = await getFeaturedPhotoMap();
-  const hero = resolvePhoto(photos, "faq-hero", SHOWCASE.storefront);
+  const hero = resolvePhoto(photos, "faq-hero", SHOWCASE.showroomWide);
 
   return (
     <>
       <JsonLd
         data={[
-          faqSchema(STORE_FAQS),
+          faqSchema(FAQ_PAGE_ITEMS),
           breadcrumbListSchema([
             { name: "Auburn HQ", path: "/" },
             { name: "FAQ", path: "/faq/" },
@@ -39,20 +52,20 @@ export default async function FaqPage() {
         image={hero.src}
         imageAlt={hero.alt}
         imageObjectPosition={hero.objectPosition}
+        compact
       />
-      <VisitBar />
       <section className="container-pad space-y-12 py-16">
         <div>
           <h2 className="display mb-6 text-[clamp(1.8rem,3vw,2.8rem)]">Visiting the Store</h2>
-          <FaqList items={STORE_FAQS.slice(0, 4)} />
+          <FaqList items={VISITING_FAQS} />
         </div>
         <div>
           <h2 className="display mb-6 text-[clamp(1.8rem,3vw,2.8rem)]">Buying a Firearm in Washington</h2>
-          <p className="mb-6 max-w-2xl text-base leading-8 text-bone/80">
+          <p className="mb-6 max-w-2xl text-base leading-[26px] text-bone/80">
             Washington currently requires safety-training proof, a background check, and a
-            ten-business-day wait before a dealer may deliver a firearm, unless an exception
+            ten-business-day wait before a dealer may deliver a firearm, unless an exemption
             applies.{" "}
-            <Link className="tap-link underline underline-offset-4" href="/blog/buying-a-firearm-in-washington-auburn/">
+            <Link className="underline underline-offset-4" href="/blog/buying-a-firearm-in-washington-auburn/">
               Read the Auburn buying guide
             </Link>{" "}
             for the longer explanation.
@@ -60,20 +73,19 @@ export default async function FaqPage() {
         </div>
         <div>
           <h2 className="display mb-6 text-[clamp(1.8rem,3vw,2.8rem)]">FFL Transfers</h2>
-          <FaqList items={STORE_FAQS.slice(5)} />
+          <FaqList items={FFL_TRANSFER_FAQS} />
         </div>
         <div>
           <h2 className="display mb-6 text-[clamp(1.8rem,3vw,2.8rem)]">Suppressors</h2>
-          <p className="max-w-2xl text-base leading-8 text-bone/80">
-            Call Auburn HQ to confirm current suppressor and NFA transfer steps.
-            Auburn NFA transfers are $105 total: $80 NFA transfer fee + $25 SilencerShop Kiosk fee.
-            SilencerShop charges dealers $25 per suppressor application, and the customer pays that kiosk fee.
-            Washington use depends on federal registration.
-          </p>
+          <FaqList items={SUPPRESSOR_FAQS} />
+        </div>
+        <div>
+          <h2 className="display mb-6 text-[clamp(1.8rem,3vw,2.8rem)]">Gunsmithing</h2>
+          <FaqList items={GUNSMITHING_FAQS} />
         </div>
         <div>
           <h2 className="display mb-6 text-[clamp(1.8rem,3vw,2.8rem)]">In-Store Pickup</h2>
-          <FaqList items={STORE_FAQS.slice(4, 5)} />
+          <FaqList items={PICKUP_FAQS} />
         </div>
       </section>
     </>

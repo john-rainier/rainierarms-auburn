@@ -36,7 +36,7 @@ export default async function GunsmithingPricingPage() {
 
       <header className="border-b border-hairline bg-charcoal">
         <div className="container-pad py-8 md:py-14">
-          <nav aria-label="Breadcrumb" className="font-mono text-[0.68rem] tracking-[0.14em] text-steel uppercase">
+          <nav aria-label="Breadcrumb" className="font-mono text-[13px] leading-[18px] tracking-[0.14em] text-steel uppercase">
             <ol className="flex flex-wrap items-center gap-2">
               <li>
                 <a className="tap-link hover:text-bone" href="/gunsmithing/">
@@ -50,10 +50,10 @@ export default async function GunsmithingPricingPage() {
           <h1 className="display mt-5 text-[clamp(2rem,6vw,4.2rem)]">
             Gunsmithing Prices in Auburn, WA
           </h1>
-          <p className="mt-4 font-mono text-xs tracking-[0.14em] text-steel uppercase">
+          <p className="mt-4 font-mono text-[13px] leading-[18px] tracking-[0.14em] text-steel uppercase">
             Prices as of December 2026
           </p>
-          <p className="mt-5 max-w-3xl text-base leading-8 text-bone/80">
+          <p className="mt-5 max-w-3xl text-base leading-[26px] text-bone/80">
             {GUNSMITHING_PRICE_INTRO}{" "}
             <a
               className="tap-link underline underline-offset-4"
@@ -61,6 +61,7 @@ export default async function GunsmithingPricingPage() {
             >
               {AUBURN_GUNSMITH_EMAIL}
             </a>
+            .
           </p>
         </div>
       </header>
@@ -70,7 +71,7 @@ export default async function GunsmithingPricingPage() {
       <section className="container-pad border-t border-hairline py-12 pb-28 md:pb-16">
         <p className="kicker">Auburn HQ</p>
         <p className="display mt-3 text-[clamp(1.6rem,3vw,2.4rem)]">Visit the bench</p>
-        <p className="mt-4 max-w-2xl text-base leading-8 text-bone/80">
+        <p className="mt-4 max-w-2xl text-base leading-[26px] text-bone/80">
           Call {contact.phoneDisplay} before drop-off at {STORE_ADDRESS.full}. Review the{" "}
           <a className="tap-link underline underline-offset-4" href="/gunsmithing/">
             Auburn gunsmithing page

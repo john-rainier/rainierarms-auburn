@@ -10,6 +10,7 @@ const pages = [
   "/nfa/",
   "/gunsmithing/",
   "/brands/",
+  "/staccato/",
   "/in-store-pickup/",
   "/ammunition/",
   "/contact/",

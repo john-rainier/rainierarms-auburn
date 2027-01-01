@@ -11,6 +11,7 @@ import {
   SIBLING_STORES,
   SOCIAL_LINKS,
   STORE_ADDRESS,
+  STORE_HOURS,
   type SocialNetwork,
 } from "@/lib/site-config";
 
@@ -60,7 +61,7 @@ function FooterLinkColumn({
   return (
     <div className="min-w-0">
       <p className="kicker">{kicker}</p>
-      <nav className="footer-nav mt-2 flex flex-col text-sm leading-6" aria-label={kicker}>
+      <nav className="footer-nav mt-2 flex flex-col" aria-label={kicker}>
         {links.map((link) => (
           <Link key={link.href} href={link.href} className="w-fit hover:text-white">
             {link.label}
@@ -80,54 +81,76 @@ export async function Footer() {
   return (
     <footer className="footer-site">
       <div className="footer-camo">
-        <div className="container-pad grid grid-cols-2 items-start gap-x-6 gap-y-10 py-14 lg:grid-cols-[1.4fr_1.1fr_0.75fr_0.75fr] lg:gap-x-12">
+        <div className="container-pad grid grid-cols-2 items-start gap-x-6 gap-y-5 pt-8 pb-7 lg:grid-cols-[1.4fr_1.1fr_0.75fr_0.75fr] lg:gap-x-12 lg:gap-y-0 lg:pt-9 lg:pb-8">
           <div className="col-span-2 min-w-0 lg:col-span-1">
             <Image
               src="/brand/rainier-arms-seattle-logo-white.png"
-              alt="Rainier Arms Seattle"
+              alt="Rainier Arms Auburn"
               width={862}
               height={648}
-              className="h-24 w-auto self-start object-contain"
+              className="h-[72px] w-auto self-start object-contain"
             />
-            <p className="kicker mt-4">Washington Headquarters · Est. 2005</p>
-            <p className="mt-3 font-mono text-xs tracking-[0.16em] text-steel uppercase">
+            <p className="kicker mt-3">Washington Headquarters · Est. 2005</p>
+            <p className="mt-2 font-mono text-[13px] leading-[18px] tracking-[0.16em] text-[#C5C9CE] uppercase">
               Rainier Arms HQ · Auburn, WA
             </p>
-            <p className="mt-4 max-w-sm text-sm leading-7 text-bone/90">
+            <p className="mt-3 max-w-sm text-base leading-[26px] text-bone/90">
               The Premier Enthusiast Store. High-end firearms, optics, onsite
-              gunsmithing, and FFL transfers at 2504 Auburn Way N.
+              gunsmithing, and FFL transfers.
             </p>
-            {ratingLabel ? <p className="mt-4 font-mono text-sm leading-6">{ratingLabel}</p> : null}
+            {ratingLabel ? <p className="mt-4 font-mono text-[15px] leading-[22px]">{ratingLabel}</p> : null}
           </div>
 
-          <div className="col-span-2 min-w-0 lg:col-span-1">
-            <p className="kicker">Visit</p>
-            <div className="footer-visit mt-2 flex flex-col text-sm leading-6">
-              <p className="py-2">{STORE_ADDRESS.full}</p>
-              <a className="w-fit hover:text-white" href={`tel:${contact.phoneTel}`}>
-                {contact.phoneDisplay}
-              </a>
-              <a className="w-fit break-all hover:text-white" href={`mailto:${contact.emailDisplay}`}>
-                {contact.emailDisplay}
-              </a>
-              <p className="py-2">{contact.hoursDisplay}</p>
-              <a
-                className="w-fit underline underline-offset-4 hover:text-white"
-                href={DIRECTIONS_URL}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Directions
-              </a>
-            </div>
-            <p className="kicker mt-8">Rainier Arms Stores</p>
-            <nav className="footer-nav mt-2 flex flex-col text-sm leading-6" aria-label="Sibling stores">
-              {SIBLING_STORES.map((store) => (
-                <a key={store.href} href={store.href} className="w-fit hover:text-white">
-                  {store.name}
+          <div className="contents lg:col-span-1 lg:block">
+            <div className="min-w-0">
+              <p className="kicker">Visit</p>
+              <div className="footer-visit mt-2 flex flex-col">
+                <p className="py-1 text-[15px] leading-[22px]">{STORE_ADDRESS.full}</p>
+                <a className="w-fit hover:text-white" href={`tel:${contact.phoneTel}`}>
+                  {contact.phoneDisplay}
                 </a>
-              ))}
-            </nav>
+                <a className="w-fit break-words hover:text-white" href={`mailto:${contact.emailDisplay}`}>
+                  {contact.emailDisplay.includes("@") ? (
+                    <>
+                      {contact.emailDisplay.split("@")[0]}@
+                      <wbr />
+                      {contact.emailDisplay.split("@")[1]}
+                    </>
+                  ) : (
+                    contact.emailDisplay
+                  )}
+                </a>
+                {contact.hoursOverridden ? (
+                  <p className="py-1 text-[15px] leading-[22px]">{contact.hoursDisplay}</p>
+                ) : (
+                  <>
+                    <p className="footer-hours py-1 text-[15px] leading-[22px] md:hidden">
+                      <span className="block">Mon–Sat 10 AM–6 PM</span>
+                      <span className="block">{STORE_HOURS.sunday}</span>
+                    </p>
+                    <p className="hidden py-1 text-[15px] leading-[22px] md:block">{contact.hoursDisplay}</p>
+                  </>
+                )}
+                <a
+                  className="w-fit underline underline-offset-4 hover:text-white"
+                  href={DIRECTIONS_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Directions
+                </a>
+              </div>
+            </div>
+            <div className="min-w-0 lg:mt-5">
+              <p className="kicker">Rainier Arms Stores</p>
+              <nav className="footer-nav mt-2 flex flex-col" aria-label="Sibling stores">
+                {SIBLING_STORES.map((store) => (
+                  <a key={store.href} href={store.href} className="w-fit hover:text-white">
+                    {store.name}
+                  </a>
+                ))}
+              </nav>
+            </div>
           </div>
 
           <FooterLinkColumn kicker="Store" links={FOOTER_STORE_LINKS} />
@@ -135,9 +158,9 @@ export async function Footer() {
         </div>
       </div>
 
-      <div className="footer-legal container-pad flex flex-col gap-4 border-t border-hairline py-5 text-xs sm:flex-row sm:items-center sm:justify-between">
+      <div className="footer-legal container-pad flex flex-col gap-2 border-t border-hairline py-3 text-[13px] leading-[18px] text-[#C5C9CE] sm:flex-row sm:items-center sm:justify-between sm:gap-4">
         <p>© 2027 Rainier Arms, LLC</p>
-        <div className="flex flex-wrap items-center gap-4">
+        <div className="footer-legal-actions flex flex-wrap items-center gap-2 sm:gap-4">
           <a className="tap-link hover:text-white" href={ONLINE_STORE_URL}>
             Shop Online at RainierArms.com
           </a>

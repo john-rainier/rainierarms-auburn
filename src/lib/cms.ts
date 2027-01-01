@@ -12,7 +12,11 @@ import {
   TRANSFER_FEE_DEFAULT,
   TRANSFER_FEE_LEGACY_DEFAULT,
 } from "@/lib/site-config";
-import { DEFAULT_HERO_COPY } from "@/sanity/liveContent";
+import {
+  DEFAULT_HERO_COPY,
+  HERO_HEADLINE_LEGACY_DEFAULTS,
+  HERO_SUBHEADLINE_LEGACY_DEFAULTS,
+} from "@/sanity/liveContent";
 import { pageMetadata } from "@/lib/metadata";
 import { getAllPosts, type BlogPost } from "@/lib/posts";
 import { sanityFetch } from "@/sanity/lib/fetch";
@@ -189,17 +193,30 @@ export async function getHeroCopy(): Promise<{
 }> {
   const settings = await getStoreSettings();
   const eyebrow = filled(settings?.heroEyebrowOverride);
-  const headline = filled(settings?.heroHeadlineOverride);
-  const subheadline = filled(settings?.heroSubheadlineOverride) ?? DEFAULT_HERO_COPY.subheadline;
+  const headlineOverride = filled(settings?.heroHeadlineOverride);
+  const subheadlineOverride = filled(settings?.heroSubheadlineOverride);
+  const headlineIsDefault =
+    !headlineOverride ||
+    headlineOverride === DEFAULT_HERO_COPY.headline ||
+    HERO_HEADLINE_LEGACY_DEFAULTS.includes(
+      headlineOverride as (typeof HERO_HEADLINE_LEGACY_DEFAULTS)[number],
+    );
+  const subheadlineIsDefault =
+    !subheadlineOverride ||
+    subheadlineOverride === DEFAULT_HERO_COPY.subheadline ||
+    HERO_SUBHEADLINE_LEGACY_DEFAULTS.includes(
+      subheadlineOverride as (typeof HERO_SUBHEADLINE_LEGACY_DEFAULTS)[number],
+    );
+  const headline = headlineIsDefault ? DEFAULT_HERO_COPY.headline : headlineOverride!;
+  const subheadline = subheadlineIsDefault ? DEFAULT_HERO_COPY.subheadline : subheadlineOverride!;
   return {
     eyebrow: eyebrow ?? DEFAULT_HERO_COPY.eyebrow,
-    headline: headline ?? DEFAULT_HERO_COPY.headline,
+    headline,
     subheadline,
     overridden: Boolean(
       (eyebrow && eyebrow !== DEFAULT_HERO_COPY.eyebrow) ||
-        (headline && headline !== DEFAULT_HERO_COPY.headline) ||
-        (filled(settings?.heroSubheadlineOverride) &&
-          filled(settings?.heroSubheadlineOverride) !== DEFAULT_HERO_COPY.subheadline),
+        !headlineIsDefault ||
+        !subheadlineIsDefault,
     ),
   };
 }

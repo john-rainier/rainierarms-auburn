@@ -6,12 +6,12 @@ import { getFeaturedPhotoMap, getStoreContact, resolvePhoto } from "@/lib/cms";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbListSchema } from "@/lib/schema";
 import { SHOWCASE } from "@/lib/showcase";
-import { DIRECTIONS_URL, STORE_ADDRESS } from "@/lib/site-config";
+import { STORE_ADDRESS } from "@/lib/site-config";
 
 export const metadata = pageMetadata({
   title: "Auburn Gun Store Hours & Directions | Rainier Arms",
   description:
-    "Get directions to Rainier Arms at 2504 Auburn Way N, Auburn, WA 98002. Call (253) 218-2999. Serving Kent, Federal Way, Tacoma, and South King County.",
+    "Get directions to Rainier Arms at 2504 Auburn Way N, Auburn, WA 98002. Call (253) 263-7287. Serving Kent, Federal Way, Tacoma, and South King County.",
   path: "/contact/",
   absoluteTitle: true,
 });
@@ -36,7 +36,7 @@ export default async function ContactPage() {
         imageAlt={hero.alt}
         imageObjectPosition={hero.objectPosition}
       />
-      <VisitBar />
+      <VisitBar showDirections={false} />
       <SplitSection
         kicker="Find the Store"
         title="Address & Phone"
@@ -44,8 +44,8 @@ export default async function ContactPage() {
         image={SHOWCASE.showroomWide.src}
         imageAlt={SHOWCASE.showroomWide.alt}
         imageObjectPosition="center center"
-        href={DIRECTIONS_URL}
-        cta="Get Directions"
+        href="/showroom/"
+        cta="Tour the Showroom"
         specs={[
           { label: "Address", value: STORE_ADDRESS.full },
           { label: "Phone", value: contact.phoneDisplay },
@@ -57,7 +57,7 @@ export default async function ContactPage() {
         <div className="max-w-3xl space-y-10">
           <article>
             <h2 className="display text-[clamp(1.8rem,3vw,2.8rem)]">Directions & Parking</h2>
-            <p className="mt-4 max-w-xl text-base leading-8 text-bone/80">
+            <p className="mt-4 max-w-xl text-base leading-[26px] text-bone/80">
               Use Google Maps directions to 2504 Auburn Way N, Auburn, WA 98002. Call the store if
               you need to confirm parking or an accessible entrance before you visit.
             </p>
@@ -66,27 +66,33 @@ export default async function ContactPage() {
             <h2 className="display text-[clamp(1.8rem,3vw,2.8rem)]">
               Serving Kent, Federal Way, Tacoma & Puyallup
             </h2>
-            <p className="mt-4 max-w-xl text-base leading-8 text-bone/80">
-              Auburn HQ is the local store for nearby-city visits from Kent, Federal Way,
-              Tacoma, Puyallup, Renton, and South King County. There are no separate city pages.
+            <p className="mt-4 max-w-xl text-base leading-[26px] text-bone/80">
+              Customers from Kent, Federal Way, Tacoma, Puyallup, Renton, and South King
+              County visit Rainier Arms HQ in Auburn. The Auburn store also serves visitors from
+              Seattle and the greater Seattle area.
             </p>
           </article>
           <article>
             <h2 className="display text-[clamp(1.8rem,3vw,2.8rem)]">Plan Your Visit</h2>
-            <p className="mt-4 max-w-xl text-base leading-8 text-bone/80">
+            <p className="mt-4 max-w-xl text-base leading-[26px] text-bone/80">
               Call {contact.phoneDisplay} before a transfer, gunsmithing drop-off, or pickup so
               staff can confirm what to bring.
             </p>
           </article>
           <div className="flex flex-wrap gap-3">
-            <a className="btn btn-primary" href={`tel:${contact.phoneTel}`}>
-              Call Storefront
+            <a className="btn btn-primary md:hidden" href={`tel:${contact.phoneTel}`}>
+              Call the Store
             </a>
+            <span className="hidden md:inline-flex">
+              <a
+                className="tap-link min-h-11 items-center text-base text-bone underline-offset-4 hover:underline"
+                href={`tel:${contact.phoneTel}`}
+              >
+                {contact.phoneDisplay}
+              </a>
+            </span>
             <a className="btn btn-ghost" href={`mailto:${contact.emailDisplay}`}>
               Email the store
-            </a>
-            <a className="btn btn-ghost" href={DIRECTIONS_URL} target="_blank" rel="noreferrer">
-              Get Directions
             </a>
           </div>
         </div>

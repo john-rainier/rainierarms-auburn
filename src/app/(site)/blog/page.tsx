@@ -37,6 +37,7 @@ export default async function BlogPage() {
         imageObjectPosition={hero.objectPosition}
         primaryCta={{ href: "/blog/#guides", label: "Read the Guides" }}
         secondaryCta={{ href: "/contact/", label: "Visit Auburn HQ" }}
+        compact
       />
       <section id="guides" className="container-pad scroll-mt-24 py-12">
         <h2 className="display text-[clamp(1.8rem,3vw,2.8rem)]">Buying Guides</h2>
