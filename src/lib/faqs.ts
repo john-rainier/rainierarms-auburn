@@ -57,6 +57,54 @@ export const FFL_TRANSFER_FAQS: FaqItem[] = [
   },
 ];
 
+export const NFA_FAQS: FaqItem[] = [
+  {
+    question: "How much does an NFA transfer cost?",
+    answer:
+      "Auburn NFA transfers are $105 total: $80 NFA transfer fee + $25 SilencerShop Kiosk fee. Regular FFL transfers are $35 for a long gun and $75 for a pistol or handgun. Call (253) 263-7287 to confirm the cost of your transfer.",
+  },
+  {
+    question: "How does an NFA transfer work?",
+    answer:
+      "For a suppressor, set up a SilencerShop account linked to an ATF eForms account. The Auburn store assigns the suppressor to your SilencerShop account and processes your ATF Form 4 through SilencerShop. A dealer transfer also requires ATF Form 4473 and a background check. Wait for the Auburn store to confirm approval before pickup.",
+  },
+  {
+    question: "What is the difference between Form 4 and Form 4473?",
+    answer:
+      "ATF Form 4 transfers and registers an NFA item. ATF Form 4473 is the record a dealer uses for a firearm transfer, along with a background check. For Washington suppressor buyers, Auburn continues to process ATF Form 4 applications through SilencerShop, and a dealer transfer also requires Form 4473.",
+  },
+  {
+    question: "Is there still a federal tax stamp for suppressors?",
+    answer:
+      "The federal transfer tax for suppressors has been $0 since January 1, 2026. Since October 9, 2026, ATF has not enforced federal prior-approval and registration requirements for suppressors, but it still accepts Form 4 applications. ATF says state and local laws still apply. Washington law restricts use of a suppressor unless it is legally registered and possessed in accordance with federal law, and Auburn continues to process Form 4 applications through SilencerShop.",
+  },
+  {
+    question: "How long does a suppressor Form 4 take?",
+    answer:
+      "For Auburn suppressor Form 4s approved in December 2026, most were approved within two weeks of submission to ATF, with a median of 5 days. Some took up to 29 days. Processing times vary. This doesn't include the time between purchase and submission. Please wait for us to confirm approval before coming in for pickup.",
+  },
+  {
+    question: "Can I buy a suppressor online and transfer it through Rainier Arms Auburn?",
+    answer:
+      "Call (253) 263-7287 before the suppressor ships so the Auburn store can confirm the transfer and what to bring. The seller can then ship to Rainier Arms at 2504 Auburn Way N, Auburn, WA 98002.",
+  },
+  {
+    question: "Where can I find a SilencerShop kiosk near Seattle?",
+    answer:
+      "Rainier Arms is at 2504 Auburn Way N, Auburn, WA 98002, and serves Seattle and the greater Seattle area. The SilencerShop kiosk is part of Auburn's NFA transfer process. You'll need a SilencerShop account linked to an ATF eForms account.",
+  },
+  {
+    question: "What do I need to bring for a suppressor transfer?",
+    answer:
+      "You'll need a SilencerShop account linked to an ATF eForms account. Call (253) 263-7287 before you visit so staff can confirm what to bring.",
+  },
+  {
+    question: "Are suppressors legal in Washington state?",
+    answer:
+      "Washington law makes it a gross misdemeanor to use a suppressor unless the suppressor is legally registered and possessed in accordance with federal law. Auburn continues to process ATF Form 4 applications through SilencerShop for Washington buyers.",
+  },
+];
+
 export const SUPPRESSOR_FAQS: FaqItem[] = [
   {
     question: "Can I buy a suppressor through Rainier Arms in Auburn?",
@@ -66,12 +114,12 @@ export const SUPPRESSOR_FAQS: FaqItem[] = [
   {
     question: "Are suppressors legal to use in Washington?",
     answer:
-      "Washington law restricts use of a suppressor unless it is legally registered and possessed in accordance with federal law. Ask the store how current federal registration works for your transfer.",
+      "Washington law restricts use of a suppressor unless it is legally registered and possessed in accordance with federal law. Read about Washington rules on the Auburn NFA transfers page.",
   },
   {
     question: "Can I pick up a suppressor the same day?",
     answer:
-      "Timing depends on the current federal and Washington process. Call the store before you plan a pickup.",
+      "No. Please wait for us to confirm approval before coming in for pickup. Recent Form 4 approval times are on the Auburn NFA transfers page.",
   },
 ];
 

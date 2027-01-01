@@ -90,7 +90,12 @@ export default async function FflTransfersPage() {
           <article id="fees" className="scroll-mt-24">
             <h2 className="display text-[clamp(1.8rem,3vw,2.8rem)]">Transfer Fees & Storage</h2>
             <p className="mt-4 max-w-2xl text-base leading-[26px] text-bone/80">
-              Call before you ship so staff can confirm the current Auburn fee. Storage terms are confirmed by phone.
+              Call before you ship so staff can confirm the current Auburn fee. Storage terms are confirmed by phone.{" "}
+              Suppressor bought elsewhere? See{" "}
+              <a className="underline underline-offset-4" href="/nfa/">
+                Auburn NFA and suppressor transfers
+              </a>
+              .
             </p>
             <div className="mt-6 max-w-xl">
               <SpecTable
