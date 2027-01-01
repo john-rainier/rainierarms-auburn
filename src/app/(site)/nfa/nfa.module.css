@@ -26,12 +26,61 @@
   text-decoration: underline;
 }
 
-.heroType {
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
+.hero {
+  display: grid;
+  gap: 24px;
   padding: 20px 20px 28px;
   background: linear-gradient(180deg, #1c1f22, #2e3236);
+}
+
+.heroCopy {
+  min-width: 0;
+}
+
+.feeCard {
+  display: none;
+  background: #1c1f22;
+  border-top: 2px solid #db001f;
+  padding: 22px 24px 24px;
+}
+
+.feeCardLabel {
+  margin: 0;
+  color: #c5c9ce;
+  font-family: var(--font-martian), ui-monospace, monospace;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.feeCardPrice {
+  margin: 10px 0 0;
+  color: #fff;
+  font-family: var(--font-archivo), "Archivo", sans-serif;
+  font-size: 72px;
+  line-height: 0.9;
+  font-weight: 800;
+  letter-spacing: -0.05em;
+}
+
+.feeCardNote {
+  margin: 12px 0 0;
+  color: #c5c9ce;
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.heroHint {
+  margin: 0;
+  color: #c5c9ce;
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.phoneOnlyRow {
+  display: table-row;
 }
 
 .h1 {
@@ -61,6 +110,10 @@
   font-size: 16px;
   line-height: 26px;
   color: #c5c9ce;
+}
+
+.heroBottom p + p {
+  margin-top: 10px;
 }
 
 .heroBottom a:not(.heroLink) {
@@ -161,9 +214,10 @@
   padding: 12px 0;
   border-bottom: 1px solid rgba(197, 201, 206, 0.28);
   text-align: left;
-  vertical-align: top;
+  vertical-align: middle;
   font-size: 16px;
   line-height: 22px;
+  white-space: nowrap;
 }
 
 .feeTable th {
@@ -177,7 +231,6 @@
   color: #ece8df;
   font-weight: 700;
   text-align: right;
-  white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 
@@ -430,40 +483,30 @@ details[open] > summary .plus::after {
 }
 
 @media (max-width: 639px) {
-  .feeTable,
-  .feeTable tbody,
-  .feeTable tr,
   .feeTable th,
   .feeTable td {
-    display: block;
-    width: 100%;
+    font-size: 14px;
+    line-height: 20px;
+    padding: 11px 0;
   }
 
-  .feeTable tr {
-    padding: 10px 0;
-    border-bottom: 1px solid rgba(197, 201, 206, 0.28);
-  }
-
-  .feeTable th,
-  .feeTable td {
-    padding: 0;
-    border-bottom: 0;
+  .feeTable th {
+    padding-right: 10px;
   }
 
   .feeTable td {
-    margin-top: 4px;
-    text-align: left;
+    width: 5.5rem;
   }
 }
 
 @media (min-width: 640px) {
   .wrap,
-  .heroType,
+  .hero,
   .crumb {
     padding-inline: 32px;
   }
 
-  .heroType {
+  .hero {
     padding-block: 28px 36px;
   }
 
@@ -478,13 +521,24 @@ details[open] > summary .plus::after {
 
 @media (min-width: 1024px) {
   .wrap,
-  .heroType,
+  .hero,
   .crumb {
     padding-inline: 40px;
   }
 
-  .heroType {
+  .hero {
+    grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+    align-items: center;
+    gap: 48px;
     padding-block: 48px 56px;
+  }
+
+  .feeCard {
+    display: block;
+  }
+
+  .phoneOnlyRow {
+    display: none;
   }
 
   .h1 {
@@ -493,7 +547,7 @@ details[open] > summary .plus::after {
   }
 
   .heroBottom p {
-    max-width: 46rem;
+    max-width: 36rem;
   }
 
   .h2 {

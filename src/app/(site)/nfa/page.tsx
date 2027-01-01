@@ -25,13 +25,13 @@ const SEO = {
   breadcrumbPage: "NFA and suppressor transfers in Auburn, WA",
 } as const;
 
-const FEES = [
-  { label: "NFA item transfer, including suppressors", value: "$105 total" },
+const FEES: { label: string; value: string; phoneOnly?: boolean }[] = [
+  { label: "NFA item transfer, including suppressors", value: "$105 total", phoneOnly: true },
   { label: "NFA transfer portion", value: "$80" },
   { label: "SilencerShop Kiosk portion", value: "$25" },
   { label: "Long gun FFL transfer", value: "$35" },
   { label: "Pistol / handgun FFL transfer", value: "$75" },
-] as const;
+];
 
 export const metadata: Metadata = pageMetadata({
   title: SEO.title,
@@ -93,26 +93,31 @@ export default async function NfaPage() {
         {SEO.breadcrumbPage}
       </p>
 
-      <header className={s.heroType}>
-        <h1 className={s.h1}>{SEO.h1}</h1>
-        <div className={s.heroBottom}>
-          <p>
-            Rainier Arms handles NFA and suppressor transfers at our Washington headquarters, 2504
-            Auburn Way N, Auburn, WA. We serve Seattle and the greater Seattle area. Auburn NFA
-            transfers are $105 total: $80 NFA transfer fee + $25 SilencerShop Kiosk fee. For
-            Washington buyers, we process suppressor Form 4 applications through SilencerShop. Call{" "}
-            <a href={`tel:${contact.phoneTel}`}>{contact.phoneDisplay}</a> before you buy or ship a
-            suppressor.
-          </p>
-          <div className={s.heroActions}>
-            <a className={s.heroLink} href={`tel:${contact.phoneTel}`}>
-              Call {contact.phoneDisplay}
-            </a>
-            <a className={s.heroGhost} href="#steps">
-              See transfer steps
-            </a>
+      <header className={s.hero}>
+        <div className={s.heroCopy}>
+          <h1 className={s.h1}>{SEO.h1}</h1>
+          <div className={s.heroBottom}>
+            <p>
+              Rainier Arms handles NFA and suppressor transfers at 2504 Auburn Way N, Auburn, WA,
+              serving Seattle and the greater Seattle area.
+            </p>
+            <p>For Washington buyers, we process suppressor Form 4 applications through SilencerShop.</p>
+            <div className={s.heroActions}>
+              <a className={s.heroLink} href={`tel:${contact.phoneTel}`}>
+                Call {contact.phoneDisplay}
+              </a>
+              <a className={s.heroGhost} href="#steps">
+                See transfer steps
+              </a>
+            </div>
+            <p className={s.heroHint}>Call before you buy or ship a suppressor.</p>
           </div>
         </div>
+        <aside className={s.feeCard} aria-label="NFA transfer fee">
+          <p className={s.feeCardLabel}>NFA transfer</p>
+          <p className={s.feeCardPrice}>$105</p>
+          <p className={s.feeCardNote}>$80 transfer + $25 SilencerShop kiosk</p>
+        </aside>
       </header>
 
       <section id="fees" className={[s.section, s.sectionAlt].join(" ")}>
@@ -122,7 +127,7 @@ export default async function NfaPage() {
             <caption className="sr-only">Auburn NFA and FFL transfer fees</caption>
             <tbody>
               {FEES.map((row) => (
-                <tr key={row.label}>
+                <tr key={row.label} className={row.phoneOnly ? s.phoneOnlyRow : undefined}>
                   <th scope="row">{row.label}</th>
                   <td>{row.value}</td>
                 </tr>
@@ -130,16 +135,7 @@ export default async function NfaPage() {
             </tbody>
           </table>
           <p className={s.note}>
-            The SilencerShop kiosk is part of Auburn&apos;s NFA transfer fees. You&apos;ll need a
-            SilencerShop account linked to an ATF eForms account. Confirm the current fee with the
-            store. For regular firearm transfers, see{" "}
-            <Link href="/ffl-transfers/">Auburn FFL transfers</Link>.
-          </p>
-          <p className={s.note}>
-            Federal tax on suppressors: As of January 1, 2026, the federal tax on transferring a
-            suppressor is $0. This is separate from Auburn&apos;s $105 transfer fee. Optional
-            muzzle-device work, if offered, is listed on the{" "}
-            <Link href="/gunsmithing/pricing/">gunsmithing price list</Link>.
+            Confirm the current fee with the store.
           </p>
         </div>
       </section>
@@ -148,7 +144,6 @@ export default async function NfaPage() {
         <div className={s.wrap}>
           <h2 className={s.h2}>How a suppressor transfer works in Auburn</h2>
           <ol className={s.steps}>
-            <li>Call {contact.phoneDisplay} before you buy or ship a suppressor.</li>
             <li>For a suppressor, set up a SilencerShop account linked to an ATF eForms account.</li>
             <li>
               The Auburn store assigns the suppressor to your SilencerShop account and processes your
