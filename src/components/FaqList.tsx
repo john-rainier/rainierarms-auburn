@@ -8,6 +8,7 @@ const PAGE_LINKS = [
   { phrase: "Auburn gunsmithing price list", href: "/gunsmithing/pricing/" },
   { phrase: "contact page", href: "/contact/" },
   { phrase: "suppressors page", href: "/suppressors/" },
+  { phrase: "Auburn NFA transfers page", href: "/nfa/" },
 ] as const;
 
 function linkify(text: string) {

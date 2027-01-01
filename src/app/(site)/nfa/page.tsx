@@ -1,261 +1,313 @@
-import { FaqList } from "@/components/FaqList";
+import type { Metadata } from "next";
+import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
-import { PageHero } from "@/components/PageHero";
-import { SpecTable } from "@/components/SpecTable";
-import { SplitSection } from "@/components/SplitSection";
-import { VisitBar } from "@/components/VisitBar";
 import { getStoreContact } from "@/lib/cms";
 import { NFA_FAQS } from "@/lib/faqs";
 import { pageMetadata } from "@/lib/metadata";
 import { breadcrumbListSchema, faqSchema } from "@/lib/schema";
-import { SHOWCASE } from "@/lib/showcase";
 import {
   DIRECTIONS_URL,
-  NFA_CATALOG_URL,
-  NFA_FEE_PROSE,
+  SILENCERCO_PAGE_LIVE,
+  SITE_URL,
   STORE_ADDRESS,
-  TRANSFER_FEES,
 } from "@/lib/site-config";
+import { NfaFaq } from "./NfaFaq";
+import s from "./nfa.module.css";
 
-const ATF_GUIDANCE_URL = "https://www.atf.gov/firearms/update-to-nfa-transfer-guidance";
-const ATF_RULE_URL =
-  "https://www.federalregister.gov/documents/full_text/html/2026/05/08/2026-09155.html";
+const PATH = "/nfa/";
 
-export const metadata = pageMetadata({
-  title: "NFA Transfers and Fees in Auburn, WA | Rainier Arms HQ",
+const SEO = {
+  title: "NFA & Suppressor Transfers in Auburn, WA | Rainier Arms",
   description:
-    "Auburn NFA transfers are $105 total. See suppressor, SBR, and SBS fees, Form 4 and Form 4473 steps, and what to bring to Rainier Arms at 2504 Auburn Way N.",
-  path: "/nfa/",
+    "NFA and suppressor transfers in Auburn, WA, serving the greater Seattle area. See our $105 transfer fee, Form 4 steps through SilencerShop and pickup details.",
+  h1: "NFA and suppressor transfers in Auburn, WA",
+  breadcrumbHome: "Auburn HQ",
+  breadcrumbPage: "NFA and suppressor transfers in Auburn, WA",
+} as const;
+
+const FEES = [
+  { label: "NFA item transfer, including suppressors", value: "$105 total" },
+  { label: "NFA transfer portion", value: "$80" },
+  { label: "SilencerShop Kiosk portion", value: "$25" },
+  { label: "Long gun FFL transfer", value: "$35" },
+  { label: "Pistol / handgun FFL transfer", value: "$75" },
+] as const;
+
+export const metadata: Metadata = pageMetadata({
+  title: SEO.title,
+  description: SEO.description,
+  path: PATH,
   absoluteTitle: true,
 });
 
 export default async function NfaPage() {
   const contact = await getStoreContact();
+  const hoursLine = contact.hoursOverridden
+    ? contact.hoursDisplay
+    : "Monday–Saturday, 10:00 AM–6:00 PM; Sunday closed";
+
+  const related = [
+    { href: "/suppressors/", label: "Suppressors in Auburn" },
+    { href: "/ffl-transfers/", label: "Auburn FFL transfers" },
+    {
+      href: "/blog/suppressors-washington-auburn-what-to-know/",
+      label: "Suppressors in Washington",
+    },
+    ...(SILENCERCO_PAGE_LIVE
+      ? [{ href: "/silencerco/", label: "SilencerCo suppressors in Auburn" }]
+      : []),
+  ];
 
   return (
-    <>
+    <div className={s.page}>
       <JsonLd
         data={[
-          faqSchema(NFA_FAQS),
+          {
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            name: SEO.h1,
+            description: SEO.description,
+            url: `${SITE_URL}${PATH}`,
+            isPartOf: { "@id": `${SITE_URL}/#store` },
+            about: { "@id": `${SITE_URL}/#store` },
+          },
+          {
+            "@context": "https://schema.org",
+            "@type": "Service",
+            name: "NFA and suppressor transfers in Auburn",
+            url: `${SITE_URL}${PATH}`,
+            provider: { "@id": `${SITE_URL}/#store` },
+            areaServed: "Auburn, WA",
+          },
           breadcrumbListSchema([
-            { name: "Auburn HQ", path: "/" },
-            { name: "NFA", path: "/nfa/" },
+            { name: SEO.breadcrumbHome, path: "/" },
+            { name: SEO.breadcrumbPage, path: PATH },
           ]),
+          faqSchema([...NFA_FAQS]),
         ]}
       />
-      <PageHero
-        kicker="NFA · Auburn, WA"
-        title="NFA Transfers in Auburn, WA"
-        body={`Auburn NFA transfers are ${TRANSFER_FEES.nfa} total: ${TRANSFER_FEES.nfaBase} NFA transfer fee + ${TRANSFER_FEES.silencerShopKiosk} SilencerShop Kiosk fee. Call before you buy or ship.`}
-        image={SHOWCASE.tanSuppressedPair.src}
-        imageAlt={SHOWCASE.tanSuppressedPair.alt}
-        imageObjectPosition="center center"
-        primaryCta={{ href: `tel:${contact.phoneTel}`, label: "Call About NFA" }}
-        secondaryCta={{ href: "/suppressors/", label: "Suppressors" }}
-      />
-      <VisitBar />
 
-      <section id="fees" className="container-pad scroll-mt-24 py-16">
-        <p className="kicker">Published Auburn fees</p>
-        <h2 className="display mt-3 text-[clamp(1.8rem,3vw,2.8rem)]">NFA transfer fees</h2>
-        <p className="mt-4 max-w-3xl text-base leading-8 text-bone/80">{NFA_FEE_PROSE}</p>
-        <div className="mt-8 grid gap-6 lg:grid-cols-2">
-          <SpecTable
-            rows={[
-              { label: "NFA total", value: TRANSFER_FEES.nfa },
-              { label: "NFA transfer", value: TRANSFER_FEES.nfaBase },
-              { label: "SilencerShop Kiosk", value: TRANSFER_FEES.silencerShopKiosk },
-              { label: "Suppressor tax", value: "$0" },
-              { label: "SBR / SBS tax", value: "$0" },
-              { label: "AOW tax", value: "$0" },
-              { label: "Machine gun / destructive device tax", value: "$200" },
-            ]}
-          />
-          <div className="border border-hairline bg-charcoal p-5">
-            <p className="kicker">Related published fees</p>
-            <p className="mt-3 text-sm leading-7 text-bone/80">
-              A standard firearm transfer, when it is not an NFA item, is {TRANSFER_FEES.longGun} for
-              a long gun and {TRANSFER_FEES.pistol} for a pistol or handgun. Optional Auburn bench
-              work, if you need a muzzle device installed, is listed at $40–$65 on the{" "}
-              <a className="underline underline-offset-4" href="/gunsmithing/pricing/">
-                gunsmithing price list
-              </a>
-              . Call {contact.phoneDisplay} before you ship so staff can confirm the current Auburn
-              fee and any storage policy.
-            </p>
+      <p className={s.crumb}>
+        <Link href="/">{SEO.breadcrumbHome}</Link>
+        {" / "}
+        {SEO.breadcrumbPage}
+      </p>
+
+      <header className={s.heroType}>
+        <h1 className={s.h1}>{SEO.h1}</h1>
+        <div className={s.heroBottom}>
+          <p>
+            Rainier Arms handles NFA and suppressor transfers at our Washington headquarters, 2504
+            Auburn Way N, Auburn, WA. We serve Seattle and the greater Seattle area. Auburn NFA
+            transfers are $105 total: $80 NFA transfer fee + $25 SilencerShop Kiosk fee. For
+            Washington buyers, we process suppressor Form 4 applications through SilencerShop. Call{" "}
+            <a href={`tel:${contact.phoneTel}`}>{contact.phoneDisplay}</a> before you buy or ship a
+            suppressor.
+          </p>
+          <div className={s.heroActions}>
+            <a className={s.heroLink} href={`tel:${contact.phoneTel}`}>
+              Call {contact.phoneDisplay}
+            </a>
+            <a className={s.heroGhost} href="#steps">
+              See transfer steps
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <section id="fees" className={[s.section, s.sectionAlt].join(" ")}>
+        <div className={s.wrap}>
+          <h2 className={s.h2}>NFA and FFL transfer fees in Auburn</h2>
+          <table className={s.feeTable}>
+            <caption className="sr-only">Auburn NFA and FFL transfer fees</caption>
+            <tbody>
+              {FEES.map((row) => (
+                <tr key={row.label}>
+                  <th scope="row">{row.label}</th>
+                  <td>{row.value}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className={s.note}>
+            The SilencerShop kiosk is part of Auburn&apos;s NFA transfer fees. You&apos;ll need a
+            SilencerShop account linked to an ATF eForms account. Confirm the current fee with the
+            store. For regular firearm transfers, see{" "}
+            <Link href="/ffl-transfers/">Auburn FFL transfers</Link>.
+          </p>
+          <p className={s.note}>
+            Federal tax on suppressors: As of January 1, 2026, the federal tax on transferring a
+            suppressor is $0. This is separate from Auburn&apos;s $105 transfer fee. Optional
+            muzzle-device work, if offered, is listed on the{" "}
+            <Link href="/gunsmithing/pricing/">gunsmithing price list</Link>.
+          </p>
+        </div>
+      </section>
+
+      <section id="steps" className={s.section}>
+        <div className={s.wrap}>
+          <h2 className={s.h2}>How a suppressor transfer works in Auburn</h2>
+          <ol className={s.steps}>
+            <li>Call {contact.phoneDisplay} before you buy or ship a suppressor.</li>
+            <li>For a suppressor, set up a SilencerShop account linked to an ATF eForms account.</li>
+            <li>
+              The Auburn store assigns the suppressor to your SilencerShop account and processes your
+              ATF Form 4 through SilencerShop.
+            </li>
+            <li>Complete ATF Form 4473 and the background check with the Auburn store.</li>
+            <li>Wait for the Auburn store to confirm approval before coming in for pickup.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section className={s.section}>
+        <div className={s.wrap}>
+          <div className={s.accordions}>
+            <details className={s.accordion}>
+              <summary>
+                More about NFA transfers <span aria-hidden="true" className={s.plus} />
+              </summary>
+              <div className={s.detailBody}>
+                <h3>Transferring a suppressor bought online or from another dealer</h3>
+                <p>
+                  If you bought a suppressor online or from another dealer, call{" "}
+                  <a href={`tel:${contact.phoneTel}`}>{contact.phoneDisplay}</a> before it ships.
+                  Confirm with the Auburn store that it can accept the transfer and what to bring.
+                  The seller can then ship to Rainier Arms at {STORE_ADDRESS.full}.
+                </p>
+
+                <h3>How long does a suppressor transfer take?</h3>
+                <p>
+                  For Auburn suppressor Form 4s approved in December 2026, most were approved within
+                  two weeks of submission to ATF, with a median of 5 days. Some took up to 29 days.
+                  Processing times vary. This time doesn&apos;t include the days between purchase and
+                  submission. Other transfer requirements may apply, including the background check.
+                  Please wait for us to confirm approval before coming in for pickup.
+                </p>
+
+                <h3>What to bring and pickup</h3>
+                <p>
+                  You&apos;ll need a SilencerShop account linked to an ATF eForms account. Call{" "}
+                  <a href={`tel:${contact.phoneTel}`}>{contact.phoneDisplay}</a> before you visit so
+                  staff can confirm the current checklist and any storage policy. Wait for the Auburn
+                  store to confirm approval before coming in for pickup.
+                </p>
+
+                <h3>Which NFA items does Auburn transfer?</h3>
+                <p>
+                  Auburn processes ATF Form 4 applications through SilencerShop for Washington
+                  suppressor buyers. Not every NFA item listed online can be transferred to a
+                  Washington resident. Call{" "}
+                  <a href={`tel:${contact.phoneTel}`}>{contact.phoneDisplay}</a> to confirm your item
+                  before you buy or ship.
+                </p>
+                <p>
+                  Looking for a suppressor instead? See{" "}
+                  <Link href="/suppressors/">suppressors in Auburn</Link>
+                  {SILENCERCO_PAGE_LIVE ? (
+                    <>
+                      {" "}
+                      or <Link href="/silencerco/">SilencerCo suppressors in Auburn</Link>
+                    </>
+                  ) : null}
+                  .
+                </p>
+
+                <h3>Suppressor transfers and Washington law</h3>
+                <p>
+                  Washington law makes it a gross misdemeanor to use a suppressor unless the
+                  suppressor is legally registered and possessed in accordance with federal law (
+                  <a href="https://app.leg.wa.gov/RCW/default.aspx?cite=9.41.250">RCW 9.41.250</a>
+                  ). Since October 9, 2026, ATF has not enforced federal prior-approval and
+                  registration requirements for suppressors, and it still accepts Form 4
+                  applications. ATF says this change does not affect state or local laws. For
+                  Washington buyers, Rainier Arms Auburn continues to process ATF Form 4 applications
+                  through SilencerShop. This is general information, not legal advice. Call{" "}
+                  <a href={`tel:${contact.phoneTel}`}>{contact.phoneDisplay}</a> with questions about
+                  our process.
+                </p>
+                <p>
+                  Read more:{" "}
+                  <Link href="/blog/suppressors-washington-auburn-what-to-know/">
+                    Suppressors in Washington: what to know
+                  </Link>
+                  .
+                </p>
+
+                <h3>NFA transfers for Seattle and the greater Seattle area</h3>
+                <p>
+                  If you&apos;re coming from Seattle or another part of the greater Seattle area,
+                  including Kent, Federal Way, Renton or Covington, call us before you make the trip.
+                  Customers from Tacoma and other parts of Pierce County are also welcome. Rainier
+                  Arms&apos; Washington headquarters is at {STORE_ADDRESS.full}. Rainier Arms has
+                  been in Washington since 2005. Auburn is a retail store and doesn&apos;t have a
+                  shooting range.
+                </p>
+                <ul>
+                  <li>Hours: {hoursLine}</li>
+                  <li>
+                    Phone: <a href={`tel:${contact.phoneTel}`}>{contact.phoneDisplay}</a>
+                  </li>
+                  <li>
+                    <a href={DIRECTIONS_URL} target="_blank" rel="noreferrer">
+                      Get directions
+                    </a>
+                  </li>
+                  <li>
+                    Coming from nearby cities? Read{" "}
+                    <Link href="/blog/visiting-rainier-arms-auburn-from-kent-federal-way-tacoma-puyallup/">
+                      visiting Rainier Arms Auburn from nearby cities
+                    </Link>
+                    .
+                  </li>
+                </ul>
+              </div>
+            </details>
+
+            <div className={s.faqBlock}>
+              <h2 id="faq" className={s.faqHeading}>
+                NFA transfer questions
+              </h2>
+              <details className={s.accordion}>
+                <summary>
+                  See all questions <span aria-hidden="true" className={s.plus} />
+                </summary>
+                <NfaFaq items={NFA_FAQS} />
+              </details>
+            </div>
           </div>
         </div>
       </section>
 
-      <SplitSection
-        kicker="What NFA covers"
-        title="Suppressors, SBRs, SBSs, and other NFA items"
-        body="The National Firearms Act covers suppressors, short-barreled rifles, short-barreled shotguns, machine guns, destructive devices, and any other weapons. Not every NFA item listed online can be transferred to a Washington resident. Confirm with the Auburn counter first."
-        image={SHOWCASE.suppressorLeather.src}
-        imageAlt={SHOWCASE.suppressorLeather.alt}
-        imageObjectPosition="center center"
-        specs={[
-          { label: "Ask first", value: contact.phoneDisplay },
-          { label: "Catalog", value: "Confirm Washington eligibility" },
-        ]}
-      />
-
-      <section className="container-pad grid gap-12 py-16 lg:grid-cols-[1.15fr_0.85fr]">
-        <div className="space-y-10">
-          <article>
-            <h2 className="display text-[clamp(1.8rem,3vw,2.8rem)]">Federal tax stamp</h2>
-            <p className="mt-4 max-w-2xl text-base leading-8 text-bone/80">
-              As of January 1, 2026, the One Big Beautiful Bill Act set the federal making and
-              transfer tax at $0 for suppressors, short-barreled rifles, short-barreled shotguns, and
-              any other weapons. The tax stays $200 for machine guns and destructive devices. ATF
-              conformed its rules to that statute in a final rule effective June 10, 2026. The older
-              $5 transfer tax for any other weapons is no longer the current federal rate.
-            </p>
-            <p className="mt-4 max-w-2xl text-sm leading-7 text-steel">
-              Sources:{" "}
-              <a className="underline underline-offset-4" href={ATF_RULE_URL}>
-                ATF final rule, Federal Register, May 8, 2026
-              </a>
-              {" · "}
-              <a className="underline underline-offset-4" href={ATF_GUIDANCE_URL}>
-                ATF NFA transfer guidance, updated November 16, 2026
-              </a>
-            </p>
-          </article>
-
-          <article>
-            <h2 className="display text-[clamp(1.8rem,3vw,2.8rem)]">Form 4 and Form 4473</h2>
-            <p className="mt-4 max-w-2xl text-base leading-8 text-bone/80">
-              ATF Form 5320.4, the Form 4, is the application to transfer and register an NFA
-              firearm. ATF Form 4473 is the firearms transaction record a dealer completes before
-              transferring a firearm. ATF’s November 16, 2026 guidance says that, as of October 9,
-              2026, ATF will not enforce prior approval or registration for suppressors,
-              short-barreled rifles, short-barreled shotguns, and any other weapons. ATF still
-              accepts voluntary Form 4 registrations. A dealer transfer still requires Form 4473 and
-              a background check, and state law still applies.
-            </p>
-            <ol className="mt-5 max-w-2xl list-decimal space-y-3 pl-5 text-base leading-8 text-bone/80">
-              <li>Call Auburn HQ and confirm the item can be transferred to a Washington resident.</li>
-              <li>Ask the counter which federal and Washington forms apply to that item right now.</li>
-              <li>Complete ATF Form 4473 at the Auburn counter when staff start the transfer.</li>
-              <li>
-                If you want the item registered, ask staff about a voluntary Form 4. ATF still
-                accepts those applications.
-              </li>
-              <li>Wait for the store to clear the transfer. Do not plan on same-day pickup.</li>
-            </ol>
-          </article>
-
-          <article>
-            <h2 className="display text-[clamp(1.8rem,3vw,2.8rem)]">Silencer Shop kiosk</h2>
-            <p className="mt-4 max-w-2xl text-base leading-8 text-bone/80">
-              The Auburn site publishes a $25 SilencerShop Kiosk fee. SilencerShop charges dealers
-              $25 per suppressor application, and the customer pays that kiosk fee. Call{" "}
-              {contact.phoneDisplay} so staff can confirm whether that kiosk step applies to your
-              suppressor.
-            </p>
-          </article>
-
-          <article>
-            <h2 className="display text-[clamp(1.8rem,3vw,2.8rem)]">Wait time</h2>
-            <p className="mt-4 max-w-2xl text-base leading-8 text-bone/80">
-              Timing depends on the current federal and Washington process. Washington generally
-              requires background-check clearance and ten business days from the date the dealer
-              requested the background check before a dealer may deliver a firearm. Current
-              safety-training proof may also apply. Do not plan on same-day pickup. Call the store
-              before you plan a visit.
-            </p>
-          </article>
-
-          <article>
-            <h2 className="display text-[clamp(1.8rem,3vw,2.8rem)]">Steps to buy</h2>
-            <ol className="mt-5 max-w-2xl list-decimal space-y-3 pl-5 text-base leading-8 text-bone/80">
-              <li>Call {contact.phoneDisplay} before you buy or ship an NFA item.</li>
-              <li>Confirm the Auburn counter can transfer that item to a Washington resident.</li>
-              <li>
-                Confirm the current fee: {TRANSFER_FEES.nfa} total, including the{" "}
-                {TRANSFER_FEES.silencerShopKiosk} SilencerShop Kiosk fee when it applies.
-              </li>
-              <li>
-                If the item is coming from another dealer, start the inbound transfer with Auburn
-                before it ships. See{" "}
-                <a className="underline underline-offset-4" href="/ffl-transfers/">
-                  FFL transfers
-                </a>
-                .
-              </li>
-              <li>Visit {STORE_ADDRESS.full} during posted hours to complete the counter paperwork.</li>
-            </ol>
-          </article>
-
-          <article>
-            <h2 className="display text-[clamp(1.8rem,3vw,2.8rem)]">What to bring</h2>
-            <p className="mt-4 max-w-2xl text-base leading-8 text-bone/80">
-              Bring a government-issued photo ID and any documents the Auburn counter asks for. Call{" "}
-              {contact.phoneDisplay} before you visit so staff can confirm the current checklist.
-            </p>
-          </article>
-
-          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <a className="btn btn-primary w-fit" href={`tel:${contact.phoneTel}`}>
-              Call Storefront
+      <section className={s.cta} aria-labelledby="cta-title">
+        <div className={[s.wrap, s.ctaInner].join(" ")}>
+          <h2 id="cta-title" className={s.ctaTitle}>
+            Start your NFA transfer in Auburn
+          </h2>
+          <div className={s.ctaActions}>
+            <a
+              className={s.primary}
+              href={`tel:${contact.phoneTel}`}
+              aria-label={`Call the store at ${contact.phoneDisplay}`}
+            >
+              Call {contact.phoneDisplay}
             </a>
-            <a className="btn btn-ghost w-fit" href={DIRECTIONS_URL} target="_blank" rel="noreferrer">
-              Visit Auburn HQ
-            </a>
-            <a className="btn btn-ghost w-fit" href="/suppressors/">
-              Suppressors
-            </a>
+            <Link className={s.secondary} href="/contact/">
+              Plan your visit
+            </Link>
           </div>
         </div>
-
-        <aside>
-          <p className="kicker mb-4">Auburn NFA desk</p>
-          <SpecTable
-            rows={[
-              { label: "NFA total", value: TRANSFER_FEES.nfa },
-              { label: "Call first", value: contact.phoneDisplay },
-              { label: "Address", value: STORE_ADDRESS.full },
-              { label: "Hours", value: contact.hoursDisplay },
-              { label: "Pickup", value: "Do not plan on same-day pickup" },
-            ]}
-          />
-          <div className="mt-6 flex flex-col gap-3">
-            <a className="btn btn-primary w-fit" href={`tel:${contact.phoneTel}`}>
-              Call Storefront
-            </a>
-            <a className="btn btn-ghost w-fit" href="/ffl-transfers/">
-              FFL transfers
-            </a>
-            <a className="btn btn-ghost w-fit" href={NFA_CATALOG_URL} target="_blank" rel="noreferrer">
-              Browse NFA catalog
-            </a>
-          </div>
-        </aside>
       </section>
 
-      <SplitSection
-        kicker="On the floor"
-        title="See the suppressor on the rifle"
-        body="A finished suppressed rifle is easier to compare in person. Call the Auburn counter before you visit so staff can confirm current inventory and the transfer process."
-        image={SHOWCASE.suppressedPairGray.src}
-        imageAlt={SHOWCASE.suppressedPairGray.alt}
-        imageObjectPosition="center center"
-        reverse
-        tone="charcoal"
-        specs={[
-          { label: "Washington", value: "Lawful use depends on federal registration" },
-          { label: "Phone", value: contact.phoneDisplay },
-        ]}
-        href="/suppressors/"
-        cta="Suppressors in Auburn"
-      />
-
-      <section className="container-pad pb-20 pt-4">
-        <p className="kicker">FAQ</p>
-        <h2 className="display mt-3 mb-8 text-[clamp(2rem,4vw,3.2rem)]">Auburn NFA FAQ</h2>
-        <FaqList items={NFA_FAQS} />
-      </section>
-    </>
+      <nav className={s.related} aria-label="Related pages">
+        <div className={[s.wrap, s.relatedGrid].join(" ")}>
+          {related.map((link) => (
+            <Link key={link.href} href={link.href}>
+              {link.label}
+            </Link>
+          ))}
+        </div>
+      </nav>
+    </div>
   );
 }

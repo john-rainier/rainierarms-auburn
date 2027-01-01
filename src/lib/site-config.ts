@@ -128,12 +128,14 @@ export const NFA_CATALOG_URL = "https://www.rainierarms.com/complete-firearms-cl
 export const SUPPRESSORS_CATALOG_URL = "https://www.rainierarms.com/suppressors/";
 export const AMMO_CATALOG_URL = "https://www.rainierarms.com/ammunition/";
 
+/** Flip to true after the SilencerCo draft PR is merged and /silencerco/ is live. */
+export const SILENCERCO_PAGE_LIVE = false;
+
 export const NAV_LINKS = [
   { href: "/showroom/", label: "Showroom" },
   { href: "/ffl-transfers/", label: "FFL Transfers" },
   { href: "/gunsmithing/", label: "Gunsmithing" },
   { href: "/suppressors/", label: "Suppressors" },
-  { href: "/nfa/", label: "NFA" },
   { href: "/in-store-pickup/", label: "Pickup" },
   { href: "/blog/", label: "Blog" },
   { href: "/contact/", label: "Contact" },
@@ -144,7 +146,7 @@ export const FOOTER_STORE_LINKS = [
   { href: "/brands/", label: "Featured Brands" },
   { href: "/ammunition/", label: "Ammunition" },
   { href: "/suppressors/", label: "Suppressors" },
-  { href: "/nfa/", label: "NFA" },
+  { href: "/nfa/", label: "NFA Transfers" },
   { href: "/gunsmithing/", label: "Gunsmithing" },
   { href: "/ffl-transfers/", label: "FFL Transfers" },
   { href: "/in-store-pickup/", label: "In-Store Pickup" },

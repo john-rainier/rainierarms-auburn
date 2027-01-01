@@ -69,7 +69,7 @@ const posts: BlogPost[] = [
 <p>A transfer is not a same-day pickup. Washington generally requires background-check clearance and ten business days from the date the dealer requested the background check before a dealer may deliver a firearm. Current safety-training proof may also apply.</p>
 <h2>Fees</h2>
 <p>Long gun transfers are $35. Pistol / handgun transfers are $75. NFA item transfers, including suppressors, are $105 total: $80 NFA transfer fee + $25 SilencerShop Kiosk fee. SilencerShop charges dealers $25 per suppressor application, and the customer pays that kiosk fee. Call (253) 263-7287 before the firearm ships.</p>
-<p>Full process details live on the <a href="/ffl-transfers/">Auburn FFL transfers</a> page.</p>
+<p>Full process details live on the <a href="/ffl-transfers/">Auburn FFL transfers</a> page. For suppressor and NFA transfers in Auburn, see the <a href="/nfa/">Auburn NFA transfers page</a>.</p>
 `.trim(),
   },
   {
@@ -77,7 +77,7 @@ const posts: BlogPost[] = [
     slug: "suppressors-washington-auburn-what-to-know",
     title: "Suppressors in Washington: What to Ask in Auburn",
     date: "2026-12-09T12:00:00",
-    modified: "2026-12-09T12:00:00",
+    modified: "2027-01-01T12:00:00",
     excerpt:
       "What to ask the Rainier Arms Auburn counter about suppressors: Washington use rules, federal registration, and why you should call before you visit.",
     featuredImage: "/images/dmg-2026/dmg-2026-suppressed-precision-rifle-bipod-field.jpg",
@@ -89,7 +89,7 @@ const posts: BlogPost[] = [
 <h2>Lawful use in Washington</h2>
 <p>Washington restricts use of a suppressor unless it is legally registered and possessed in accordance with federal law. Ask the store how current federal registration works for your situation. Do not assume a suppressor may be used in Washington without that registration.</p>
 <h2>Pickup timing</h2>
-<p>Timing depends on the current federal and Washington process. Call the store before you plan a pickup.</p>
+<p>Please wait for us to confirm approval before coming in for pickup. Processing times vary. See the <a href="/nfa/">Auburn NFA transfers page</a> for the transfer steps and recent Form 4 approval times.</p>
 <h2>Browse, then call</h2>
 <p>You can <a href="https://www.rainierarms.com/complete-firearms-class-iii/nfa/">browse NFA products online</a> on RainierArms.com. Not every listed NFA item can be transferred to a Washington resident. Confirm with the Auburn counter first.</p>
 <p>See the <a href="/suppressors/">Auburn suppressors</a> page for the local overview.</p>
