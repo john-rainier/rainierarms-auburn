@@ -218,3 +218,49 @@ export function breadcrumbListSchema(items: { name: string; path: string }[]) {
     })),
   };
 }
+
+export function webPageSchema({
+  name,
+  description,
+  path,
+}: {
+  name: string;
+  description: string;
+  path: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name,
+    description,
+    url: absoluteUrl(path),
+    isPartOf: {
+      "@type": "WebSite",
+      name: SITE_NAME,
+      url: `${SITE_URL}/`,
+    },
+    about: {
+      "@id": `${SITE_URL}/#store`,
+    },
+  };
+}
+
+export function itemListSchema({
+  name,
+  items,
+}: {
+  name: string;
+  items: readonly string[];
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name,
+    numberOfItems: items.length,
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item,
+    })),
+  };
+}

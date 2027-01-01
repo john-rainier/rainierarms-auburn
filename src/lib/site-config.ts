@@ -143,6 +143,7 @@ export const FOOTER_STORE_LINKS = [
   { href: "/brands/", label: "Featured Brands" },
   { href: "/ammunition/", label: "Ammunition" },
   { href: "/suppressors/", label: "Suppressors" },
+  { href: "/silencerco/", label: "SilencerCo" },
   { href: "/gunsmithing/", label: "Gunsmithing" },
   { href: "/ffl-transfers/", label: "FFL Transfers" },
   { href: "/in-store-pickup/", label: "In-Store Pickup" },

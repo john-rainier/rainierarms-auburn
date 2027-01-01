@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ServicePage } from "@/components/ServicePage";
 import { getFeaturedPhotoMap, getStoreContact, resolvePhoto } from "@/lib/cms";
 import { SUPPRESSOR_FAQS } from "@/lib/faqs";
@@ -66,7 +67,15 @@ export default async function SuppressorsPage() {
         {
           kicker: "Display",
           title: "Suppressors and mounts",
-          body: "Compare suppressors, mounts, and host firearms with the floor team.",
+          body: (
+            <>
+              Compare suppressors, mounts, and host firearms with the floor team.{" "}
+              <Link className="underline underline-offset-4 hover:text-white" href="/silencerco/">
+                See SilencerCo suppressors at Auburn
+              </Link>
+              .
+            </>
+          ),
           image: display.src,
           imageAlt: "Close-up of a suppressor and rifle scope at Rainier Arms Auburn",
           tone: "charcoal",

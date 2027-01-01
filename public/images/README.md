@@ -18,6 +18,9 @@ Overwrite these files in place. Keep the same filenames and the site will pick t
 | `editorial/hero-3-laugo-alien-optic-black-studio.png` | Homepage gallery, showroom gallery, suppressors display |
 | `editorial/gunsmithing-custom-2011-optic-and-light.jpg` | Homepage gunsmithing split, gunsmithing hero, showroom gallery |
 | `editorial/suppressors-custom-pistol-and-suppressor-leather.jpg` | Homepage suppressors split, suppressors hero |
+| `editorial/silencerco-osprey-pistol-counter.jpg` | SilencerCo page hero |
+| `editorial/silencerco-suppressor-display.jpg` | SilencerCo page display photo |
+| `editorial/silencerco-omega36m-rifle-display.jpg` | SilencerCo page rifle photo |
 
 ## 2026 DMG pack
 

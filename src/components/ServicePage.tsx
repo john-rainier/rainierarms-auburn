@@ -15,7 +15,7 @@ import type { PageHeroCta } from "@/components/PageHero";
 type ServiceSplit = {
   kicker: string;
   title: string;
-  body: string;
+  body: ReactNode;
   image: string;
   imageAlt: string;
   specs?: { label: string; value: string }[];

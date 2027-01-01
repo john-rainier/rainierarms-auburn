@@ -1,0 +1,312 @@
+.heroPhoto {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 7%, #000 90%, transparent 100%) !important;
+  mask-image: linear-gradient(to bottom, transparent 0, #000 7%, #000 90%, transparent 100%) !important;
+}
+
+.heroPhoto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(28, 31, 34, 0.18), transparent 16%, transparent 84%, rgba(28, 31, 34, 0.55));
+}
+
+.heroImage {
+  object-fit: cover;
+  object-position: center 52%;
+}
+
+.heroLine {
+  max-width: 18rem;
+}
+
+.sectionHead {
+  align-items: flex-start;
+}
+
+.cards {
+  margin-top: 14px;
+}
+
+.card {
+  min-height: 92px;
+}
+
+.cardName {
+  font-size: clamp(22px, 6.4vw, 32px);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.cardLine {
+  white-space: nowrap;
+}
+
+.section {
+  padding: 20px 0 4px;
+  background: #1c1f22;
+}
+
+.sectionAlt {
+  padding: 20px 0;
+  background: linear-gradient(180deg, #1c1f22, #2e3236);
+}
+
+.label {
+  margin: 0 0 8px;
+  font-family: var(--font-martian), ui-monospace, monospace;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #c5c9ce;
+}
+
+.h2 {
+  margin: 0 0 14px;
+  font-family: var(--font-archivo), "Archivo", sans-serif;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #ece8df;
+}
+
+.copy {
+  margin: 0;
+  max-width: 40rem;
+  color: #c5c9ce;
+  font-size: 16px;
+  line-height: 26px;
+}
+
+.copy + .copy {
+  margin-top: 12px;
+}
+
+.copy a,
+.note a,
+.steps a,
+.visit a,
+.law a {
+  color: #e6e8ea;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: buy;
+  max-width: 40rem;
+}
+
+.steps li {
+  position: relative;
+  padding: 12px 0 12px 44px;
+  border-top: 1px solid rgba(197, 201, 206, 0.28);
+  color: #e6e8ea;
+  font-size: 16px;
+  line-height: 24px;
+  counter-increment: buy;
+}
+
+.steps li::before {
+  content: counter(buy);
+  position: absolute;
+  left: 0;
+  top: 12px;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  background: #db001f;
+  color: #fff;
+  font-family: var(--font-martian), ui-monospace, monospace;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.h3 {
+  margin: 22px 0 8px;
+  font-family: var(--font-archivo), "Archivo", sans-serif;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: #ece8df;
+}
+
+.photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  margin: 16px 0 0;
+  overflow: hidden;
+  background: #1c1f22;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.photoImage {
+  object-fit: contain;
+  object-position: center center;
+}
+
+.feeTable {
+  width: 100%;
+  max-width: 40rem;
+  border-collapse: collapse;
+  margin-top: 8px;
+}
+
+.feeTable th,
+.feeTable td {
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(197, 201, 206, 0.28);
+  text-align: left;
+  vertical-align: baseline;
+  font-size: 15px;
+  line-height: 21px;
+}
+
+.feeTable th {
+  color: #c5c9ce;
+  font-weight: 400;
+  padding-right: 12px;
+}
+
+.feeTable td {
+  color: #ece8df;
+  font-weight: 700;
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.note {
+  margin: 10px 0 0;
+  max-width: 40rem;
+  color: #c5c9ce;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.visit {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.visit li {
+  padding: 6px 0;
+  color: #e6e8ea;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.visitActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.visitActions a {
+  text-decoration: none;
+}
+
+.visitHelp {
+  margin-top: 14px;
+}
+
+.law {
+  color: #c5c9ce;
+  font-size: 16px;
+  line-height: 26px;
+}
+
+.law p + p {
+  margin-top: 12px;
+}
+
+@media (min-width: 640px) {
+  .cardName {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 767px) {
+  .sectionHead {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .sectionHead :global(p) {
+    text-align: left;
+  }
+
+  .lineupPad {
+    padding-top: 28px;
+    padding-bottom: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .heroPhoto {
+    width: 68% !important;
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.35) 12%, #000 38%, #000 100%),
+      linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%) !important;
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.35) 12%, #000 38%, #000 100%),
+      linear-gradient(to bottom, transparent 0%, #000 10%, #000 90%, transparent 100%) !important;
+    mask-composite: intersect;
+  }
+
+  .heroPhoto::after {
+    background: linear-gradient(to right, #1c1f22 0%, rgba(28, 31, 34, 0.55) 18%, transparent 42%);
+  }
+
+  .heroImage {
+    object-fit: cover;
+    object-position: center 50%;
+  }
+
+  .card {
+    min-height: 120px;
+  }
+
+  .cardName {
+    font-size: 32px;
+  }
+
+  .photo {
+    aspect-ratio: 3 / 2;
+    max-height: none;
+    -webkit-mask-image:
+      linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%),
+      linear-gradient(to bottom, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    mask-composite: intersect;
+  }
+
+  .photoImage {
+    object-fit: cover;
+  }
+}

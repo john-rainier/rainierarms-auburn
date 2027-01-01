@@ -212,7 +212,17 @@ export default async function HomePage() {
         reverse
         kicker="05  /  Suppressors & NFA"
         title="Suppressors & NFA"
-        body={`Call Auburn HQ before you visit. Washington rules on suppressor use depend on federal registration, and the current transfer process should be confirmed with the counter. Auburn NFA transfers are ${NFA_FEE_BREAKDOWN}.`}
+        body={
+          <>
+            Call Auburn HQ before you visit. Washington rules on suppressor use depend on federal
+            registration, and the current transfer process should be confirmed with the counter.
+            Auburn NFA transfers are ${NFA_FEE_BREAKDOWN}.{" "}
+            <Link className="underline underline-offset-4 hover:text-white" href="/silencerco/">
+              SilencerCo dealer in Auburn, WA
+            </Link>
+            .
+          </>
+        }
         image={suppressorsPhoto.src}
         imageAlt={suppressorsPhoto.alt}
         imageObjectPosition={suppressorsPhoto.objectPosition}

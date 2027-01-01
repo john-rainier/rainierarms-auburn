@@ -242,6 +242,7 @@ const HD_SPECS = [
 
 const RELATED = [
   { href: "/brands/", label: "Featured brands", external: false },
+  { href: "/silencerco/", label: "SilencerCo suppressors at Auburn HQ", external: false },
   { href: "/faq/", label: "Auburn store FAQ", external: false },
   {
     href: "https://www.rainierarms.com/manufacturers/staccato/",

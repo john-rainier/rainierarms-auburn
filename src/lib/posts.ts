@@ -92,7 +92,7 @@ const posts: BlogPost[] = [
 <p>Timing depends on the current federal and Washington process. Call the store before you plan a pickup.</p>
 <h2>Browse, then call</h2>
 <p>You can <a href="https://www.rainierarms.com/complete-firearms-class-iii/nfa/">browse NFA products online</a> on RainierArms.com. Not every listed NFA item can be transferred to a Washington resident. Confirm with the Auburn counter first.</p>
-<p>See the <a href="/suppressors/">Auburn suppressors</a> page for the local overview.</p>
+<p>See the <a href="/suppressors/">Auburn suppressors</a> page for the local overview. You can also review <a href="/silencerco/">SilencerCo suppressors at our Auburn counter</a>.</p>
 `.trim(),
   },
   {
@@ -133,7 +133,7 @@ const posts: BlogPost[] = [
 <h2>Hours and phone</h2>
 <p>Call <a href="tel:+12532637287">(253) 263-7287</a>. Posted hours are Mon–Sat 10:00 AM – 6:00 PM. Sunday closed. Check the <a href="/contact/">contact page</a> before you leave.</p>
 <h2>What the store is</h2>
-<p>Rainier Arms HQ in Auburn is a retail showroom, not a shooting range. Come in to see firearms, optics, and gear that are lawful to sell in Washington, and ask staff about transfers or gunsmithing.</p>
+<p>Rainier Arms HQ in Auburn is a retail showroom, not a shooting range. Come in to see firearms, optics, and gear that are lawful to sell in Washington, and ask staff about transfers or gunsmithing. Call ahead to <a href="/silencerco/">check SilencerCo models in Auburn</a>.</p>
 <h2>Plan the visit</h2>
 <p>Use <a href="https://www.google.com/maps/dir/?api=1&destination=2504+Auburn+Way+N,+Auburn,+WA+98002">Google Maps directions</a> to 2504 Auburn Way N. Parking details should be confirmed with the store if you need a specific accommodation.</p>
 `.trim(),
