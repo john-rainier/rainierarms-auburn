@@ -10,7 +10,7 @@ import {
   itemListSchema,
   webPageSchema,
 } from "@/lib/schema";
-import { DIRECTIONS_URL, STORE_ADDRESS } from "@/lib/site-config";
+import { DIRECTIONS_URL } from "@/lib/site-config";
 import s from "../staccato/staccato.module.css";
 import { SilencerCoFaq } from "./SilencerCoFaq";
 import { SilencerCoLineup } from "./SilencerCoLineup";
@@ -32,23 +32,23 @@ const SEO = {
     "Rainier Arms is an authorized SilencerCo dealer in Auburn, WA, serving Seattle and the greater Seattle area. Our Washington headquarters at 2504 Auburn Way N carries a rotating selection of SilencerCo suppressors, also called silencers. Rainier Arms has been in Washington since 2005. Call (253) 263-7287 to confirm current inventory before you visit.",
   lineupHeading: "SilencerCo suppressors at our Auburn counter",
   lineupIntro:
-    "Our Auburn counter has recently carried these SilencerCo models: Spectre 9, Spectre 9K, Omega 9K, Velos 5.56, Velos 7.62, Sparrow 22 and Hybrid 46M. Our selection rotates, so please call (253) 263-7287 before visiting to confirm current inventory.",
+    "Recently carried: Spectre 9, Spectre 9K, Omega 9K, Velos 5.56, Velos 7.62, Sparrow 22 and Hybrid 46M. Selection rotates, so call (253) 263-7287 to confirm inventory.",
   lineupKicker: "Tap a model",
   buyHeading: "How to buy a SilencerCo suppressor in Auburn",
   waitHeading: "How long does a Form 4 take?",
   waitBody:
     "For Auburn suppressor Form 4s approved in December 2026, most were approved within two weeks of submission to ATF, with a median of 5 days. Some took up to 29 days. Processing times vary. This time doesn't include the days between purchase and submission. Other transfer requirements may apply. Please wait for us to confirm approval before coming in for pickup.",
-  bringBody: "Call (253) 263-7287 before you visit so staff can confirm what to bring.",
+  bringBody: "Call before you visit so staff can confirm what to bring.",
   feesHeading: "FFL and NFA transfer fees in Auburn",
-  feesNote:
-    "The SilencerShop kiosk is part of Auburn's NFA transfer fees. These are transfer fees, not the price of the suppressor. Call (253) 263-7287 to confirm the current fee for your transfer.",
+  feesNote: "NFA: $80 transfer + $25 SilencerShop kiosk. Price of the suppressor not included.",
   visitHeading: "Visiting from Seattle and the greater Seattle area",
   visitBody:
-    "If you're driving down from Seattle or coming from Kent, Federal Way, Renton, Bellevue or Covington in King County, or from Tacoma or Puyallup in Pierce County, we're glad to help. Rainier Arms is our Washington headquarters at 2504 Auburn Way N, Auburn, WA 98002, right off SR-167. Call ahead to confirm the SilencerCo model you want to see. Auburn is a retail store and doesn't have a shooting range.",
+    "If you're driving from Seattle, or from Kent, Federal Way, Renton, Bellevue or Covington in King County, or from Tacoma or Puyallup in Pierce County, we're glad to help. Auburn is a retail store and doesn't have a shooting range.",
+  visitNote: "Call ahead to confirm the SilencerCo model you want to see.",
   aboutHeading: "About this SilencerCo dealer",
   lawHeading: "SilencerCo suppressors and Washington law",
   lawBody:
-    "Washington law makes it a gross misdemeanor to use a suppressor unless the suppressor is legally registered and possessed in accordance with federal law (RCW 9.41.250). Since October 9, 2026, ATF has not enforced federal prior-approval and registration requirements for suppressors, and it still accepts Form 4 applications. ATF says this change does not affect state or local laws. For Washington buyers, Rainier Arms Auburn continues to process ATF Form 4 applications through SilencerShop. This is general information, not legal advice. Call (253) 263-7287 with questions about our process.",
+    "Washington law makes it a gross misdemeanor to use a suppressor unless the suppressor is legally registered and possessed in accordance with federal law (RCW 9.41.250). Since October 9, 2026, ATF has not enforced federal prior-approval and registration requirements for suppressors, and it still accepts Form 4 applications. ATF says this change does not affect state or local laws. For Washington buyers, Rainier Arms Auburn continues to process ATF Form 4 applications through SilencerShop. This is general information, not legal advice.",
   faqSummary: "SilencerCo questions from Auburn and greater Seattle customers",
   ctaTitle: "See SilencerCo suppressors in Auburn",
   ctaCall: "Call (253) 263-7287",
@@ -112,11 +112,6 @@ const HERO_PHOTO = {
   alt: "SilencerCo Osprey suppressor mounted on a pistol at the Rainier Arms counter in Auburn, WA",
 } as const;
 
-const DISPLAY_PHOTO = {
-  src: "/images/editorial/silencerco-suppressor-display.jpg",
-  alt: "SilencerCo suppressors on branded wood stands in the Rainier Arms display in Auburn, WA",
-} as const;
-
 const RIFLE_PHOTO = {
   src: "/images/editorial/silencerco-omega36m-rifle-display.jpg",
   alt: "SilencerCo Omega 36M suppressor mounted on a rifle at Rainier Arms in Auburn, WA",
@@ -134,11 +129,11 @@ const MODELS = [
 
 const RELATED = [
   { href: "/brands/", label: "Featured brands", external: false },
-  { href: "/staccato/", label: "Staccato 2011 pistols in Auburn", external: false },
-  { href: "/suppressors/", label: "Auburn suppressors", external: false },
+  { href: "/staccato/", label: "Staccato", external: false },
+  { href: "/suppressors/", label: "Suppressors", external: false },
   {
     href: "https://www.rainierarms.com/manufacturers/silencerco/",
-    label: "Browse SilencerCo on RainierArms.com",
+    label: "SilencerCo",
     external: true,
   },
 ] as const;
@@ -153,9 +148,6 @@ export const metadata: Metadata = pageMetadata({
 
 export default async function SilencerCoPage() {
   const contact = await getStoreContact();
-  const hoursLine = contact.hoursOverridden
-    ? contact.hoursDisplay
-    : "Monday–Saturday, 10:00 AM–6:00 PM; Sunday closed";
 
   return (
     <div className={s.page}>
@@ -212,15 +204,6 @@ export default async function SilencerCoPage() {
             kicker={SEO.lineupKicker}
             items={[...MODELS]}
           />
-          <div className={local.photo}>
-            <Image
-              src={DISPLAY_PHOTO.src}
-              alt={DISPLAY_PHOTO.alt}
-              fill
-              sizes="(min-width: 1024px) 70vw, 100vw"
-              className={local.photoImage}
-            />
-          </div>
         </div>
       </section>
 
@@ -229,17 +212,10 @@ export default async function SilencerCoPage() {
           <p className={local.label}>Buying</p>
           <h2 className={local.h2}>{SEO.buyHeading}</h2>
           <ol className={local.steps}>
-            <li>
-              Call <a href={`tel:${contact.phoneTel}`}>{contact.phoneDisplay}</a> to confirm which
-              SilencerCo suppressor is at the Auburn counter.
-            </li>
-            <li>Set up a SilencerShop account linked to an ATF eForms account.</li>
-            <li>
-              The Auburn store assigns the suppressor to your SilencerShop account. For Washington
-              buyers, Auburn processes ATF Form 4 applications through SilencerShop. A dealer
-              transfer requires ATF Form 4473 and a background check.
-            </li>
-            <li>Wait for the Auburn store to confirm approval before coming in for pickup.</li>
+            <li>Call to confirm the model in stock.</li>
+            <li>Set up SilencerShop and ATF eForms.</li>
+            <li>Auburn files Form 4 and Form 4473.</li>
+            <li>Wait for approval before pickup.</li>
           </ol>
           <details className={s.accordion}>
             <summary>
@@ -251,9 +227,7 @@ export default async function SilencerCoPage() {
             </div>
           </details>
           <p className={local.copy}>
-            For other suppressors and incoming transfers, see{" "}
-            <Link href="/suppressors/">Auburn suppressors</Link>. If you bought a suppressor
-            elsewhere, call before it ships.
+            Other transfers: <Link href="/suppressors/">Auburn suppressors</Link>.
           </p>
         </div>
       </section>
@@ -280,8 +254,7 @@ export default async function SilencerCoPage() {
             </tbody>
           </table>
           <p className={local.note}>
-            {SEO.feesNote} NFA transfers are $105 total ($80 NFA transfer + $25 SilencerShop Kiosk).
-            See <Link href="/ffl-transfers/#fees">Auburn FFL transfers</Link>.
+            {SEO.feesNote} See <Link href="/ffl-transfers/#fees">Auburn FFL transfers</Link>.
           </p>
         </div>
       </section>
@@ -289,19 +262,17 @@ export default async function SilencerCoPage() {
       <section className={local.section}>
         <div className={s.wrap}>
           <p className={local.label}>Visit</p>
-          <h2 className={local.h2}>{SEO.visitHeading}</h2>
-          <p className={local.copy}>{SEO.visitBody}</p>
-          <ul className={local.visit}>
-            <li>{STORE_ADDRESS.full}</li>
-            <li>{hoursLine}</li>
-            <li>
-              <a href={`tel:${contact.phoneTel}`}>{contact.phoneDisplay}</a>
-            </li>
-          </ul>
+          <details className={s.accordion}>
+            <summary>
+              {SEO.visitHeading} <span aria-hidden="true" className={s.plus} />
+            </summary>
+            <div className={s.detailBody}>
+              <h2 className={s.srOnly}>{SEO.visitHeading}</h2>
+              <p>{SEO.visitBody}</p>
+            </div>
+          </details>
+          <p className={[local.copy, local.visitHelp].join(" ")}>{SEO.visitNote}</p>
           <div className={local.visitActions}>
-            <a className={s.heroLink} href={`tel:${contact.phoneTel}`}>
-              Call {contact.phoneDisplay}
-            </a>
             <a className={s.secondary} href={DIRECTIONS_URL} target="_blank" rel="noreferrer">
               Get directions
             </a>
@@ -318,7 +289,7 @@ export default async function SilencerCoPage() {
               src={RIFLE_PHOTO.src}
               alt={RIFLE_PHOTO.alt}
               fill
-              sizes="(min-width: 1024px) 70vw, 100vw"
+              sizes="(min-width: 1024px) 560px, 100vw"
               className={local.photoImage}
             />
           </div>
@@ -337,9 +308,7 @@ export default async function SilencerCoPage() {
                   Rainier Arms is an authorized SilencerCo dealer in Auburn, WA, serving Seattle and
                   the greater Seattle area. Our Washington headquarters at 2504 Auburn Way N carries
                   a rotating selection of SilencerCo suppressors, also called silencers. Rainier Arms
-                  has been in Washington since 2005. Call{" "}
-                  <a href={`tel:${contact.phoneTel}`}>{contact.phoneDisplay}</a> to confirm current
-                  inventory before you visit.
+                  has been in Washington since 2005.
                 </p>
               </div>
             </details>
@@ -365,8 +334,6 @@ export default async function SilencerCoPage() {
                   applications. ATF says this change does not affect state or local laws. For
                   Washington buyers, Rainier Arms Auburn continues to process ATF Form 4
                   applications through SilencerShop. This is general information, not legal advice.
-                  Call <a href={`tel:${contact.phoneTel}`}>{contact.phoneDisplay}</a> with questions
-                  about our process.
                 </p>
                 <p>
                   Read{" "}
@@ -394,11 +361,11 @@ export default async function SilencerCoPage() {
       </section>
 
       <section className={s.cta} aria-labelledby="cta-title">
-        <div className={[s.wrap, s.ctaInner].join(" ")}>
+        <div className={[s.wrap, s.ctaInner, local.ctaInner].join(" ")}>
           <h2 id="cta-title" className={s.ctaTitle}>
             {SEO.ctaTitle}
           </h2>
-          <div className={s.ctaActions}>
+          <div className={[s.ctaActions, local.ctaActions].join(" ")}>
             <a
               className={s.primary}
               href={`tel:${contact.phoneTel}`}
@@ -414,7 +381,7 @@ export default async function SilencerCoPage() {
       </section>
 
       <nav className={s.related} aria-label="Related pages">
-        <div className={[s.wrap, s.relatedGrid].join(" ")}>
+        <div className={[s.wrap, s.relatedGrid, local.relatedRow].join(" ")}>
           {RELATED.map((link) =>
             link.external ? (
               <a key={link.href} href={link.href} target="_blank" rel="noreferrer">
