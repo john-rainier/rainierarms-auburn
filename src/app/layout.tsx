@@ -48,7 +48,7 @@ export const metadata: Metadata = {
   robots: isPreview ? { index: false, follow: false } : { index: true, follow: true },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${archivo.variable} ${martian.variable} h-full`}>
       <body className="min-h-full bg-graphite font-sans text-bone antialiased">{children}</body>
